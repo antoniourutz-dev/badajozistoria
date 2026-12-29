@@ -1,0 +1,10 @@
+.env
+.env.*
+.vercel/
+.cache/
+__pycache__/
+*.pyc
+*.log
+privado/
+node_modules/
+dist/
