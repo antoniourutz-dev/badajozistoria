@@ -2,6 +2,37 @@
 from pathlib import Path
 import hashlib,io,zipfile,json,shutil,sys,webbrowser,http.server,functools
 ROOT=Path(__file__).resolve().parent
+
+def adaptar_edicion_web(out):
+    """Adapta los rótulos de las copias autónomas después de verificar los originales."""
+    marca = 'Badajoz<i>istoria</i>'
+    inicio = (marca, f'<a href="index.html" aria-label="Volver a la ciudad 3D" '
+              f'title="Volver a la ciudad 3D" style="text-decoration:none">{marca}</a>')
+    cambios = {
+        'data/lecturas.html': [
+            ('<span class="draft">Borrador privado</span>',
+             '<span class="draft">En investigación</span>'),
+            ('<span>Ocho eras · Sin publicar</span>', '<span>Ocho eras · Badajozistoria</span>'),
+        ],
+        'casco.html': [inicio],
+        'paseo.html': [
+            inicio,
+            ('La galería funciona sin conexión. El archivo Guadiana 3D permite moverse libremente.',
+             'Para moverte libremente, vuelve a la <a href="index.html">ciudad 3D</a>.'),
+        ],
+        'atlas.html': [
+            ('Los mapas se abren sin conexión.', 'Las imágenes se incluyen en el atlas.'),
+        ],
+    }
+    for ruta, ajustes in cambios.items():
+        archivo = out / ruta
+        html = archivo.read_text(encoding='utf-8')
+        for original, nuevo in ajustes:
+            if html.count(original) != 1:
+                raise ValueError(f'Revisar rótulo en {ruta}: {original}')
+            html = html.replace(original, nuevo, 1)
+        archivo.write_text(html, encoding='utf-8')
+
 def preparar():
     out=ROOT/'dist'
     out.mkdir(exist_ok=True)
@@ -25,6 +56,7 @@ def preparar():
     for f in (ROOT/'web').iterdir():
         if f.is_file():shutil.copyfile(f,out/f.name)
     shutil.copyfile(ROOT/'editorial'/'fases.json',out/'data'/'fases.json')
+    adaptar_edicion_web(out)
     print(f'{len(rutas)} recursos comprobados y visor preparado en {out}',flush=True)
     return out
 if __name__=='__main__':
