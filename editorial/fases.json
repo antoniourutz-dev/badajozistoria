@@ -1,0 +1,98 @@
+[
+  {
+    "id": "BZ8-1",
+    "cuerpo": 61969,
+    "edificio": 15526,
+    "lugar": "Espantaperros",
+    "periodo": "Fecha abierta",
+    "evidencia": "debatido",
+    "afirmacion": "El Ayuntamiento propone 1169. El registro recoge también 1170 y 1203–1204. La vista no asigna la forma del templete actual a la torre primitiva.",
+    "publicacion": "Ayuntamiento de Badajoz · Torre de la Atalaya. Discrepancia D07 del registro, con las propuestas de Pérez Pérez y Cortés Gómez y Valdés.",
+    "url": "https://www.aytobadajoz.es/es/ayto/monumentos/torre-de-la-atalaya",
+    "discrepancia": "D07"
+  },
+  {
+    "id": "BZ8-2",
+    "cuerpo": 61969,
+    "edificio": 15526,
+    "lugar": "Espantaperros",
+    "periodo": "Junio de 2003",
+    "evidencia": "documentado",
+    "afirmacion": "En la sección del levantamiento se ve el hueco del cuerpo alto. La comparación retira la réplica y conserva el resto de la escena actual.",
+    "publicacion": "A. Martínez Rubio · ATARAL D313_44, sección longitudinal. Referencia de la forma y el hueco.",
+    "url": "https://www.ataral.es/pdf/D313_44.pdf",
+    "discrepancia": null
+  },
+  {
+    "id": "BZ8-3",
+    "cuerpo": 61969,
+    "edificio": 15526,
+    "lugar": "Espantaperros",
+    "periodo": "Diciembre de 2021",
+    "evidencia": "documentado",
+    "afirmacion": "Se instala una réplica de la campana. En la maqueta se representa su presencia. La forma y el tamaño son orientativos.",
+    "publicacion": "Caja Rural de Extremadura · calendario de Amigos de Badajoz de 2022. Expediente municipal 1231/21 y crónica de diciembre de 2021 en las fuentes de la visita.",
+    "url": "https://www.crextremadura.com/node/2318",
+    "discrepancia": null
+  },
+  {
+    "id": "BZ8-4",
+    "cuerpo": 61970,
+    "edificio": 15526,
+    "lugar": "La Galera",
+    "periodo": "Junio de 2003",
+    "evidencia": "documentado",
+    "afirmacion": "El alzado permite distinguir seis perfiles de arco. Los extremos no tienen la misma luz que los centrales. La profundidad del edificio y su cubierta quedan por medir.",
+    "publicacion": "A. Martínez Rubio · ATARAL D313_42, alzado 7, sector identificado como edificio de La Galera.",
+    "url": "https://www.ataral.es/pdf/D313_42.pdf",
+    "discrepancia": null
+  },
+  {
+    "id": "BZ8-5",
+    "cuerpo": 45046,
+    "edificio": 10800,
+    "lugar": "Puerta de Palmas",
+    "periodo": "1517–1527",
+    "evidencia": "probable",
+    "afirmacion": "El autor propone este intervalo tras estudiar el escudo y las figuras de los medallones. Es una interpretación.",
+    "publicacion": "A. González Rodríguez, Badajoz cara al Guadiana, pp. 22–23.",
+    "url": "https://cdiex.es/storage/files/2024_01/Vxw6ifarlvOU77NoQDc6LAShbmAPEd2zZAb6CUzB.pdf",
+    "discrepancia": "D56"
+  },
+  {
+    "id": "BZ8-6",
+    "cuerpo": 45046,
+    "edificio": 10800,
+    "lugar": "Puerta de Palmas",
+    "periodo": "1551",
+    "evidencia": "documentado",
+    "afirmacion": "La fecha aparece en la inscripción del frente del río. No basta para fechar toda la obra.",
+    "publicacion": "Ayuntamiento de Badajoz · Puerta de Palmas.",
+    "url": "https://www.aytobadajoz.es/es/ayto/monumentos/puerta-de-palmas",
+    "discrepancia": "D56"
+  },
+  {
+    "id": "BZ8-7",
+    "cuerpo": 45045,
+    "edificio": 10800,
+    "lugar": "Puerta de Palmas",
+    "periodo": "1906",
+    "evidencia": "documentado",
+    "afirmacion": "El estudio fecha la escalera de caracol metálica del torreón occidental. El interior queda pendiente de levantamiento.",
+    "publicacion": "A. González Rodríguez, Badajoz cara al Guadiana, pp. 52–53.",
+    "url": "https://cdiex.es/storage/files/2024_01/Vxw6ifarlvOU77NoQDc6LAShbmAPEd2zZAb6CUzB.pdf",
+    "discrepancia": null
+  },
+  {
+    "id": "BZ8-8",
+    "cuerpo": 45047,
+    "edificio": 10800,
+    "lugar": "Puerta de Palmas",
+    "periodo": "1997",
+    "evidencia": "documentado",
+    "afirmacion": "La restauración de los dos torreones renovó el revestimiento y acabados interiores. La dirigió Luis Monfort Vives.",
+    "publicacion": "A. González Rodríguez, Badajoz cara al Guadiana, pp. 70–74.",
+    "url": "https://cdiex.es/storage/files/2024_01/Vxw6ifarlvOU77NoQDc6LAShbmAPEd2zZAb6CUzB.pdf",
+    "discrepancia": null
+  }
+]
