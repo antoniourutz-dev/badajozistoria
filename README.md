@@ -1,12 +1,14 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v11, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v12, en castellano.
 
 ## Leer la ciudad
 
-[Badajoz en 10 minutos](https://badajozistoria.vercel.app/historia.html) recorre las ocho eras desde la Muela. Cada párrafo permite abrir sus evidencias sin perder el hilo. El [índice de 100 fichas](https://badajozistoria.vercel.app/historia.html#fuentes) permite buscar por lugar, época y grado de evidencia. Los enlaces a cada ficha son estables, por ejemplo [M18](https://badajozistoria.vercel.app/historia.html#M18). La lectura funciona sin WebGL.
+[Badajoz en 10 minutos](https://badajozistoria.vercel.app/historia.html) recorre las ocho eras desde la Muela. Cada párrafo permite abrir sus evidencias sin perder el hilo. El [índice de 118 fichas](https://badajozistoria.vercel.app/historia.html#fuentes) permite buscar por lugar, época y grado de evidencia. Los enlaces a cada ficha son estables, por ejemplo [M18](https://badajozistoria.vercel.app/historia.html#M18). La lectura funciona sin WebGL.
 
-[Registro de investigación de la v11](documentacion/investigacion-v11.md) · [Datos con referencias](https://badajozistoria.vercel.app/data/fichas.json)
+[Ocho capas bajo los pies](https://badajozistoria.vercel.app/subsuelo.html) sigue el sondeo de 1996 en la Puerta de Carros. Gira los dos perfiles, aísla los estratos y abre las publicaciones desde cada nivel. Las formas son esquemáticas y no se pueden medir sobre el dibujo. [Capa 5](https://badajozistoria.vercel.app/subsuelo.html#capa5) · [El sitio de 1811](https://badajozistoria.vercel.app/subsuelo.html#bateria) · [El polen del Baluarte de Santiago](https://badajozistoria.vercel.app/subsuelo.html#polen)
+
+[Registro de la v12](documentacion/investigacion-v12.md) · [Registro de investigación de la v11](documentacion/investigacion-v11.md) · [Datos con referencias](https://badajozistoria.vercel.app/data/fichas.json)
 
 ## Entrar en el visor
 

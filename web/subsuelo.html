@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocho capas bajo la Alcazaba · Badajozistoria</title>
+<meta name="description" content="Explora el sondeo de Puerta de Carros de 1996. Desciende desde las tejas de época almohade hasta el punto donde termina la excavación.">
+<link rel="stylesheet" href="data/tipos.css">
+<style>
+*{box-sizing:border-box}
+:root{--papel:#faf7ee;--verde:#153e37;--teja:#943d24;--linea:#d7d4c6;--tinta:#1f302a;--gris:#51645b}
+body{margin:0;color:var(--tinta);background:var(--papel);font:16px/1.53 D,system-ui,sans-serif}
+html{scroll-padding-top:12px}
+a{color:var(--verde);text-underline-offset:.2em}
+a:hover{color:var(--teja)}:focus-visible{outline:3px solid #bc6930;outline-offset:3px}
+a,button,input{touch-action:manipulation}
+button,input{cursor:pointer}
+header{border-bottom:1px solid var(--linea)}
+.barra,main{max-width:1280px;margin:auto;padding:0 clamp(16px,5vw,68px)}
+.barra,.marca,.acciones{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.barra{min-height:70px;gap:23px}
+.barra a,.acciones a{font-weight:bold;text-decoration:none;font-size:14px}
+.barra .marca{margin-right:auto;gap:7px;font:26px F,Georgia,serif;letter-spacing:-.04em}
+.marca svg{width:33px;height:40px}
+.boton,button{background:var(--verde);padding:11px 15px;border:none;border-radius:6px;color:white;font:600 14px D,system-ui;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.boton:hover,button:hover{background:#245b4e;color:white}
+h1,h2,h3{font-family:F,Georgia,serif;line-height:1.04;font-weight:400;letter-spacing:-.04em;margin:0;color:var(--verde);text-wrap:balance}
+h1{font-size:clamp(38px,5.25vw,75px);margin:10px 0}
+h1 i{color:var(--teja)}
+h2{font-size:clamp(30px,3.3vw,49px)}
+.meta{letter-spacing:.11em;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--teja)}
+.titular{margin:36px 0 25px}
+.titular p{max-width:80ch;margin:12px 0 0;color:var(--gris)}
+.mesa{display:grid;grid-template-columns:1.14fr 1fr;align-items:start;gap:clamp(24px,4.4vw,85px)}
+.vitrina{border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 42% 34%,#27524a,#102f2c);color:#fffce9;position:relative}
+.etiqueta{display:flex;align-items:center;justify-content:space-between;font-size:12px;line-height:1.3;letter-spacing:.09em;padding:19px 21px 0;text-transform:uppercase;font-weight:bold}
+#corte{width:100%;height:auto;max-height:49vh;display:block;touch-action:pan-y;cursor:grab}
+#corte:active{cursor:grabbing}
+#corte text{pointer-events:none}#corte [data-capa]{cursor:pointer}
+#corte [data-capa]:hover path.capaf{stroke:#fff8be;stroke-width:2}
+.consola{display:flex;align-items:center;justify-content:space-between;padding:0 20px 17px;gap:9px}
+.consola label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:bold}
+.consola button{background:#fff1d819;border:1px solid #fff1d84d;color:white;font-size:13px;min-height:36px;padding:8px 12px}
+.consola button:hover,.consola button[aria-pressed=true]{color:var(--verde);background:var(--papel)}
+input{min-width:0;width:clamp(80px,11vw,154px);accent-color:#ffc992}
+.leyenda{font-size:13px;color:var(--gris);line-height:1.5;margin:10px 0}
+.contenido{padding-top:2px}
+.selector{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0 24px}
+.selector a,.clara{display:flex;align-items:center;justify-content:center;border:1px solid #bac6bb;background:transparent;color:var(--verde);border-radius:6px;min-height:42px;font-weight:bold;text-decoration:none}
+.selector a[aria-current],.selector a:hover{background:var(--teja);border-color:var(--teja);color:white}
+.pieza h2{margin:12px 0 16px}
+.pieza p,.ensayo p{font:clamp(17px,1.42vw,20px)/1.68 L,Georgia,serif;margin:0 0 12px}
+.pieza p.comentario{font:15px/1.6 D,system-ui;border-left:3px solid #ae643a;padding:3px 0 3px 14px;color:#425548}
+.acciones{margin:18px 0;gap:10px}
+.acciones a{border-bottom:1px solid #94aba0}
+.acciones a:first-child{color:var(--teja)}
+#anterior:disabled,#siguiente:disabled{opacity:.42;cursor:default}
+.sentido{display:flex;gap:10px;justify-content:space-between;padding-top:16px;margin-top:18px;border-top:1px solid var(--linea)}
+.metodo{margin:18px 0 0;border-block:1px solid var(--linea);font-size:14px}
+summary{font-weight:bold;cursor:pointer;padding:18px 0}
+.metodo p{max-width:91ch}
+.ensayo{display:grid;grid-template-columns:1fr 1.45fr;gap:7vw;padding:46px 0;border-bottom:1px solid var(--linea)}
+.ensayo h2{margin-top:12px}
+small{display:block;color:#546459;font-size:13px;margin:5px 0 12px}
+footer{padding:25px 0 60px;display:flex;flex-wrap:wrap;gap:22px;font-size:14px;font-weight:600}
+@media(max-width:820px){
+ .barra{gap:12px;min-height:58px}.barra .marca{font-size:20px;gap:4px}.marca svg{width:23px}
+ .barra .opcional{display:none}.barra a,.barra .boton{font-size:13px}
+ .mesa,.ensayo{grid-template-columns:1fr;gap:16px}.vitrina{max-width:530px;margin:auto}
+ .titular{margin:24px 0 18px}.titular p{font-size:15px}
+ #corte{max-height:33vh;min-height:195px}.etiqueta{padding:14px 14px 0;font-size:10px}
+ .consola{padding:0 13px 12px}.consola label,.consola button{font-size:12px}
+ .selector{margin:8px 0 16px;gap:4px}.selector a{min-height:39px}
+ .leyenda{font-size:12px;margin:8px 0 0}.ensayo{padding:32px 0}
+}
+@media(max-width:390px){.barra .marca{font-size:18px}.barra .boton{min-height:36px;padding:7px 10px}.consola button{padding:6px 9px}.sentido button{padding-inline:9px}}
+@media print{.pieza[hidden]{display:block}.selector,.sentido,.consola{display:none}.mesa{display:block}.vitrina{max-width:330px}.pieza,.ensayo{break-inside:avoid;padding:12px 0}}
+</style></head>
+<body>
+<header><div class="barra"><a href="historia.html" class="marca">{{marca}} Badajozistoria</a><a href="historia.html#era1" class="opcional">Los orígenes</a><a href="historia.html#fuentes" class="opcional">Archivo</a><a class="boton" href="/?era=1">La Muela en 3D</a></div></header>
+<main>
+<div class="titular"><div class="meta">La Alcazaba &nbsp; / &nbsp; Puerta de Carros</div>
+<h1>Ocho capas <i>bajo los pies</i></h1>
+<p>En el verano de 1996 empezaron a excavar un cuadrado de cinco metros de lado. Los muros que aparecieron obligaron a reducir el área de excavación. En casi cuatro metros de tierra encontraron ocho capas. <a href="historia.html#U00">Ficha U00</a></p></div>
+<section class="mesa" aria-label="Explorar la excavación">
+<div><div class="vitrina"><div class="etiqueta"><span>SPC-2 &nbsp; · &nbsp; 1996</span><span id="local">Perfiles norte y este</span></div>
+<svg id="corte" viewBox="0 0 540 376" role="img" aria-label="Sección interpretativa de las capas excavadas, con sus controles de selección a continuación"></svg>
+<div class="consola"><label>Girar <input type="range" min="0" max="90" value="44" id="giro" aria-label="Girar entre el perfil norte y el este"></label><button id="solo" aria-pressed="false">Aislar capa</button></div></div>
+<p class="leyenda">Interpretación sin escala. Toca una capa o elige su número. El perfil este llega hasta la séptima. <a href="#criterio">Cómo leer el corte</a></p></div>
+<div class="contenido"><div class="meta">Del suelo a la roca</div>
+<nav class="selector" aria-label="Escoge una capa">{{botones}}</nav>
+<div id="lectura" aria-live="polite">{{capas}}</div>
+<div class="sentido"><button class="clara" id="anterior">↑ Subir una capa</button><button id="siguiente">Bajar una capa ↓</button></div></div></section>
+<details class="metodo" id="criterio"><summary>Cómo se construyó esta sección y qué falta por saber</summary>
+<p>El dibujo ordena las capas numeradas del 1 al 8 bajo el relleno superficial. Las dos caras muestran únicamente los lados norte y este. Se han simplificado los perfiles y ampliado las bandas finas para poder seleccionarlas. La capa 8 se observa fundamentalmente hacia el noroeste. Las ausencias de material quedan abiertas.</p>
+<p>Se trata de un esquema tridimensional de lectura. Los colores, el relieve de la tierra y las transiciones entre capas son ilustrativos. Las longitudes y los espesores del dibujo no sirven para hacer mediciones. Quedan fuera los alzados de muros, la superficie previa al sondeo y la ubicación exacta de cada hallazgo. Tampoco se sitúan en él los cortes de 1978 ni el Baluarte de Santiago.</p>
+<p>Las fechas corresponden a los intervalos propuestos para cada fase en 1998. Una misma fase puede abarcar dos capas. El salto de la etapa romana a la almohade en esta excavación deja fuera siglos conocidos en otros lugares del cerro. La primera ocupación de Badajoz tampoco se puede fechar a partir de este sondeo aislado.</p>
+<p><a href="{{spc}}#page=8">Figura 2 · Perfiles originales, p. 164 ↗</a> &nbsp; <a href="{{spc}}#page=12">Gráfico 1 · Secuencias y fechas, p. 168 ↗</a></p>
+<p>J. J. Enríquez Navascués, F. Valdés Fernández, I. Pavón Soldevila, A. Rodríguez Díaz y P. López del Álamo. Universidad de Extremadura, 1998. Se sigue la paginación del ejemplar digital, pp. 157–199. <a href="https://github.com/antoniourutz-dev/badajozistoria/blob/main/documentacion/investigacion-v11.md">Diferencia bibliográfica D11-06</a>.</p></details>
+{{mas}}
+<footer><a href="historia.html#era1">← Volver a los orígenes</a><a href="historia.html#era2">Seguir con Batalyaws →</a><a href="historia.html#fuentes">Todas las fichas</a><a href="/?era=4">Visitar la Alcazaba en 3D</a></footer>
+</main><script src="subsuelo.js"></script>
+</body></html>

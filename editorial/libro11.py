@@ -3,6 +3,7 @@ from html import escape as e,unescape
 from pathlib import Path
 import base64,json,re
 from .fuentes11 import nuevas
+from . import subsuelo
 from .capitulos11 import capitulos
 
 def limpio(t):
@@ -57,6 +58,12 @@ def generar(out):
     tipos=visor[ini:visor.index('*{box-sizing:border-box}',ini)]
     (d/'tipos.css').write_text(tipos,encoding='utf-8')
     marca=re.search('<div class="brand">(<svg.*?</svg>)',visor)[1]
+    subsuelo.generar(out,datos,marca)
+    for pagina in ['index.html','historias10.js']:
+        p=out/pagina
+        plantilla=p.read_text('utf-8')
+        assert '{{totalFichas}}' in plantilla
+        p.write_text(plantilla.replace('{{totalFichas}}',str(len(datos))),'utf-8')
     def nota(k):
         assert k in datos,k
         return f'<a class="cita" href="#{k}" aria-label="Consultar {k}. {e(datos[k]["titulo"])}">{k}</a>'
@@ -80,9 +87,11 @@ def generar(out):
             leidas.update(claves)
             texto+='<p>'+e(linea)+' '+''.join(map(nota,claves))+'</p>'
         foto=fig(['puerta','rio','sab','muro','molu','troca','puente','gev56'][j-1])
+        enlaces={1:('capa1','Excavar Puerta de Carros'),3:('polen','El paisaje en el polen'),4:('capa1','El suelo almohade'),6:('bateria','Los restos de 1811'),8:('polen','La excavación del aparcamiento')}
+        excavar=f'<a href="subsuelo.html#{enlaces[j][0]}">{enlaces[j][1]} ↗</a>' if j in enlaces else ''
         partes.append(f'''<article id="era{j}"><div class="parada"><div class="meta">0{j} &nbsp; / &nbsp; {e(periodo)}</div>
           <div class="lugar">{e(nombre)}</div><h2>{e(titulo)}</h2>{foto}</div>
-          <div class="relato">{texto}<div class="acciones"><a class="boton" href="data/lecturas.html#{idlibro}" data-libro="{idlibro}">Leer el relato largo</a><a href="/?era={j}">Ver escena 3D ↗</a>
+          <div class="relato">{texto}<div class="acciones">{excavar}<a class="boton" href="data/lecturas.html#{idlibro}" data-libro="{idlibro}">Leer el relato largo</a><a href="/?era={j}">Ver escena 3D ↗</a>
           <a href="#fuentes" data-filtro="{j}">Fichas de la era</a></div></div></article>''')
     assert len(partes)==8
     for k,r in sorted(datos.items(),key=lambda z:z[1]['era']):
@@ -91,10 +100,15 @@ def generar(out):
         j=r['era']
         enlace='alcazaba' if k.startswith('C') else capitulos[j-1][2]
         origen='Guía de la Alcazaba' if k.startswith('C') else 'Era '+str(j)
+        volver=''
+        if k.startswith('U'):
+            numero=int(k[1:])
+            punto='capa'+str(max(1,numero)) if numero<=8 else ('capa5' if numero<=10 else 'capa2' if numero==11 else 'fragmento' if numero==12 else 'hueco' if numero==13 else 'bateria' if numero<=15 else 'polen')
+            volver=f'<a href="subsuelo.html#{punto}">Abrir en el subsuelo ↗</a>'
         lista.append(f'''<details class="prueba" id="{k}" data-era="{j}" data-grado="{e(r['grado'])}">
         <summary><b>{k}</b><span><small>{e(meta)}</small>{e(r['titulo'])}</span></summary>
         <div class="detalle"><p>{e(r['texto'])}</p><ol>{fuentes}</ol>
-        <div class="acciones"><a href="#era{j}">Volver a la era {j}</a><a href="data/lecturas.html#{enlace}">{origen} · lectura completa ↗</a></div></div></details>''')
+        <div class="acciones">{volver}<a href="#era{j}">Volver a la era {j}</a><a href="data/lecturas.html#{enlace}">{origen} · lectura completa ↗</a></div></div></details>''')
     html=(out/'historia.html').read_text(encoding='utf-8')
     for key,v in dict(marca=marca,total=str(len(datos)),intro=fig('torre',True),nav=''.join(nav),opciones=''.join(opciones),capitulos=''.join(partes),fichas=''.join(lista)).items():
         assert '{{'+key+'}}' in html

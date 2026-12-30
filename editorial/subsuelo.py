@@ -1,0 +1,68 @@
+"""Evidencia textual y recorrido de campo. Cada U mantiene localizador y grado."""
+from .fuentes11 import ficha,publicaciones
+
+spc='https://dehesa.unex.es/server/api/core/bitstreams/fff2fa31-b5bb-4b41-b2a0-3157fa2a2703/content'
+ree='https://www.dip-badajoz.es/cultura/ceex/reex_digital/reex_XXXV/1979/T.%20XXXV%20n.%202%201979%20mayo-ag/RV10685.pdf'
+pal='https://www.academia.edu/74377060/Estudio_palinol%C3%B3gico_de_las_excavaciones_arqueol%C3%B3gicas_en_el_Baluarte_de_Santiago_Badajoz_Espa%C3%B1a_per%C3%ADodos_visigodo_e_isl%C3%A1mico_600_1100_d_C_'
+for i in [163,164,165,166,168,191,195]:
+    publicaciones['sp'+str(i)]=('J. J. Enríquez Navascués, F. Valdés, I. Pavón, A. Rodríguez y P. López · La estratigrafía del sector Puerta de Carros-2. Universidad de Extremadura, 1998',spc+'#page='+str(i-156))
+for i in [338,342]:
+    publicaciones['vf'+str(i)]=('Fernando Valdés Fernández · Excavaciones en la Alcazaba de Badajoz. Segunda campaña, septiembre–octubre de 1978. Revista de Estudios Extremeños, XXXV, 1979',ree+'#page='+str(i-336))
+publicaciones['pal']=('D. García Alonso, S. Ramos Maqueda, F. M. Vázquez Pardo y J. Blanco Salas · Estudio palinológico de la excavación arqueológica en el Baluarte de Santiago. Folia Botanica Extremadurensis, 2, 2008',pal)
+g=('sp168','p. 168, gráfico 1, columna SPC-2. Las fechas son la propuesta de los autores para las fases del sondeo de 1996.')
+ficha('U00',1,'Verano de 1996','Puerta de Carros, el tamaño de la pregunta','El sondeo SPC-2 comenzó como un cuadrado de cinco metros de lado. Los muros que fueron apareciendo redujeron la superficie de trabajo a un polígono irregular. Bajo la capa superficial se identificaron ocho capas numeradas. La acumulación roza los cuatro metros. Las cotas remiten al origen local de 1996.',[('sp163','p. 163, dimensiones y referencia de cota. p. 166, inicio del apartado 3'),('sp164','p. 164, fig. 2, perfiles norte y este'),g])
+ficha('U01',4,'Siglos XII–XIII','Capa 1 · El tejado hecho pedazos','En el sector de Puerta de Carros la primera capa incluía bolsas de ceniza, fragmentos de tejas y tierra arenosa. La cerámica sitúa la fase VI en época almohade, desde la segunda mitad del siglo XII hasta alrededor de 1230. Los autores admiten margen en los extremos. No se fecha cada teja.',[('sp165','p. 165, capa 1'),g,('sp195','p. 195, cronología propuesta a partir de los materiales de la fase VI')])
+ficha('U02',1,'150 a. C. – 50 d. C.','Capa 2 · Un hogar de vasijas rotas','En el borde occidental del sondeo apareció una parte de un hogar hecho con fragmentos grandes de recipientes cerámicos. El resto seguía fuera del corte. Los muros 5 y 7 pertenecen a ese nivel. En un posible pavimento de piedra había un trozo de molino rotatorio.',[('sp165','p. 165, capa 2 y lote 13, ambas columnas'),g])
+ficha('U03',1,'150 a. C. – 50 d. C.','Capa 3 · Tierra amarilla antes de construir','Los excavadores describieron una franja amarillenta de unos cuarenta centímetros sin una estructura asociada. Propusieron que se había extendido para igualar el terreno antes de construir. La presencia de la tierra está documentada. Su finalidad es una hipótesis.',[('sp165','p. 165, capa 3, lotes 14 y 18'),g],'Probable')
+ficha('U04',1,'350–150 a. C.','Capa 4 · La tierra que cambió de color','En la destrucción asociada al muro 6 aparecieron adobes quemados, carbón y cenizas. El estado de la cerámica llevó al equipo a proponer un incendio repentino. Los restos de este sondeo no identifican una causa ni permiten extender el incendio a todo el asentamiento.',[('sp165','p. 165, capa 4, lotes 15, 19 y 20'),g],'Probable')
+ficha('U05',1,'350–150 a. C.','Capa 5 · Una esquina de la casa','A una pared de unos setenta centímetros de grosor, el muro 6, se unía otra en ángulo. En el borde oeste quedaba una pequeña parte del pavimento de cal. Las dimensiones de la habitación excedían lo que se pudo observar dentro del sondeo.',[('sp165','pp. 165–166. Capa 5, muro 6 y pavimento'),g])
+ficha('U06',1,'400–350 a. C.','Capa 6 · Preparar el suelo','Entre la ruina del muro 8 y el piso asociado al muro 6 la excavación detectó hasta unos cuarenta centímetros de tierra en el perfil norte. El equipo interpreta este estrato como un relleno para preparar una nueva construcción.',[('sp166','p. 166, capa 6, lote 23'),g],'Probable')
+ficha('U07',1,'500–400 a. C.','Capa 7 · Dos apoyos para una misma pared','La base del muro 8 tenía unos cuarenta centímetros de ancho. En la parte oriental descansaba casi sobre la roca. En la occidental, sobre tierra. De la fábrica se conservaban una o dos hiladas. Se desconoce la función del espacio al que perteneció.',[('sp166','p. 166, capa 7, lotes 24 y 25'),g])
+ficha('U08',1,'Hasta aproximadamente 500 a. C.','Capa 8 · Donde la roca desciende','La capa inferior se conservó sobre todo al noroeste del corte. Los autores dejan abierta la fecha inicial en su gráfico y cuestionan que el desnivel baste para identificar el suelo de una cabaña. El Calcolítico y el Bronce Final, conocidos por otras excavaciones, faltan en este sondeo.',[('sp166','p. 166, capa 8, lote 26'),g,('sp168','p. 168, primer párrafo y pie del gráfico 1')])
+ficha('U09',1,'350–150 a. C.','Un agujero de dos centímetros','Junto a un rebaje del muro 6 apareció una placa de pizarra incompleta con un orificio de dos centímetros de diámetro. Los investigadores propusieron que podría encajar allí un eje y que los rebajes pudieran corresponder a ventanas. La altura y la forma de esos supuestos huecos se desconocen.',[('sp166','p. 166, interpretación del primer tramo del muro 6'),g],'Probable')
+ficha('U10',1,'350–150 a. C.','¿Un peldaño o una balda?','En la segunda pared los investigadores reconocieron un saliente. Consideraron que podía ser un escalón y se inclinaron por un vasar, un apoyo para colocar recipientes, por la concentración de vasijas de almacenamiento en las proximidades. No consta qué contenían.',[('sp166','p. 166, interpretaciones del tramo suroeste–nordeste, lote 21 y capa 4'),g],'Debatido','D12-01')
+ficha('U11',1,'Fase romana del sector','Ollas, tapaderas y provisiones','En el repertorio de la fase V de Puerta de Carros se distinguen recipientes de cocina, de almacén y de mesa. Hay ollas preparadas para recibir una tapa y bordes ennegrecidos por el humo. El estudio cuenta 18 fragmentos importados en ese repertorio. No son 18 recipientes completos.',[('sp191','p. 191, cerámica común e importaciones de la fase V'),g])
+ficha('U12',1,'Primera mitad del siglo IV a. C.','El fragmento que bajó por la ladera','En el corte 6 de la campaña de 1978 se halló un fragmento ático de figuras rojas. Valdés lo atribuyó a la base de una crátera y propuso que había rodado desde más arriba. La atribución de la pieza no permite fechar los muros que se cruzaban en el punto de hallazgo.',[('vf342','p. 342, corte 6, descripción e hipótesis de desplazamiento')],'Probable')
+ficha('U13',3,'Siglos XI–XII','Una cavidad en forma de pera','En el corte 6 se excavó una cavidad de paredes parcialmente talladas en la roca. Contenía ceniza, cerámica que Valdés sitúa en los siglos XI y XII y restos de vacuno y conejo. Se desconoce si se empleó primero como almacén y en qué fecha se abrió.',[('vf342','pp. 342–343, corte 6, descripción del relleno')])
+ficha('U14',6,'Campaña de 1978','Los retales verdes de la Alcazaba','En el corte 1, junto a restos humanos correspondientes a unos diez individuos según el informe, se recogieron piezas de metal de uniformes, fragmentos de tela verde, bolas de plomo de mosquete y chapas de morrión. La estimación pertenece a ese corte.',[('vf338','pp. 338–339, corte 1, descripción del hallazgo')])
+ficha('U15',6,'1811','La batería que propuso Valdés','Por la posición de los restos y los objetos del corte 1, Fernando Valdés interpretó el conjunto como posibles servidores de una batería fallecidos durante el primer sitio de Badajoz de 1811. La interpretación no ofrece identificaciones individuales ni es un balance del asalto de 1812.',[('vf338','pp. 338–339 y 340, corte 1, interpretación del excavador')],'Probable')
+ficha('U16',8,'2000–2001','Bajo el aparcamiento de la Memoria de Menacho','Las obras del aparcamiento dieron lugar a una intervención de urgencia en el Baluarte de Santiago tras el hallazgo de restos humanos. Comenzó a finales de marzo de 2000, dirigida por Ildefonso Ramírez y María Jesús Ayllón. El estudio precisa que el foso quedaba fuera del área investigada.',[('pal','Resumen y apartado Material y métodos, Zona de estudio, pp. 44–45')])
+ficha('U17',3,'900–1100','El paisaje del Guadiana en un grano de polen','En el nivel Arcillas II del Baluarte de Santiago, los autores reconocieron tipos de polen afines a olmos, almeces, sauces y álamos. No todas las especies pueden precisarse. Los autores advierten del reducido tamaño de la muestra. Las gramíneas detectadas no permiten distinguir de forma segura las silvestres de los cereales cultivados.',[('pal','Arcillas II, figuras 5–7 y Discusión y conclusiones. Límites de la identificación, pp. 47–51')])
+
+lecturas=[
+('La ciudad que deja tejas','El primer suelo que encontramos al bajar está separado del siguiente por más de un milenio en la secuencia propuesta. Para buscar el Badajoz de Ibn Marwan o el de los aftasíes hay que ampliar el mapa.','U01 B1'),
+('Encender el fuego dos veces','Primero se coció la arcilla de las vasijas. Después, ya rotas, sus piezas sirvieron para preparar el hogar. La excavación se detiene justo donde nos gustaría seguir mirando, en el borde occidental.','U02 U11'),
+('Un suelo que apenas se ve','Para que el suelo nuevo quedara llano alguien pudo haber extendido esta tierra. Si fue así, la franja amarillenta es la huella de aquel trabajo.','U03'),
+('Lo que quedó después del fuego','El rojo y el negro de los adobes permitieron relacionar este depósito con la habitación de abajo. Baja una capa para ver qué había junto a la pared.','U04 U05'),
+('¿Escalón o estante?','Junto al saliente aparecieron tantos recipientes de almacén que el equipo se inclinó por un vasar. En otro tramo, un agujero de dos centímetros en una placa de pizarra abrió otra pregunta. ¿Hubo allí una ventana?','U05 U09 U10'),
+('Construir sobre la ruina','El muro más antiguo había dejado de servir. El relleno de tierra separa las ruinas de una construcción de los preparativos para levantar la siguiente.','U06'),
+('La pared que pisaba dos suelos','La misma hilada podía encontrar roca a un lado y descansar sobre sedimento al otro. Al girar el corte se entiende por qué los dos perfiles no ofrecen la misma secuencia.','U07'),
+('El final de este sondeo','Aquí termina la excavación. La historia de la Muela sigue más abajo en el tiempo. Los indicios de ocupación de la Edad del Cobre proceden de otras partes del cerro.','U08 A3')
+]
+otros=[
+ ('Corte 6 · 1978','La ladera y la crátera','La base de una vasija griega apareció entre materiales de épocas distintas. Era parte de una crátera. Su posición planteaba otro problema. ¿Dónde había estado antes de llegar al punto en el que apareció? Valdés miró ladera arriba. El lugar del hallazgo y el de su primer depósito podían estar separados por el propio desnivel del cerro.','U12','fragmento'),
+ ('Corte 6 · Siglos XI–XII','La última vida de un hueco','En la roca se abría una cavidad con forma de pera. Llamarla silo resolvía demasiado pronto el misterio. Lo que llegó hasta la excavación fueron cenizas, cerámica y huesos de animales. Conocemos mejor el último relleno del hueco que el motivo por el que se abrió.','U13','hueco'),
+ ('Corte 1 · El sitio de 1811','El verde que quedó en la tierra','De los uniformes sobrevivieron algunos trozos de tela verde. Del equipo, las chapas del tocado y la munición. A partir de esos objetos y de la disposición de los restos, Valdés propuso que había habido allí una batería. La hipótesis se refiere al primer sitio de 1811. El asalto de abril de 1812 aún estaba por llegar.','U14 U15 M26','bateria'),
+ ('Baluarte de Santiago · Otro yacimiento','Lo que el río dejó en el polen','Al hacer un aparcamiento en la Memoria de Menacho aparecieron restos humanos. La excavación que siguió guardó también una pista casi invisible. En una muestra de los siglos X y XI quedaron indicios de árboles de ribera. Había también gramíneas. ¿Un campo sembrado o hierba silvestre? El polen conservado no basta para decidirlo.','U16 U17','polen')
+]
+def generar(out,datos,marca):
+    def enlaces(claves):
+        return ''.join(f'<a href="historia.html#{k}" aria-label="{k}. {e(datos[k]["titulo"])}">{k} · {e(datos[k]["grado"])}</a>' for k in claves.split())
+    from html import escape as e
+    botones='';piezas='';anexos=''
+    for i,(titulo,comentario,claves) in enumerate(lecturas,1):
+        r=datos[f'U0{i}']
+        url=r['fuentes'][0][1]
+        botones+=f'<a aria-label="Capa {i}. {e(titulo)}" href="#capa{i}">{i}</a>'
+        piezas+=f'''<section class="pieza" id="capa{i}"><div class="meta">Capa {i} &nbsp; / &nbsp; {e(r["fecha"])}</div>
+        <h2>{e(titulo)}</h2><p>{e(r["texto"])}</p><p class="comentario">{e(comentario)}</p>
+        <div class="acciones">{enlaces(claves)}<a target="_blank" rel="noopener" href="{url}">Ver publicación ↗</a></div></section>'''
+    for meta,titulo,relato,claves,slug in otros:
+        anexos+=f'<article class="ensayo" id="{slug}"><div><div class="meta">{e(meta)}</div><h2>{e(titulo)}</h2></div><div><p>{e(relato)}</p><div class="acciones">{enlaces(claves)}</div></div></article>'
+    ruta=out/'subsuelo.html'
+    s=ruta.read_text('utf-8')
+    for k,v in dict(marca=marca,botones=botones,capas=piezas,mas=anexos,spc=spc).items():
+        assert '{{'+k+'}}' in s
+        s=s.replace('{{'+k+'}}',v)
+    assert '{{' not in s
+    ruta.write_text(s,'utf-8')

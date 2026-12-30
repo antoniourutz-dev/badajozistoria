@@ -52,6 +52,7 @@ function panelEra10(j){
  read('<small>Era '+(j+1)+' de 8 · '+a[1]+'</small><h1>'+a[0]+'</h1><div class="row"><button aria-label="Era anterior" onclick="abrirEra10('+((j+7)%8)+')">←</button><button class="solid" onclick="leer10(\''+a[2]+'\')">Leer el relato</button><button aria-label="Era siguiente" onclick="abrirEra10('+((j+1)%8)+')">→</button></div>'+
  '<h2>'+a[7]+'</h2><p>'+a[8]+'</p><a class="enlace11" href="historia.html#era'+(j+1)+'">Leer esta etapa y sus fuentes →</a><div class="fact"><small>Reconstrucción interpretativa</small><p>'+a[9]+'</p><p>'+a[10]+'</p><p>Terreno del IGN y cauce actual de referencia según OpenStreetMap. Las marcas indican zonas de lectura.</p></div>'+
  '<div class="row">'+(r!==null?'<button onclick="article('+r+')">Ficha del lugar</button>':'')+
+ ([0,3].includes(j)?'<a class="enlace11" href="subsuelo.html">Excavar Puerta de Carros ↓</a>':'')+
  (j===2?'<button onclick="relato10(9)">Sagrajas</button>':'')+(j===4?'<button onclick="relato10(11)">Luis de Morales</button>':'')+(j===5?'<button onclick="relato10(10)">Las brechas de 1812</button>':'')+
  (j===3?'<button onclick="relato10(3)">El asedio</button>':'')+(j===5?'<button onclick="relato10(4)">Batalla del Gévora</button>':'')+
  (j===7?'<button onclick="epoch(\'b\')">Vuelo de 1956–57</button>':'')+
@@ -122,7 +123,7 @@ function mostrarEra10(){
  $('sub').textContent='Interpretación · relieve y cauce actuales';
 }
 function portada11(){
- return '<a class="enlace11" href="historia.html">Badajoz en 10 minutos · 100 fichas ↗</a>'
+ return '<a class="enlace11" href="historia.html">Badajoz en 10 minutos · {{totalFichas}} fichas ↗</a>'
 }
 function tema10(k){
  const a=$('vistas10');
@@ -134,7 +135,7 @@ function tema10(k){
  }else if(k===1){
  a.innerHTML=portada11()+'<button onclick="leer10(\'inicio\')">Leer las ocho eras desde el principio ↗</button><p>Ocho miradas sobre el relieve moderno. Cada escena distingue las huellas interpretadas de los edificios documentados.</p><div class="grid10">'+tiempos10.map(([n,t],i)=>boton('abrirEra10('+i+')',n,'0'+(i+1)+' · '+t)).join('')+'</div><p>Para 930–1022 contamos con noticias de 936 y 973. <a href="historia.html#era3">Lee los indicios y sus límites.</a></p>'
  }else{
-  let h=portada11();
+  let h=portada11()+'<a class="enlace11" href="subsuelo.html">Bajo la Alcazaba · Ocho capas ↓</a>';
   for(let grupo of ['Personajes','Batallas','Leyendas','Calles','Lugares']){
     let items=biblioteca10.map(([g,n,t,gr],i)=>g===grupo?boton('relato10('+i+')',n,gr+' · '+t):'').join('');
     for(let i=0;i<cards.length;i++)if((i===7?'Leyendas':[1,12].includes(i)?'Calles':'Lugares')===grupo)

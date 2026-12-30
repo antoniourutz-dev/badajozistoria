@@ -21,7 +21,7 @@ with sync_playwright() as pw:
  pg.wait_for_function('document.fonts.status==="loaded" && document.querySelector(".torre img").naturalWidth>0')
  def foto(n):
     if os.getenv('CAPTURAS'): pg.screenshot(path=str(Path(os.getenv('CAPTURAS'))/(n+'.jpg')),quality=85)
- assert ev("pruebas.length===100 && new Set(pruebas.map(p=>p.id)).size===100")
+ assert ev("pruebas.length===118 && new Set(pruebas.map(p=>p.id)).size===118")
  assert ev("pruebas.every(p=>p.querySelector('ol a').href.startsWith('https://'))")
  assert ev("Array.from(document.querySelectorAll('a.cita')).every(a=>el(a.hash.slice(1))?.classList.contains('prueba'))")
  assert ev("Array.from(document.querySelectorAll('article .relato p:not(.abierto)')).every(p=>!!p.querySelector('.cita'))")
@@ -44,7 +44,7 @@ with sync_playwright() as pw:
  pg.locator('#grado').select_option('Debatido')
  assert not pg.locator('#M33').is_visible()
  pg.locator('#limpiar').click()
- assert len(pg.locator('.prueba:visible').all())==100
+ assert len(pg.locator('.prueba:visible').all())==118
  pg.locator('a[data-filtro="1"]').click()
  assert pg.locator('#A1').is_visible() and not pg.locator('#B1').is_visible()
  pg.goto(url+'historia.html#M09')
@@ -54,5 +54,45 @@ with sync_playwright() as pw:
  pg.wait_for_function("el('M30').open")
  assert pg.locator('#M30 ol a').count()==4
  print('Control de anclas y filtros OK')
+ pg.goto(url+'subsuelo.html')
+ pg.wait_for_function('document.fonts.status==="loaded" && document.querySelectorAll("[data-capa]").length===15')
+ pg.set_viewport_size(dict(width=1260,height=886))
+ foto('subsuelo12')
+ assert pg.locator('.pieza:visible').count()==1
+ assert pg.locator('#anterior').is_disabled()
+ for i in range(1,9):
+    pg.locator('.selector a').nth(i-1).click()
+    assert pg.locator('#capa'+str(i)).is_visible()
+    assert pg.url.endswith('#capa'+str(i))
+    assert pg.locator('.pieza:visible a').first.get_attribute('href')=='historia.html#U0'+str(i)
+ assert pg.locator('#siguiente').is_disabled()
+ pg.locator('#anterior').click()
+ assert pg.locator('#capa7').is_visible()
+ pg.locator('#solo').click()
+ assert pg.locator('#solo').get_attribute('aria-pressed')=='true'
+ pg.locator('#giro').focus()
+ pg.keyboard.press('End')
+ assert pg.locator('[data-capa]').count()==7
+ pg.keyboard.press('Home')
+ assert pg.locator('[data-capa]').count()==8
+ pg.goto(url+'subsuelo.html#capa5')
+ pg.reload()
+ assert pg.locator('#capa5').is_visible()
+ foto('vasar12')
+ pg.locator('[data-capa="4"] circle').first.click()
+ assert pg.locator('#capa4').is_visible()
+ pg.go_back()
+ assert pg.locator('#capa5').is_visible()
+ for n in (390,320):
+    pg.set_viewport_size(dict(width=n,height=825))
+    pg.evaluate('window.scrollTo(0,0)')
+    assert ev('document.documentElement.scrollWidth')==n
+    foto('perfil'+str(n))
+ pg.locator('#capa5 a[href="historia.html#U10"]').click()
+ pg.wait_for_function("el('U10')?.open")
+ assert 'D12-01' in pg.locator('#U10').inner_text()
+ pg.locator('#U10 a[href="subsuelo.html#capa5"]').click()
+ assert pg.locator('#capa5').is_visible()
+ print('Perfiles, navegación, teclado, fichas y móvil OK')
  assert not errors
  br.close()

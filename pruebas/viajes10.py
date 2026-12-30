@@ -77,7 +77,7 @@ with sync_playwright() as pw:
  assert ev("!failed.length")
  print('Historias, vuelos históricos y móvil OK')
  if not args:
-    pg.wait_for_function("DB.filter(a=>a[4]===-12).length===100")
+    pg.wait_for_function("DB.filter(a=>a[4]===-12).length===118")
     assert ev("DB.filter(a=>a[4]===-13).length===8")
     ev("salir10();menu10(1)")
     assert pg.locator('#vistas10 a.enlace11').count()==1
