@@ -35,6 +35,7 @@ function ficha9(q){
  href('Criterios y discrepancias','metodo.html')+(bz9.destinos?.[q.clave]?href('Ver en el plano del casco','casco.html?cuerpo='+q.clave):'')+'</div>';
 }
 async function entrada9(){
+ if(pageParams.has('lugar')&&verLugar13(pageParams.get('lugar')))return;
  const era=Number(pageParams.get('era')),vehiculo=pageParams.get('vuelo');
  if(Number.isInteger(era)&&era>=1&&era<=8)return abrirEra10(era-1);
  if(['avioneta','globo','ciguena'].includes(vehiculo)){puente(0);yaw=-2.52;elegir10(vehiculo);return}

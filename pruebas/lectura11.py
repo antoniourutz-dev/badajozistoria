@@ -52,7 +52,7 @@ with sync_playwright() as pw:
  assert '936' in pg.locator('#M09').inner_text()
  pg.goto(url+'historia.html#M30')
  pg.wait_for_function("el('M30').open")
- assert pg.locator('#M30 ol a').count()==4
+ assert pg.locator('#M30 ol li').count()==4
  print('Control de anclas y filtros OK')
  pg.goto(url+'subsuelo.html')
  pg.wait_for_function('document.fonts.status==="loaded" && document.querySelectorAll("[data-capa]").length===15')
@@ -94,5 +94,41 @@ with sync_playwright() as pw:
  pg.locator('#U10 a[href="subsuelo.html#capa5"]').click()
  assert pg.locator('#capa5').is_visible()
  print('Perfiles, navegación, teclado, fichas y móvil OK')
+ pg.goto(url+'lugares.html')
+ pg.wait_for_function('document.fonts.status==="loaded" && document.body.classList.contains("activo")')
+ assert ev('lugares.length===27')
+ assert pg.locator('article:visible').count()==1
+ pg.set_viewport_size(dict(width=1250,height=860))
+ foto('lugares13')
+ pg.fill('#q','Puerta de Palmas')
+ assert pg.locator('#palmas').is_visible()
+ assert 'palmas' in pg.url
+ pg.fill('#q','crátera')
+ assert pg.locator('#muela').is_visible()
+ pg.locator('#borrar').click()
+ for z in ['raya','fortaleza','casco','barrios','entorno']:
+    pg.locator('#z').select_option(z)
+    assert ev("Array.from(document.querySelectorAll('.opcion:not([hidden])')).every(x=>x.dataset.zona===el('z').value)")
+    assert pg.locator('article:visible').count()==1
+ pg.fill('#q','Otra ciudad')
+ assert pg.locator('article:visible').count()==0
+ pg.locator('#borrar').click()
+ for w in [390,320]:
+    pg.set_viewport_size(dict(width=w,height=835))
+    pg.locator('#destino').select_option('espantaperros')
+    assert pg.locator('#espantaperros').is_visible()
+    assert ev('document.documentElement.scrollWidth')==w
+    foto('indice'+str(w))
+ pg.locator('#espantaperros .fila').first.click()
+ pg.wait_for_function("document.getElementById('C1')?.open")
+ pg.goto(url+'historia.html#M09')
+ pg.wait_for_function("el('M09').open")
+ assert 'Dialnet' in pg.locator('#M09').inner_text()
+ pg.context.grant_permissions(['clipboard-write','clipboard-read'])
+ pg.locator('#M09 button[data-copiar]').click()
+ pg.wait_for_function("el('M09').querySelector('textarea')||el('M09').innerText.includes('copiadas')")
+ referencia=ev("el('M09').querySelector('textarea')?.value || navigator.clipboard.readText()")
+ assert all(k in referencia for k in ['#M09','Bruno Franco','pp. 79','90406.pdf'])
+ print('Índice por zonas y referencias copiables OK')
  assert not errors
  br.close()

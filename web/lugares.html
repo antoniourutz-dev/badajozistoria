@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ciudad por lugares · Badajozistoria</title>
+<meta name="description" content="Busca una calle, una puerta, un barrio o un personaje y sigue su historia en documentos, relatos y escenas de Badajoz.">
+<link rel="stylesheet" href="data/tipos.css">
+<style>
+*{box-sizing:border-box}
+:root{--papel:#faf7ee;--verde:#153e37;--teja:#943d24;--linea:#d7d4c6;--tinta:#1f302a;--gris:#51645b}
+body{margin:0;color:var(--tinta);background:var(--papel);font:16px/1.53 D,system-ui,sans-serif}
+html{scroll-padding-top:12px}
+a{color:var(--verde);text-underline-offset:.2em}
+a:hover{color:var(--teja)}:focus-visible{outline:3px solid #bc6930;outline-offset:3px}
+a,button,input,select{touch-action:manipulation}
+button,select{cursor:pointer}
+header{border-bottom:1px solid var(--linea)}
+.barra,main{max-width:1280px;margin:auto;padding:0 clamp(16px,5vw,68px)}
+.barra,.marca,.acciones{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.barra{min-height:70px;gap:23px}
+.barra a,.acciones a{font-weight:bold;text-decoration:none;font-size:14px}
+.barra .marca{margin-right:auto;gap:7px;font:26px F,Georgia,serif;letter-spacing:-.04em}
+.marca svg{width:33px;height:40px}
+.boton,button{background:var(--verde);padding:11px 15px;border:none;border-radius:6px;color:white;font:600 14px D,system-ui;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.boton:hover,button:hover{background:#245b4e;color:white}
+h1,h2{font-family:F,Georgia,serif;line-height:1.04;font-weight:400;letter-spacing:-.04em;margin:0;color:var(--verde);text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,72px);margin:28px 0}
+h1 i{color:var(--teja)}
+h2{font-size:clamp(29px,3.55vw,52px);margin:12px 0}
+.meta{letter-spacing:.11em;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--teja)}
+.busca{display:grid;grid-template-columns:1.42fr 1fr auto;gap:10px;align-items:end}
+label{font-weight:600;font-size:14px;min-width:0}
+select,input{font:16px D,system-ui;color:var(--verde);margin-top:5px;border:1px solid #babfae;border-radius:6px;min-width:0;width:100%;background:#fffef9;height:45px;padding:4px 11px}
+.busca button{height:45px}
+#estado{margin:12px 0 17px;font-size:14px;color:var(--gris)}
+.libro{display:grid;grid-template-columns:minmax(265px, .75fr) 1.35fr;gap:clamp(25px,4vw,70px);border-top:1px solid var(--linea);padding-top:20px;align-items:start}
+nav{display:grid;gap:3px;max-height:min(65vh,710px);overflow-y:auto;overscroll-behavior:contain;padding:4px 13px 4px 4px;scrollbar-color:#86a193 transparent}
+.opcion{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--linea);text-decoration:none;font-weight:bold;min-height:46px}
+.opcion b{color:var(--teja);font-size:13px;font-variant-numeric:tabular-nums}
+.opcion[aria-current],.opcion[aria-current] b{color:white;background:var(--verde);border-radius:5px}
+article{margin:4px 0 24px}
+.pregunta{font:clamp(18px,1.56vw,21px)/1.52 L,Georgia,serif;max-width:51ch;margin:12px 0 18px}
+.acciones{margin:10px 0 22px}
+.acciones a:not(.boton){text-decoration:underline}
+.fila{display:grid;grid-template-columns:48px 1fr 25px;align-items:center;border-top:1px solid var(--linea);text-decoration:none;padding:12px 2px;gap:6px}
+.fila:hover{background:#fffdf6}
+.fila span{font:23px/1.21 F,Georgia,serif;letter-spacing:-.025em}
+.fila b,.fila em{font-size:14px;color:var(--teja);font-style:normal}
+.fila em{font-size:21px}
+.fila small{display:block;color:var(--gris);font:600 12px/1.5 D,system-ui;margin-bottom:3px;letter-spacing:.012em}
+footer{border-top:1px solid var(--linea);padding:18px 0 60px;display:flex;flex-wrap:wrap;gap:15px;font-size:13px;color:var(--gris)}
+footer p{max-width:92ch;margin:0}
+[hidden]{display:none!important}
+#movil{display:none}
+@media(min-width:821px){nav{position:sticky;top:15px}}
+@media(max-width:820px){
+ .barra{gap:12px;min-height:58px}.barra .marca{font-size:20px;gap:4px}.marca svg{width:23px}
+ .barra .opcional{display:none}.barra a,.barra .boton{font-size:13px}
+ h1{margin:20px 0}.busca{grid-template-columns:1fr auto}.busca label:first-child{grid-column:1/-1}
+ .libro{display:block;padding:12px 0}.activo #movil{display:block;margin-bottom:22px}.activo nav{display:none}
+ .fila{grid-template-columns:32px 1fr 15px;gap:9px}.fila span{font-size:20px}
+ .fila b{font-size:13px}.fila small{font-size:11px}
+ .acciones{gap:10px}.acciones a{font-size:13px}
+ #estado{margin:10px 0 0}.libro{border:0}footer{margin-top:15px}
+}
+@media(max-width:390px){.barra .marca{font-size:18px}.barra .boton{min-height:36px;padding:7px 10px}.barra{gap:9px}.barra a{font-size:12px}}
+</style></head>
+<body>
+<header><div class="barra"><a href="historia.html" class="marca">{{marca}} Badajozistoria</a><a href="historia.html#indice" class="opcional">Ocho eras</a><a href="historia.html#fuentes">Fichas</a><a class="boton" href="/">Ciudad 3D</a></div></header>
+<main>
+<h1>Badajoz, <i>lugar a lugar</i></h1>
+<div class="busca"><label>Buscar en lugares y fichas<input type="search" id="q" placeholder="Puerta de Palmas, riada…" autocomplete="off"></label>
+<label>Zona<select id="z"><option value="">Todas las zonas</option>{{zonas}}</select></label><button id="borrar">Limpiar</button></div>
+<p role="status" id="estado">{{total}} lugares y recorridos</p>
+<div class="libro"><nav aria-label="Lugares">{{botones}}</nav><div>
+<label id="movil">Elegir lugar<select id="destino"></select></label>
+<div id="detalle">{{articulos}}</div></div></div>
+<footer><p>El índice agrupa fichas por afinidad histórica. Una misma pieza puede explicar más de un lugar. Los enlaces al visor abren escenas de lectura, algunas de ellas interpretativas. Las posiciones exactas desconocidas quedan sin marcador.</p>
+<a href="historia.html">Badajoz en 10 minutos</a><a href="subsuelo.html">Ocho capas bajo los pies</a><a href="data/lugares.json" download>Descargar índice</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const lugares=Array.from(document.querySelectorAll('.opcion')).map(a=>{
+ const id=a.hash.substring(1),p=el(id),titulo=a.querySelector('span').textContent;
+ return {a,p,id,titulo,clave:normal(titulo),palabras:normal(p.textContent+' '+p.dataset.texto)}
+});
+let actual=null;
+function pintar(id,guardar=false){
+ const t=normal(el('q').value),partes=t.split(' ').filter(x=>!['de','el','la','del','los','las','en',''].includes(x));
+ const lista=lugares.filter(v=>!(v.a.hidden=Boolean(el('z').value&&el('z').value!==v.a.dataset.zona||!partes.every(x=>v.palabras.includes(x)))));
+ const prioridad=v=>v.clave===t?3:v.clave.startsWith(t)?2:partes.every(x=>v.clave.includes(x))?1:0;
+ lista.sort((a,b)=>prioridad(b)-prioridad(a));
+ const nav=document.querySelector('nav');
+ for(const v of lista)nav.appendChild(v.a);
+ const seleccionado=lista.find(v=>v.id===id)||lista[0];
+ actual=seleccionado?.id;
+ el('destino').replaceChildren(...lista.map(v=>new Option(v.titulo,v.id,false,v===seleccionado)));
+ el('movil').hidden=!seleccionado;
+ for(const v of lugares){
+   v.p.hidden=v!==seleccionado;
+   if(v.p.hidden)v.a.removeAttribute('aria-current');
+   else{
+     v.a.setAttribute('aria-current','page');
+     const y=v.a.getBoundingClientRect(),r=nav.getBoundingClientRect();
+     if(y.top<r.top||y.bottom>r.bottom)nav.scrollTop+=y.top-r.top-8
+   }
+ }
+ el('estado').textContent=lista.length?lista.length===lugares.length?lugares.length+' lugares y recorridos':lista.length+(lista.length===1?' lugar':' lugares')+' de '+lugares.length:'Sin resultados en esta selección. Prueba otra palabra o cambia la zona.';
+ if(guardar)history.replaceState(null,'',location.pathname+(actual?'#'+actual:''));
+}
+function abrir(id){
+ if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ pintar(id)
+}
+for(const v of lugares)v.a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();abrir(v.id);v.a.focus({preventScroll:true})}};
+el('destino').onchange=()=>abrir(el('destino').value);
+el('borrar').onclick=()=>{el('q').value='';el('z').value='';pintar('',true);el('q').focus()};
+for(const k of ['q','z'])el(k).oninput=()=>pintar('',true);
+function ir(){const id=location.hash.slice(1);el('z').value='';el('q').value='';pintar(id);window.scrollTo(0,0)}
+document.body.classList.add('activo');
+ir();
+window.addEventListener('hashchange',ir);
+window.addEventListener('load',()=>{if(location.hash)requestAnimationFrame(()=>window.scrollTo(0,0))});
+</script>
+</body></html>

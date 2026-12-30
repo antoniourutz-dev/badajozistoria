@@ -12,9 +12,9 @@ publicaciones={
  'bando':('Ayuntamiento de Badajoz · Bando de 5 de noviembre de 2026','https://www.aytobadajoz.es/es/ayto/noticias/noticia/60462/29-aniversario-de-la-tragedia-ocasionada-por-la-riada-del-5-y-6-de-noviembre-de-1997-en-badajoz'),
  'chg':('Confederación Hidrográfica del Guadiana · Riada de Badajoz','https://www.chguadiana.es/node/12817'),
  'pais':('El País · La lluvia se cobra 21 muertos en Badajoz','https://elpais.com/diario/1997/11/07/portada/878857201_850215.html'),
- 'est':('Riadas e inundaciones · Agosto de 2011','https://www.divulgameteo.es/uploads/Inundaciones-riadas-Toledo.pdf#page=50'),
+ 'est':('David López-Rey Lumbreras · Inundaciones y riadas históricas en la provincia de Toledo. Análisis meteorológico e impacto social, agosto de 2011','https://www.divulgameteo.es/uploads/Inundaciones-riadas-Toledo.pdf#page=50'),
  'junta':('Junta de Extremadura · Acto del 25 aniversario','https://www.juntaex.es/w/fernandez-vara-destaca-ejemplo-verdadera-solidaridad-en-badajoz-tras-la-riada?inheritRedirect=true'),
- 'asalto':('O Corneteiro de Badajoz · REE, LXXII, 2016','https://www.dip-badajoz.es/cultura/ceex/reex_digital/reex_LXXII/2016/T.%20LXXII%20n.%202%202016%20mayo-ag/85497.pdf#page=331'),
+ 'asalto':('Jacinto Jesús Marabel Matos · O corneteiro de Badajoz. REE, LXXII, 2016','https://www.dip-badajoz.es/cultura/ceex/reex_digital/reex_LXXII/2016/T.%20LXXII%20n.%202%202016%20mayo-ag/85497.pdf#page=331'),
  'guia':('Ayuntamiento · Recorriendo la Alcazaba','https://turismo.aytobadajoz.es/wp-content/uploads/2020/05/Recorriendo-Alcazaba.pdf#page=22'),
  'pajaritos':('Ayuntamiento · Ermita de los Pajaritos','https://www.aytobadajoz.es/es/ayto/monumentos/ermita-de-los-pajaritos')
 }

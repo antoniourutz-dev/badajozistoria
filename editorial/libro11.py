@@ -3,7 +3,7 @@ from html import escape as e,unescape
 from pathlib import Path
 import base64,json,re
 from .fuentes11 import nuevas
-from . import subsuelo
+from . import subsuelo,lugares
 from .capitulos11 import capitulos
 
 def limpio(t):
@@ -50,6 +50,10 @@ def generar(out):
     datos=fichas(s)
     fotos=ilustraciones(s,d)
     escribir=lambda nombre,dato:(d/nombre).write_text(json.dumps(dato,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    indices,rutas,_=lugares.catalogo(datos)
+    for k,r in datos.items():
+        r['lugares']=[slug for slug,_ in indices[k]]
+        r['accesos']=[lugares.alternativa(u) for _,u,_ in r['fuentes']]
     escribir('fichas.json',datos)
     escribir('indice-relatos.json',[[k,r['titulo'],r['fecha'],r['texto']] for k,r in datos.items()])
     # Los tipos y el emblema proceden del propio visor. Se conservan las licencias.
@@ -59,6 +63,7 @@ def generar(out):
     (d/'tipos.css').write_text(tipos,encoding='utf-8')
     marca=re.search('<div class="brand">(<svg.*?</svg>)',visor)[1]
     subsuelo.generar(out,datos,marca)
+    lugares.generar(out,datos,marca)
     for pagina in ['index.html','historias10.js']:
         p=out/pagina
         plantilla=p.read_text('utf-8')
@@ -96,7 +101,14 @@ def generar(out):
     assert len(partes)==8
     for k,r in sorted(datos.items(),key=lambda z:z[1]['era']):
         meta=' · '.join(filter(None,[r['fecha'],r['grado'],r['nota']]))
-        fuentes=''.join(f'<li><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(obra)} ↗</a><small>{e(localizador)}</small></li>' for obra,url,localizador in r['fuentes'])
+        fuentes=''
+        for (obra,url,localizador),acceso in zip(r['fuentes'],r['accesos']):
+            segundo=f'<a class="secundario" href="{e(acceso[1])}" target="_blank" rel="noopener noreferrer">{e(acceso[0])} ↗</a>' if acceso else ''
+            fuentes+=f'<li><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(obra)} ↗</a><small>{e(localizador)}</small>{segundo}</li>'
+        visitar=''.join(f'<a href="lugares.html#{slug}">{e(titulo)} ↗</a>' for slug,titulo in indices[k])
+        if any(rutas[slug][1] for slug,_ in indices[k]):
+            destino=next(slug for slug,_ in indices[k] if rutas[slug][1])
+            visitar+=f'<a href="/?lugar={destino}">Zona de lectura en el visor ↗</a>'
         j=r['era']
         enlace='alcazaba' if k.startswith('C') else capitulos[j-1][2]
         origen='Guía de la Alcazaba' if k.startswith('C') else 'Era '+str(j)
@@ -107,8 +119,8 @@ def generar(out):
             volver=f'<a href="subsuelo.html#{punto}">Abrir en el subsuelo ↗</a>'
         lista.append(f'''<details class="prueba" id="{k}" data-era="{j}" data-grado="{e(r['grado'])}">
         <summary><b>{k}</b><span><small>{e(meta)}</small>{e(r['titulo'])}</span></summary>
-        <div class="detalle"><p>{e(r['texto'])}</p><ol>{fuentes}</ol>
-        <div class="acciones">{volver}<a href="#era{j}">Volver a la era {j}</a><a href="data/lecturas.html#{enlace}">{origen} · lectura completa ↗</a></div></div></details>''')
+        <div class="detalle"><p>{e(r['texto'])}</p><ol>{fuentes}</ol><button class="copiar13" type="button" data-copiar="{k}">Copiar referencias</button>
+        <div class="acciones">{visitar}{volver}<a href="#era{j}">Volver a la era {j}</a><a href="data/lecturas.html#{enlace}">{origen} · lectura completa ↗</a></div></div></details>''')
     html=(out/'historia.html').read_text(encoding='utf-8')
     for key,v in dict(marca=marca,total=str(len(datos)),intro=fig('torre',True),nav=''.join(nav),opciones=''.join(opciones),capitulos=''.join(partes),fichas=''.join(lista)).items():
         assert '{{'+key+'}}' in html

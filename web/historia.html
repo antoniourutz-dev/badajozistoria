@@ -98,18 +98,21 @@ dialog form{display:flex;align-items:center;justify-content:space-between;gap:12
  .acciones{gap:11px}.acciones a,.relato .acciones a{font-size:13px}.relato .acciones{gap:10px}dialog{padding:18px}
 }
 @media(max-width:374px){.barra .marca svg{display:none}.barra{padding:0 10px;gap:7px}.barra .marca{font-size:17px}h1{font-size:45px}}
+.detalle .secundario{display:inline-block;font-size:13px;font-weight:bold;margin:0 12px 3px 0}
+ .copiar13{min-height:32px;font-size:12px;padding:6px 11px;margin:9px 0}
+ .detalle li{overflow-wrap:anywhere}
 </style></head>
 <body>
-<header><div class="barra"><a href="#inicio" class="marca">{{marca}} Badajozistoria</a><a href="#indice" class="opcional">Ocho eras</a><a href="subsuelo.html" class="opcional">Subsuelo</a><a href="#fuentes">Fichas</a><a class="boton" href="/">Ciudad 3D</a></div></header>
+<header><div class="barra"><a href="#inicio" class="marca">{{marca}} Badajozistoria</a><a href="#indice" class="opcional">Ocho eras</a><a href="lugares.html" class="opcional">Lugares</a><a href="#fuentes">Fichas</a><a class="boton" href="/">Ciudad 3D</a></div></header>
 <main id="inicio">
 <div class="portada"><div><div class="meta">Badajoz en 10 minutos</div><h1>La ciudad<br>que mira al<br><i>Guadiana</i></h1>
 <p class="intro">Dos piedras que abrían una puerta. Un jueves del siglo X en que salió una expedición. Dos pescadores sin nombre. Sigue las huellas de Badajoz desde el cerro de la Muela.</p>
-<div class="acciones"><a class="boton" href="#era1">Empezar a leer ↓</a><a href="#fuentes">{{total}} fichas y sus fuentes</a><a href="subsuelo.html">Excavar bajo la Alcazaba ↓</a></div></div>{{intro}}</div>
+<div class="acciones"><a class="boton" href="#era1">Empezar a leer ↓</a><a href="#fuentes">{{total}} fichas y sus fuentes</a><a href="lugares.html">Lugares y barrios →</a><a href="subsuelo.html">Excavar bajo la Alcazaba ↓</a></div></div>{{intro}}</div>
 <nav id="indice" aria-label="Elegir una era">{{nav}}</nav>
 {{capitulos}}
 <section class="archivo" id="fuentes">
 <div class="meta">Cuaderno de investigación</div><h2>De dónde sale cada historia</h2>
-<p>Pulsa una referencia en el texto para consultar la evidencia sin perder el hilo. Las fichas de Espantaperros se agrupan con la cuarta era y también recogen las reformas de siglos posteriores.</p>
+<p>Pulsa una referencia en el texto para consultar la evidencia sin perder el hilo. Si una publicación externa no se abre, puedes copiar la referencia y el localizador. Los enlaces a catálogos sirven para identificar la obra. Las fichas de Espantaperros se agrupan con la cuarta era y también recogen las reformas de siglos posteriores.</p>
 <div class="filtros">
 <label>Palabra, lugar o autor<input type="search" id="buscar" placeholder="Puerta de Palmas, siglo X, Sabur…" autocomplete="off"></label>
 <label>Periodo<select id="periodo"><option value="">Todas las eras</option>{{opciones}}</select></label>
@@ -118,7 +121,7 @@ dialog form{display:flex;align-items:center;justify-content:space-between;gap:12
 <p role="status" id="recuento">{{total}} fichas</p><div id="resultados">{{fichas}}</div>
 </section>
 </main>
-<footer class="fin"><a href="#inicio">Volver arriba ↑</a><a href="/?visita=historias">Personajes, batallas y leyendas</a><a href="data/fichas.json" download>Descargar fichas</a><a href="https://github.com/antoniourutz-dev/badajozistoria/blob/main/documentacion/investigacion-v12.md">Investigación abierta</a></footer>
+<footer class="fin"><a href="#inicio">Volver arriba ↑</a><a href="/?visita=historias">Personajes, batallas y leyendas</a><a href="data/fichas.json" download>Descargar fichas</a><a href="https://github.com/antoniourutz-dev/badajozistoria/blob/main/documentacion/investigacion-v13.md">Investigación abierta</a></footer>
 <dialog id="cita" aria-labelledby="tit"><form method="dialog"><div id="tipo" class="meta"></div><button>Cerrar ×</button></form><h3 id="tit"></h3><div id="dato"></div></dialog>
 <script src="lectura11.js"></script>
 </body></html>

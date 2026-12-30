@@ -1,6 +1,6 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v12, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v13, en castellano.
 
 ## Leer la ciudad
 
@@ -8,7 +8,9 @@ Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con s
 
 [Ocho capas bajo los pies](https://badajozistoria.vercel.app/subsuelo.html) sigue el sondeo de 1996 en la Puerta de Carros. Gira los dos perfiles, aísla los estratos y abre las publicaciones desde cada nivel. Las formas son esquemáticas y no se pueden medir sobre el dibujo. [Capa 5](https://badajozistoria.vercel.app/subsuelo.html#capa5) · [El sitio de 1811](https://badajozistoria.vercel.app/subsuelo.html#bateria) · [El polen del Baluarte de Santiago](https://badajozistoria.vercel.app/subsuelo.html#polen)
 
-[Registro de la v12](documentacion/investigacion-v12.md) · [Registro de investigación de la v11](documentacion/investigacion-v11.md) · [Datos con referencias](https://badajozistoria.vercel.app/data/fichas.json)
+[Badajoz, lugar a lugar](https://badajozistoria.vercel.app/lugares.html) reúne 27 lugares y recorridos. Puedes escribir «Puerta de Palmas», filtrar por zonas, pasar de una ficha a otra y copiar las referencias. Trece entradas abren una escena en el visor. La [ficha de Espantaperros](https://badajozistoria.vercel.app/lugares.html#espantaperros) permite pasar de los debates sobre la torre a la historia de la campana.
+
+[Registro de la v13](documentacion/investigacion-v13.md) · [Registro de la v12](documentacion/investigacion-v12.md) · [Registro de investigación de la v11](documentacion/investigacion-v11.md) · [Datos con referencias](https://badajozistoria.vercel.app/data/fichas.json)
 
 ## Entrar en el visor
 
@@ -41,6 +43,9 @@ El menú **Luz y visitas** incluye enlaces a tres visores de estudio.
 | Ruta en el servidor local | Contenido |
 | --- | --- |
 | / | Ciudad 3D, lector de ocho eras, historias y fuentes |
+| /historia.html | Las ocho eras y las evidencias de la lectura |
+| /lugares.html | Explorador de lugares, zonas y recorridos |
+| /subsuelo.html | Puerta de Carros, perfiles y hallazgos de otras excavaciones |
 | /atlas.html | Trece vistas y referencias de las tres hojas de reproducción restringida |
 | /casco.html | Estado de las alturas de 6.028 partes de edificios en el sector central |
 | /metodo.html | Criterios de alturas, 12 discrepancias y enlaces a la malla |
@@ -70,6 +75,7 @@ python3 pruebas/recorrido.py
 python3 pruebas/casco9.py
 python3 pruebas/viajes10.py
 python3 pruebas/lectura11.py
+python3 pruebas/lugares13.py
 ```
 
 `fotogrametria/triangular.py` permite contrastar puntos con observaciones ya calibradas. [Protocolo y alcance](fotogrametria/README.md).

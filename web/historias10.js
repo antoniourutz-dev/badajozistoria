@@ -32,7 +32,7 @@ const apoyos10={
 function relato10(i){
  $('explora10').close();reset();let [grupo,n,t,grado,x,z,relato,limite,obra,url,calle,libro]=biblioteca10[i];
  mode='today';X=x;Z=z;dist=i===8?608:grupo==='Batallas'?770:grupo==='Leyendas'?425:201;Y=5;pitch=.84;yaw=.22;labels=true;aim=[n,x,z,18];state();reveal();
- read('<small>'+grupo+' · '+grado+'</small><h1>'+n+'</h1><p><strong>'+t+'</strong></p><div class="story"><p>'+relato+'</p></div><div class="fact"><small>Ficha de evidencia · '+grado+'</small><p>'+limite+'</p>'+href(obra,url)+(apoyos10[i]||[]).map(([a,b])=>href(a,b)).join('')+'</div><div class="row">'+
+ read('<small>'+grupo+' · '+grado+'</small><h1>'+n+'</h1><p><strong>'+t+'</strong></p><div class="story"><p>'+relato+'</p></div><div class="fact"><small>Ficha de evidencia · '+grado+'</small><p>'+limite+'</p>'+href(obra,url)+(apoyos10[i]||[]).map(([a,b])=>href(a,b)).join('')+'</div>'+indice13('r'+i)+'<div class="row">'+
  (calle!=null?'<button onclick="ir9('+calle+')">Ir a pie</button>':'')+(i===6?'<button onclick="ir9(2)">Pasear por Menacho</button>':'')+
  (i===11?'<button onclick="relato10(12)">La leyenda</button>':i===12?'<button onclick="relato10(11)">El pintor</button>':'')+
  (i===3?'<button onclick="relato10(8)">La Puerta de la Traición</button>':'')+
@@ -135,7 +135,7 @@ function tema10(k){
  }else if(k===1){
  a.innerHTML=portada11()+'<button onclick="leer10(\'inicio\')">Leer las ocho eras desde el principio ↗</button><p>Ocho miradas sobre el relieve moderno. Cada escena distingue las huellas interpretadas de los edificios documentados.</p><div class="grid10">'+tiempos10.map(([n,t],i)=>boton('abrirEra10('+i+')',n,'0'+(i+1)+' · '+t)).join('')+'</div><p>Para 930–1022 contamos con noticias de 936 y 973. <a href="historia.html#era3">Lee los indicios y sus límites.</a></p>'
  }else{
-  let h=portada11()+'<a class="enlace11" href="subsuelo.html">Bajo la Alcazaba · Ocho capas ↓</a>';
+  let h=portada11()+'<a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="subsuelo.html">Bajo la Alcazaba · Ocho capas ↓</a>';
   for(let grupo of ['Personajes','Batallas','Leyendas','Calles','Lugares']){
     let items=biblioteca10.map(([g,n,t,gr],i)=>g===grupo?boton('relato10('+i+')',n,gr+' · '+t):'').join('');
     for(let i=0;i<cards.length;i++)if((i===7?'Leyendas':[1,12].includes(i)?'Calles':'Lugares')===grupo)
@@ -169,6 +169,7 @@ function preparar10(){
  for(const [i,[g,n,t,,x,z]] of biblioteca10.entries())DB.push([n,x,z,g,-10,norm(n+' '+t+' '+g),i]);
  for(const [i,[n,,ids]] of ruta9.entries())DB.push(['A pie · '+n,0,0,'',-11,norm('paseo calle '+n),i]);
  for(const [j,a] of tiempos10.entries())DB.push(['Era '+(j+1)+' · '+a[0],a[3],a[4],'',-13,norm('era '+(j+1)+' '+a[0]+' '+a[1]+' '+a[7]),j]);
+ for(const [slug,[titulo]] of Object.entries(rutas13))DB.push(['Archivo · '+titulo,0,0,'',-14,norm('archivo lugar '+titulo),slug]);
  fetch('data/indice-relatos.json').then(res=>{
   if(!res.ok)throw Error('Índice no disponible');
   return res.json()
@@ -188,4 +189,21 @@ function preparar10(){
   b.onclick=()=>{visita10.altura=clamp(visita10.altura+Number(b.dataset.altura),60,650);animate()}
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&visita10.tipo&&visita10.tipo!=='persona'&&!visita10.pausa)pausar10()});
+}
+
+// El generador comprueba las claves de cada lugar antes del despliegue.
+const rutas13=/*rutas13*/{},origen13=/*origen13*/{};
+function verLugar13(slug){
+ if(!Object.hasOwn(rutas13,slug))return false;
+ const destino=rutas13[slug][1];
+ if(!destino){location.href='lugares.html#'+slug;return true}
+ const i=Number(destino.slice(1));
+ if(destino[0]==='p')go(i);
+ else if(destino[0]==='b')puente(i);
+ else relato10(i);
+ return true
+}
+function indice13(clave){
+ const slug=origen13[clave];
+ return slug?'<a class="enlace11" href="lugares.html#'+slug+'">'+textEsc(rutas13[slug][0])+' · Consultar fichas ↗</a>':''
 }
