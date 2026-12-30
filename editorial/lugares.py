@@ -18,7 +18,9 @@ lugares=[
  ('asedio','fortaleza','El recinto alto en 1169','¿Era lo mismo entrar en la ciudad que tomar la Alcazaba?','E1 E2 E3 E4 E5 E6 M37 M16','r3'),
  ('coracha','fortaleza','La Coracha y la Puerta de la Traición','¿Cómo llegaron a asociarse distintas traiciones con una puerta?','M15 M37 E3','r8'),
  ('castillo','fortaleza','Santa María del Castillo','¿Qué diferencia hay entre la sede provisional del cabildo y una catedral?','M16 M17 M18 M21 M22',''),
- ('catedral','casco','Catedral de San Juan Bautista','¿Por qué tuvo que volver el cabildo al Castillo después de la boda real?','M17 M18 M20 M21 M22 F4 M23 M24 M25 M28',''),
+ ('catedral','casco','Catedral de San Juan Bautista','¿Por qué tuvo que volver el cabildo al Castillo después de la boda real?','M17 M18 M20 M21 M22 F4 M23 M24 M25 M28 N01 N02 N03 N04 N05 N06 N07 N08 N09 N10 N11 N12 N13 N14 N15 N16 N17 N18','c0'),
+ ('descalzas','casco','Plaza de López de Ayala y las Descalzas','¿Cómo acabó una comunidad de religiosas en la casa destinada a hospital?','N18 N20 N21 N22 N27 N24 N25 N26 N13 N14 N16','c1'),
+ ('minayo','casco','Plaza de Minayo y San Sebastián','¿Qué quedó en el Campo de San Francisco cuando se marcharon las religiosas?','N19 N20 N22 N23 N25 N26','c2'),
  ('madre-de-dios','casco','Calle Madre de Dios','¿Qué nos dicen los hallazgos del número 19 sobre el uso de la ladera?','M01 A5',''),
  ('santa-catalina','casco','Convento de Santa Catalina','¿Cómo se repartió la antigua manzana del convento?','M43',''),
  ('santiago','fortaleza','Baluarte de Santiago','¿Qué se puede saber de la ribera por el polen conservado bajo el aparcamiento?','U16 U17',''),
@@ -76,6 +78,10 @@ def generar(out,datos,marca):
             acciones+=f'<a class="boton" href="/?lugar={slug}">Visitar en el visor ↗</a>'
         if slug in lecturas:
             acciones+=f'<a href="subsuelo.html#{lecturas[slug]}">Abrir el subsuelo ↗</a>'
+        if slug in ['descalzas','minayo']:
+            acciones+='<a href="catedral.html#mudanza">Leer la mudanza de las Descalzas ↗</a>'
+        if slug=='catedral':
+            acciones+='<a href="catedral.html">Leer la historia del edificio ↗</a>'
         if slug=='gevora':
             acciones+='<a href="data/lecturas.html#gevora">Comparar los vuelos ↗</a>'
         if slug=='caya':

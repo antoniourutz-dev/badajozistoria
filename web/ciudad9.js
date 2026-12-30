@@ -5,7 +5,9 @@ const ruta9=[
  ['Moreno Zancudo','moreno-zancudo',[96634404,96634523],true],
  ['Menacho','menacho',[685807083],false],
  ['Montesinos','montesinos',[688208094],false],
- ['Vasco Núñez','vasco-nunez',[609254624],false]
+ ['Vasco Núñez','vasco-nunez',[609254624],false],
+ ['Plaza de López de Ayala','descalzas',[882789159,882789160],false],
+ ['Plaza de Minayo','minayo',[275675917,275675920,96634787,754326569,754326571,754326572],false]
 ];
 function arrancar9(model){
  for(const [id,, ,name,p] of model.roads)bz9.ejes.set(id,{name,p});
@@ -17,7 +19,7 @@ async function datos9(){
  const [datos,frentes]=await Promise.all([json('malla.json'),json('frentes.json')]);
  [bz9.malla,bz9.dudas]=datos;
  for(let f of frentes){
-  if(bz9.malla[f[6]]?.length>6)continue; // evitar tapar o prolongar los planos ajustados
+  if(f[6]===58239||bz9.malla[f[6]]?.length>6)continue; // evitar tapar o prolongar los planos ajustados
   let k=Math.floor((f[0]+f[2])/800)+'/'+Math.floor((f[1]+f[3])/800);
   if(!bz9.barrios.has(k))bz9.barrios.set(k,[]);
   bz9.barrios.get(k).push(f);
@@ -60,7 +62,8 @@ function tramo9(j){
  const [name,slug,ids,reverse]=ruta9[j],path=[];
  for(const id of ids){
   const chain=[...bz9.ejes.get(id).p];
-  if(reverse && id!==688208096)chain.reverse();
+  if(reverse && id!==688208096 || id===882789160)chain.reverse();
+  if(j>=5 && path.length && Math.hypot(path.at(-1)[0]-chain[0][0],path.at(-1)[1]-chain[0][1])>2)throw Error('Ejes de la plaza sin continuidad');
   for(let p of chain)if(!path.length||Math.hypot(path.at(-1)[0]-p[0],path.at(-1)[1]-p[1])>.05)path.push(p)
  }
  const pts=[0];for(let i=1;i<path.length;i++)pts.push(pts.at(-1)+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
@@ -76,9 +79,10 @@ function ir9(j){
  reset();$('fin8').click();mode='today';labels=false;walk=true;dist=48;pitch=-.085;Y=0;
  const r=bz9.tramo=tramo9(j);situar9(r,Math.min(11,r.L*.16));
  $('query').value='';$('answers').hidden=true;$('jump').selectedIndex=0;
- read('<small>Casco histórico · A pie</small><h1>Calle '+r.name+'</h1><div class="row"><button id="andar9" class="solid" onclick="andar9()">Iniciar paseo</button><button onclick="ir9('+j+')">Al inicio</button><button onclick="vista9()">Desde arriba</button></div>'+
+ read('<small>Casco histórico · A pie</small><h1>'+(j>=5?'':'Calle ')+r.name+'</h1><div class="row"><button id="andar9" class="solid" onclick="andar9()">Iniciar paseo</button><button onclick="ir9('+j+')">Al inicio</button><button onclick="vista9()">Desde arriba</button></div>'+
  '<p>Arrastra para mirar. Para salir del paseo automático y seguir por tu cuenta, usa las flechas o W, A, S, D.</p>'+
  '<div class="row"><button onclick="elegir10(\'persona\')">Tercera persona</button>'+enlaceCalle10(j)+'</div>'+
+ (j>=5?plaza14(j):'')+
  '<div class="ribnav">'+ruta9.map(([n],k)=>'<button class="'+(k===j?'on':'')+'" onclick="ir9('+k+')">'+n+'</button>').join('')+'</div>'+
  '<div class="row"><button onclick="puente(0,1)">Puente de Palmas</button><button onclick="squareWalk();article(5)">Plaza Alta</button><button onclick="alternar9()" id="realce9"></button></div>'+
  '<p class="note">Recorrido virtual de unos '+Math.round(r.L)+' m sobre ejes de OpenStreetMap. Las fachadas, el mobiliario y el pavimento se recrean para dar escala. No representan un inventario de puertas, comercios ni itinerarios accesibles.</p>'+

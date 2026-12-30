@@ -56,6 +56,10 @@ def preparar():
     for f in (ROOT/'web').iterdir():
         if f.is_file():shutil.copyfile(f,out/f.name)
     shutil.copyfile(ROOT/'editorial'/'fases.json',out/'data'/'fases.json')
+    figuras=out/'modelos15.js'
+    sombras=out/'oclusion15.js'
+    figuras.write_bytes(sombras.read_bytes()+figuras.read_bytes())
+    sombras.unlink()
     adaptar_edicion_web(out)
     from edicion9 import generar
     generar(out)

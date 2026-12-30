@@ -103,3 +103,9 @@ a.enlace11{display:flex;margin:12px 0}
 a.enlace11:hover,header a.portada11:hover{background:#883f27;color:white}
 #vistas10 p a{color:inherit;text-underline-offset:3px}
 @media(max-width:1060px){header a.portada11{display:none}}
+#paper #cota40[aria-pressed=true],#paper #cota41[aria-pressed=true],#paper #muestras14[aria-pressed=true]{background:#19483e;color:#fff}
+#paper .fact .row{margin-top:10px}
+#camara15{position:absolute;left:15px;z-index:7;color:white;background:#143d37ed;border:1px solid #fff6;padding:7px 12px;font-size:12px;border-radius:20px;box-shadow:0 2px 6px #143d3721}
+#camara15:hover,#camara15:focus-visible{background:#854029}
+#luz8[aria-expanded=true]~#camara15,#stage:has(#panel8:not([hidden])) #camara15{display:none}
+@media(max-width:600px){#camara15{left:10px;font-size:11px;padding:6px 9px}}

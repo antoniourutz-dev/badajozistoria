@@ -1,8 +1,10 @@
 """Prueba de interfaz. Requiere Playwright para Python y Chromium."""
-import os,sys,threading,functools,http.server
+import json,os,sys,threading,functools,http.server
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=Path(__file__).resolve().parents[1]
+total=len(json.loads((base/'dist/data/fichas.json').read_text('utf-8')))
+assert total>=145
 class Local(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Local,directory=str(base/'dist')))
@@ -26,6 +28,13 @@ with sync_playwright() as pw:
  print(ev('[visita10.tipo,walk,X,Z]'))
  assert ev("visita10.tipo==='persona' && visita10.modelos.persona.p.visible")
  foto('persona')
+ for i in range(4):
+    ev("$('camara15').click()")
+    assert ev('visita10.toma')==(i+1)%4
+    if i==0:
+       esperar()
+       foto('paseante')
+
  ev("$('persona10').click()")
  pg.wait_for_function('bz9.tramo.s>12')
  ev("$('persona10').click()")
@@ -40,6 +49,11 @@ with sync_playwright() as pw:
     assert ev("getComputedStyle($('pausa10')).color!==getComputedStyle($('pausa10')).backgroundColor")
     assert ev("$('tools7').hidden && !$('cross').hidden")
     foto(k)
+    if k=='ciguena':
+       ev("$('camara15').click()")
+       esperar()
+       foto('ciguena-lateral')
+
     ev("salir10()")
  for j in range(8):
     ev("abrirEra10("+str(j)+")")
@@ -77,13 +91,13 @@ with sync_playwright() as pw:
  assert ev("!failed.length")
  print('Historias, vuelos históricos y móvil OK')
  if not args:
-    pg.wait_for_function("DB.filter(a=>a[4]===-12).length===118")
+    pg.wait_for_function(f"DB.filter(a=>a[4]===-12).length==={total}")
     assert ev("DB.filter(a=>a[4]===-13).length===8")
     ev("salir10();menu10(1)")
     assert pg.locator('#vistas10 a.enlace11').count()==1
     ev("cerrarMenu10()")
-    assert ev('DB.filter(a=>a[4]===-14).length===27')
-    assert ev('Object.values(rutas13).filter(a=>a[1]).length===13')
+    assert ev('DB.filter(a=>a[4]===-14).length===29')
+    assert ev('Object.values(rutas13).filter(a=>a[1]).length===16')
     ev("verLugar13('espantaperros')")
     assert ev("!!$('paper').querySelector('a[href=\"lugares.html#espantaperros\"]')")
     ev("verLugar13('trinidad')")

@@ -53,6 +53,7 @@ function panelEra10(j){
  '<h2>'+a[7]+'</h2><p>'+a[8]+'</p><a class="enlace11" href="historia.html#era'+(j+1)+'">Leer esta etapa y sus fuentes →</a><div class="fact"><small>Reconstrucción interpretativa</small><p>'+a[9]+'</p><p>'+a[10]+'</p><p>Terreno del IGN y cauce actual de referencia según OpenStreetMap. Las marcas indican zonas de lectura.</p></div>'+
  '<div class="row">'+(r!==null?'<button onclick="article('+r+')">Ficha del lugar</button>':'')+
  ([0,3].includes(j)?'<a class="enlace11" href="subsuelo.html">Excavar Puerta de Carros ↓</a>':'')+
+ ([4,5,7].includes(j)?'<button onclick="ir14()">La Catedral hoy</button>':'')+
  (j===2?'<button onclick="relato10(9)">Sagrajas</button>':'')+(j===4?'<button onclick="relato10(11)">Luis de Morales</button>':'')+(j===5?'<button onclick="relato10(10)">Las brechas de 1812</button>':'')+
  (j===3?'<button onclick="relato10(3)">El asedio</button>':'')+(j===5?'<button onclick="relato10(4)">Batalla del Gévora</button>':'')+
  (j===7?'<button onclick="epoch(\'b\')">Vuelo de 1956–57</button>':'')+
@@ -131,11 +132,11 @@ function tema10(k){
  const boton=(evento,t,sub)=>'<button onclick="'+evento+'"><strong>'+textEsc(t)+'</strong><span>'+textEsc(sub)+'</span></button>';
  if(k===0){
   a.innerHTML=portada11()+'<div class="grid10">'+Object.entries(formatos10).map(([v,[n]],i)=>boton("elegir10('"+v+"')",n,['Vuela con motor sobre los tejados','Déjate llevar sobre el Guadiana','Planea y bate las alas','Sigue a tu caminante por detrás'][i])).join('')+
-  boton("elegir10('libre')",'Vista libre','Recorre la ciudad sin vehículo')+boton("ir9(0);elegir10('persona')",'Paseo por San Juan','Entra en la calle con el caminante')+'</div><p>Arrastra para orientar el vuelo. A y D giran, W acelera, S reduce la velocidad. E sube, Q baja. Pulsa espacio para detenerte. Los vehículos son modos de visita simulados.</p><h3>Recorridos a pie</h3><div class="grid10">'+ruta9.map(([n],i)=>boton("cerrarMenu10();ir9("+i+")",n,"Calle · "+Math.round(tramo9(i).L)+" m")).join('')+boton('cerrarMenu10();puente(0,1)','Puente de Palmas','Desde el tablero')+'</div>';
+  boton("elegir10('libre')",'Vista libre','Recorre la ciudad sin vehículo')+boton("ir9(0);elegir10('persona')",'Paseo por San Juan','Entra en la calle con el caminante')+'</div><p><a href="figuras.html"><strong>Ver las cuatro figuras en detalle ↗</strong></a></p><p>El botón de cámara cambia entre seguimiento, tres cuartos, perfil y frontal. Arrastra para orientar el vuelo. A y D giran, W acelera, S reduce la velocidad. E sube, Q baja. Pulsa espacio para detenerte. Los vehículos son modos de visita simulados.</p><h3>Recorridos a pie</h3><div class="grid10">'+ruta9.map(([n],i)=>boton("cerrarMenu10();ir9("+i+")",n,"Calle · "+Math.round(tramo9(i).L)+" m")).join('')+boton('cerrarMenu10();puente(0,1)','Puente de Palmas','Desde el tablero')+'</div>';
  }else if(k===1){
  a.innerHTML=portada11()+'<button onclick="leer10(\'inicio\')">Leer las ocho eras desde el principio ↗</button><p>Ocho miradas sobre el relieve moderno. Cada escena distingue las huellas interpretadas de los edificios documentados.</p><div class="grid10">'+tiempos10.map(([n,t],i)=>boton('abrirEra10('+i+')',n,'0'+(i+1)+' · '+t)).join('')+'</div><p>Para 930–1022 contamos con noticias de 936 y 973. <a href="historia.html#era3">Lee los indicios y sus límites.</a></p>'
  }else{
-  let h=portada11()+'<a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="subsuelo.html">Bajo la Alcazaba · Ocho capas ↓</a>';
+  let h=portada11()+'<a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="/?lugar=catedral">La Catedral en 3D ↗</a><a class="enlace11" href="subsuelo.html">Bajo la Alcazaba · Ocho capas ↓</a>';
   for(let grupo of ['Personajes','Batallas','Leyendas','Calles','Lugares']){
     let items=biblioteca10.map(([g,n,t,gr],i)=>g===grupo?boton('relato10('+i+')',n,gr+' · '+t):'').join('');
     for(let i=0;i<cards.length;i++)if((i===7?'Leyendas':[1,12].includes(i)?'Calles':'Lugares')===grupo)
@@ -151,23 +152,31 @@ function menu10(k=0){
  if(!readyView)return;
  $('fin8').click();if(v8.corte)cerrar8();tema10(k);$('explora10').showModal()
 }
+function plaza14(j){
+ const a=j===5;
+ return '<p>'+(a?'Las Descalzas llegaron a estas casas el 11 de mayo de 1674. Para adaptarlas a la clausura hubo que instalar un torno y preparar una capilla. El regidor que adelantó el dinero recuperó sus 357 reales el 5 de junio.':'En el Campo de San Francisco, el notario Jacinto Roque de Guzmán contó doce celdas y veintiuna alacenas en la casa que habían dejado las religiosas. Allí acabaría el Hospital de San Sebastián.')+'</p>'+
+ '<a class="enlace11" href="catedral.html#mudanza">Los cuatro coches de las Descalzas →</a>'+indice13(a?'c1':'c2')+
+ '<p class="note">Paseo por el entorno actual. No conocemos el itinerario de los coches ni la planta completa de 1674.</p>'
+}
 function enlaceCalle10(j){
+ if(j===5||j===6)return '<button onclick="ir9('+(j===5?6:5)+')">'+(j===5?'Ir a Minayo':'Ir a las Descalzas')+'</button>';
  const a=['relato10(6)','article(1)','relato10(0)','article(12)','relato10(7)'];
  return '<button onclick="'+a[j]+'">'+['Comercios y paseos','Historia de la calle','Quién fue Menacho','Bajo Montesinos','Los nombres de Vasco Núñez'][j]+'</button>'
 }
 function cerca10(x,z){
- const entradas=[];
+ const entradas=[[Math.hypot(2024-x,1483-z),'El traslado de las Descalzas','ir9(5)','Lugares'],[Math.hypot(2110-x,1687-z),'El Campo de San Francisco','ir9(6)','Lugares'],[Math.hypot(2233-x,1522-z),'Catedral de San Juan','ir14()','Lugares']];
  biblioteca10.forEach(([grupo,n,,,a,b],i)=>entradas.push([Math.hypot(a-x,b-z),n,'relato10('+i+')',grupo]));
  cards.forEach(({x:a,z:b,name},i)=>entradas.push([Math.hypot(a-x,b-z),name,'go('+i+')',i===7?'Leyendas':'Lugares']));
  const proxima=entradas.filter(e=>e[0]<=225).sort((a,b)=>a[0]-b[0]).slice(0,3);
  return '<h3>Historias del entorno</h3>'+(proxima.length?'<p>Referencias de lectura próximas a esta parte del edificio. La cercanía no acredita que el suceso ocurriera aquí.</p><div class="row">'+proxima.map(([d,n,cmd,g])=>'<button onclick="'+cmd+'">'+textEsc(n)+' · '+(g==='Leyendas'?'leyenda · ':'')+Math.round(d)+' m</button>').join('')+'</div>':'<p>Sin relato verificado a menos de 225 m en esta edición.</p>')+'<button onclick="menu10(2)">Todas las historias</button>'
 }
 function preparar10(){
+ DB.push(['3D · Catedral de San Juan',2233,1522,'',-15,norm('Catedral de San Juan Bautista Plaza de España Puerta del Perdón campanario'),0]);
  for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>{if(visita10.tipo)animate()});
  for(const [j,a] of tiempos10.entries())L['e'+j]={s:a[1],t:a[0],title:a[7]};
  for(const [i,c] of cards.entries())DB.push([c.name,c.x,c.z,'',i,norm(c.name+' '+c.tag+' '+c.title),-1]);
  for(const [i,[g,n,t,,x,z]] of biblioteca10.entries())DB.push([n,x,z,g,-10,norm(n+' '+t+' '+g),i]);
- for(const [i,[n,,ids]] of ruta9.entries())DB.push(['A pie · '+n,0,0,'',-11,norm('paseo calle '+n),i]);
+ for(const [i,[n,,ids]] of ruta9.entries())DB.push(['A pie · '+n,0,0,'',-11,norm('paseo calle '+n+(i===5?' plaza de las descalzas':i===6?' campo de San Francisco hospital de san sebastián':'')),i]);
  for(const [j,a] of tiempos10.entries())DB.push(['Era '+(j+1)+' · '+a[0],a[3],a[4],'',-13,norm('era '+(j+1)+' '+a[0]+' '+a[1]+' '+a[7]),j]);
  for(const [slug,[titulo]] of Object.entries(rutas13))DB.push(['Archivo · '+titulo,0,0,'',-14,norm('archivo lugar '+titulo),slug]);
  fetch('data/indice-relatos.json').then(res=>{
@@ -198,7 +207,9 @@ function verLugar13(slug){
  const destino=rutas13[slug][1];
  if(!destino){location.href='lugares.html#'+slug;return true}
  const i=Number(destino.slice(1));
- if(destino[0]==='p')go(i);
+ if(destino==='c0')ir14();
+ else if(destino==='c1'||destino==='c2')ir9(4+i);
+ else if(destino[0]==='p')go(i);
  else if(destino[0]==='b')puente(i);
  else relato10(i);
  return true

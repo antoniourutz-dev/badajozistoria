@@ -1,8 +1,10 @@
 """Prueba de interfaz. Requiere Playwright para Python y Chromium."""
-import os,sys,threading,functools,http.server
+import json,os,sys,threading,functools,http.server
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=Path(__file__).resolve().parents[1]
+total=len(json.loads((base/'dist/data/fichas.json').read_text('utf-8')))
+assert total>=145
 class Local(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Local,directory=str(base/'dist')))
@@ -21,7 +23,7 @@ with sync_playwright() as pw:
  pg.wait_for_function('document.fonts.status==="loaded" && document.querySelector(".torre img").naturalWidth>0')
  def foto(n):
     if os.getenv('CAPTURAS'): pg.screenshot(path=str(Path(os.getenv('CAPTURAS'))/(n+'.jpg')),quality=85)
- assert ev("pruebas.length===118 && new Set(pruebas.map(p=>p.id)).size===118")
+ assert ev(f"pruebas.length==={total} && new Set(pruebas.map(p=>p.id)).size==={total}")
  assert ev("pruebas.every(p=>p.querySelector('ol a').href.startsWith('https://'))")
  assert ev("Array.from(document.querySelectorAll('a.cita')).every(a=>el(a.hash.slice(1))?.classList.contains('prueba'))")
  assert ev("Array.from(document.querySelectorAll('article .relato p:not(.abierto)')).every(p=>!!p.querySelector('.cita'))")
@@ -44,7 +46,7 @@ with sync_playwright() as pw:
  pg.locator('#grado').select_option('Debatido')
  assert not pg.locator('#M33').is_visible()
  pg.locator('#limpiar').click()
- assert len(pg.locator('.prueba:visible').all())==118
+ assert len(pg.locator('.prueba:visible').all())==total
  pg.locator('a[data-filtro="1"]').click()
  assert pg.locator('#A1').is_visible() and not pg.locator('#B1').is_visible()
  pg.goto(url+'historia.html#M09')
@@ -96,7 +98,7 @@ with sync_playwright() as pw:
  print('Perfiles, navegación, teclado, fichas y móvil OK')
  pg.goto(url+'lugares.html')
  pg.wait_for_function('document.fonts.status==="loaded" && document.body.classList.contains("activo")')
- assert ev('lugares.length===27')
+ assert ev('lugares.length===29')
  assert pg.locator('article:visible').count()==1
  pg.set_viewport_size(dict(width=1250,height=860))
  foto('lugares13')

@@ -64,6 +64,11 @@ def generar(out):
     marca=re.search('<div class="brand">(<svg.*?</svg>)',visor)[1]
     subsuelo.generar(out,datos,marca)
     lugares.generar(out,datos,marca)
+    for pagina,testigo,valor in [('catedral14.js','/*cotas14*/{}',(out/'cotas14.json').read_text('utf-8').strip()),('catedral.html','{{marca}}',marca)]:
+        p=out/pagina
+        t=p.read_text('utf-8')
+        assert t.count(testigo)==1
+        p.write_text(t.replace(testigo,valor),'utf-8')
     for pagina in ['index.html','historias10.js']:
         p=out/pagina
         plantilla=p.read_text('utf-8')
@@ -94,6 +99,7 @@ def generar(out):
         foto=fig(['puerta','rio','sab','muro','molu','troca','puente','gev56'][j-1])
         enlaces={1:('capa1','Excavar Puerta de Carros'),3:('polen','El paisaje en el polen'),4:('capa1','El suelo almohade'),6:('bateria','Los restos de 1811'),8:('polen','La excavación del aparcamiento')}
         excavar=f'<a href="subsuelo.html#{enlaces[j][0]}">{enlaces[j][1]} ↗</a>' if j in enlaces else ''
+        if j==5:excavar+='<a href="catedral.html">Una obra de siglos ↗</a>'
         partes.append(f'''<article id="era{j}"><div class="parada"><div class="meta">0{j} &nbsp; / &nbsp; {e(periodo)}</div>
           <div class="lugar">{e(nombre)}</div><h2>{e(titulo)}</h2>{foto}</div>
           <div class="relato">{texto}<div class="acciones">{excavar}<a class="boton" href="data/lecturas.html#{idlibro}" data-libro="{idlibro}">Leer el relato largo</a><a href="/?era={j}">Ver escena 3D ↗</a>
@@ -113,6 +119,9 @@ def generar(out):
         enlace='alcazaba' if k.startswith('C') else capitulos[j-1][2]
         origen='Guía de la Alcazaba' if k.startswith('C') else 'Era '+str(j)
         volver=''
+        if k.startswith('N'):
+            n=int(k[1:])
+            volver='<a href="catedral.html#mudanza">La mudanza de las Descalzas ↗</a>' if n>=19 else ('<a href="catedral.html#lampara">La lámpara del Congreso ↗</a>' if n>=13 else '<a href="catedral.html">Leer la historia de la Catedral ↗</a>')
         if k.startswith('U'):
             numero=int(k[1:])
             punto='capa'+str(max(1,numero)) if numero<=8 else ('capa5' if numero<=10 else 'capa2' if numero==11 else 'fragmento' if numero==12 else 'hueco' if numero==13 else 'bateria' if numero<=15 else 'polen')

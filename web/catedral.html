@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Catedral de Badajoz, una obra de siglos · Badajozistoria</title>
+<meta name="description" content="Lee la reconstrucción de San Juan en sus ventanas, su claustro y su reloj. Contrasta las alturas de la torre y las muestras que sustentan el modelo 3D.">
+<link rel="stylesheet" href="data/tipos.css">
+<style>
+*{box-sizing:border-box}
+:root{--p:#fbf8ef;--v:#173e35;--r:#963d27;--linea:#d8d5c7;--t:#23362e}
+body{margin:0;background:var(--p);color:var(--t);font:16px/1.53 D,system-ui,sans-serif}
+html{scroll-padding-top:14px}
+a{color:var(--r);text-underline-offset:.2em}
+a:hover{color:var(--v)}
+:focus-visible{outline:3px solid #cf7c34;outline-offset:3px}
+header{border-bottom:1px solid var(--linea)}
+.barra,.panel,.opciones,.acciones,.clave{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.barra,main{max-width:1180px;width:92%;margin:auto}
+.barra{min-height:72px;gap:24px;padding:10px 0}
+.barra a,.acciones a{font-size:14px;color:var(--v);font-weight:600;text-decoration:none}
+.barra .marca{display:flex;align-items:center;gap:7px;margin-right:auto;font:26px F,Georgia,serif;letter-spacing:-.04em}
+.marca svg{width:33px;height:40px}
+.barra a:hover,.acciones a:hover{text-decoration:underline}
+.barra .boton,.acciones .boton{color:white;background:var(--v);padding:11px 16px;border-radius:6px}
+.layout{display:grid;grid-template-columns:1fr 1.07fr;align-items:start;gap:7%;padding:45px 0}
+aside{position:sticky;top:20px;grid-column:2;grid-row:1/3;background:#eae7d9;padding:22px;border-radius:12px}
+h1,h2,h3{font:400 44px/1.06 F,Georgia,serif;letter-spacing:-.044em;color:var(--v);text-wrap:balance;margin:0 0 16px}
+h1{font-size:clamp(44px,5.4vw,82px);margin:14px 0 26px}
+h2{font-size:clamp(32px,3.2vw,47px)}
+h3{font-size:27px}
+.meta{color:var(--r);font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.intro{font:400 clamp(21px,2.1vw,27px)/1.44 F,Georgia,serif}
+p{margin:0 0 18px;font-size:18px;line-height:1.6}
+p a[href^="historia.html#"]{font:600 12px/1 D,system-ui,sans-serif;vertical-align:middle;border:1px solid #cfb19c;text-decoration:none;padding:3px 4px;display:inline-block;border-radius:4px}
+section{padding:30px 0 14px;border-top:1px solid var(--linea);margin:20px 0 0}
+section .meta{margin-bottom:13px}
+.acciones{margin:18px 0 27px;gap:20px}
+.panel{justify-content:space-between}
+button{color:var(--v);background:transparent;cursor:pointer;border:1px solid #9fa997;border-radius:6px;min-height:40px;padding:7px 12px;font:600 14px D,system-ui,sans-serif}
+button[aria-pressed=true]{color:white;background:var(--v);border-color:var(--v)}
+#mapa{display:block;width:100%;height:min(47vh,460px);margin:6px 0}
+.clave{font-size:13px;gap:5px 16px}
+.clave i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#leyenda{font:16px/1.34 F,Georgia,serif;padding-top:12px;margin:12px 0;border-top:1px solid #cac6b5;min-height:56px}
+.pie,.nota{font-size:13px;line-height:1.48;margin-bottom:0}
+.pie{color:#415449}
+.nota{background:#eeeadd;padding:16px 19px;margin:22px 0}
+.nota strong{display:block;font-size:16px;color:var(--r);margin-bottom:7px}
+.nota a{overflow-wrap:anywhere}
+.medidas{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;gap:10px}
+.medidas div{border-top:2px solid var(--v);font-size:13px;padding:11px 0}
+.medidas b{display:block;font:32px F,Georgia,serif;letter-spacing:-.03em;color:var(--v)}
+#zoom{margin-bottom:16px}
+figure{margin:18px 0 24px}figure img{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:13px;margin-top:8px}
+#lampara,#mudanza{scroll-margin:20px}
+@media(max-width:940px){
+ .layout{display:flex;flex-direction:column;gap:0;max-width:660px;margin:auto;padding-top:31px}
+ aside{position:relative;top:0;width:100%;margin-bottom:15px}
+ #mapa{height:min(50vh,420px)}
+ .barra{gap:14px}.barra .marca{font-size:21px}.marca svg{width:25px;height:32px}
+ .barra a:not(.marca,.boton){display:none}
+}
+@media(max-width:520px){
+ aside{padding:14px}.barra{gap:5px;min-height:57px}.barra .marca{font-size:18px;gap:3px}
+ .barra .boton{padding:9px 10px;font-size:13px}
+ .medidas b{font-size:22px}.medidas div{font-size:12px}
+ h1{font-size:45px;margin-bottom:14px}
+ p{font-size:17px}.acciones{gap:12px}.opciones{gap:7px}.opciones button{font-size:13px;padding:7px 9px}
+}
+@media(max-height:650px){aside{position:relative;top:0}}
+</style>
+</head>
+<body>
+<header><nav class="barra"><a href="historia.html" class="marca">{{marca}} Badajozistoria</a><a href="lugares.html#catedral">Todas las fichas</a><a href="#medir">El modelo</a><a class="boton" href="/?lugar=catedral">Visitar en 3D →</a></nav></header>
+<main><div class="layout">
+<div><div class="meta">Plaza de España &nbsp; / &nbsp; San Juan Bautista</div>
+<h1>Una obra de siglos</h1>
+<p class="intro">Desde la plaza, busca las dos caras del reloj de la torre. Ahora imagina que las quitas. Badajoz seguiría pudiendo leer el tiempo en una ventana, en un escudo y hasta en las sillas del coro. <a href="historia.html#N04">N04</a> <a href="historia.html#N03">N03</a> <a href="historia.html#N08">N08</a> <a href="historia.html#N10">N10</a></p>
+<div class="acciones"><a class="boton" href="/?lugar=catedral">Entrar en la plaza →</a><a href="#obra">Leer la historia ↓</a></div>
+</div>
+<aside id="plano" aria-label="Plano de las alturas">
+<div class="panel"><div class="meta">San Juan · Vista superior</div>
+<div class="opciones" role="group" aria-label="Detalle del plano">
+<button id="todo" aria-pressed="true">Conjunto</button>
+<button id="detalle" aria-pressed="false">Torre</button>
+<button id="celdas" aria-pressed="true">Muestras</button></div></div>
+<svg id="mapa" role="img" aria-label="Contorno transformado del cuerpo 58239. La torre se localiza abajo a la izquierda y el vacío del patio aparece en la parte superior derecha." xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="clave"><span><i style="background:#136257"></i>Usadas</span><span><i style="background:#b57924"></i>Excluidas</span><span><i style="background:#b12a33"></i>Exteriores</span></div>
+<p id="leyenda" aria-live="polite">Cargando el contorno y las muestras…</p>
+<p class="pie">Planta orientada hacia la cabecera. Elaboración propia sobre contorno transformado del Catastro y malla de edificación del IGN. <a href="#medir">Método y límites ↓</a></p>
+</aside>
+<div>
+<section id="obra"><div class="meta">Siglos XIII y XIV</div><h2>De la boda al regreso al Castillo</h2>
+<p>En 1383 Juan I de Castilla y Beatriz de Portugal se casaron en San Juan. ¿Qué parte del templo que tenemos delante vieron al entrar? Para hacerse una idea de lo difícil que es responder basta mirar la puerta principal. Los canteros que le dieron forma trabajarían aquí más de dos siglos después. <a href="historia.html#M21">M21</a> <a href="historia.html#N07">N07</a></p>
+<p>La primera San Juan estaba ya en este lugar. La cronología del Cabildo fecha su consagración en 1276. Antes de aquello, mientras avanzaba la obra en el Campo de San Juan, el cabildo se había instalado en Santa María del Castillo, dentro de la Alcazaba. Los investigadores discrepan sobre el rango que llegó a tener aquella sede. <a href="historia.html#M18">M18</a> <a href="historia.html#M20">M20</a></p>
+<p>La guerra con Portugal dejó tan maltrecho el templo de la boda que, hacia 1396, el cabildo tuvo que subir de nuevo al Castillo. El camino de vuelta a esta plaza duraría varias generaciones. <a href="historia.html#M21">M21</a> <a href="historia.html#M22">M22</a></p></section>
+<section><div class="meta">1411–1520</div><h2>El escudo que da una pista</h2>
+<p>La reconstrucción comenzó por la cabecera en 1411. Si sigues el eje de la iglesia desde allí, llegas al espacio en el que se cruzan las naves. El escudo del obispo Juan de Morales sitúa esa fase entre 1418 y 1443. <a href="historia.html#M22">M22</a> <a href="historia.html#N08">N08</a></p>
+<p>¿Cuándo volvió el cabildo? La cronología remite a una reunión de 1453. Eso basta para saber que ya se reunía aquí. El año exacto del traslado se nos escapa. En 1473 el edificio estaba en pleno uso y todavía quedaba por levantar el claustro. <a href="historia.html#M22">M22</a> <a href="historia.html#N09">N09</a></p>
+<p>En el plano hay un vacío cuadrado. Es el patio. Para llegar a él desde el crucero hay que atravesar las galerías del claustro. Allí otro escudo recuerda quién impulsó las obras, lo que aportó y cuánto duraron. <a href="historia.html#N05">N05</a></p></section>
+<section><div class="meta">1532–1559</div><h2>Dos torres en la misma iglesia</h2>
+<p>En la torre de la plaza hay dos ventanas labradas. La plateresca lleva la fecha de 1532. Faltaba una década para que Gaspar Méndez rematara el campanario, hacia 1542. En 1546 acabó la portada de San Blas. Al otro lado del crucero, el Cordero con la cruz sirve para reconocer la puerta que tomó su nombre. Esa llegó en el siglo siguiente. <a href="historia.html#N02">N02</a> <a href="historia.html#N03">N03</a> <a href="historia.html#N06">N06</a></p>
+<p>Por entonces Luis de Morales pintó las tablas del Sagrario. Jerónimo de Valencia empezó después la sillería del coro. El Cabildo cuenta hoy 85 asientos, dispuestos en dos órdenes. Mientras se tallaban, llegó desde Valladolid la segunda torre. <a href="historia.html#M23">M23</a> <a href="historia.html#N10">N10</a> <a href="historia.html#N11">N11</a></p>
+<p>Era de plata y se podía llevar en procesión. Hablamos de la custodia del Corpus, obra de Juan del Burgo, que la cronología de San Juan sitúa en 1558. <a href="historia.html#N11">N11</a></p></section>
+<section><div class="meta">1618–1715</div><h2>Los canteros de la otra orilla</h2>
+<p>Volvamos a la puerta por la que hemos empezado. Sigue con la mirada las columnas, de dos en dos. Sobre la cornisa está la hornacina de San Juan. La flanquean los escudos del obispo y del cabildo. La obra en mármol de la Puerta del Perdón la ejecutaron entre 1618 y 1627 Melchor Cordero y Sebastián Vázquez, dos maestros de Elvas. <a href="historia.html#N07">N07</a></p>
+<p>La guerra entre 1640 y 1668 volvió a poner a prueba la vida de la ciudad fronteriza. En 1666, con la guerra aún en marcha, al obispo Rodríguez de Valderas le preocupaba el poco espacio del altar mayor. Su reforma precedió a las de Juan Marín de Rodezno, impulsadas entre 1681 y 1706. <a href="historia.html#M24">M24</a> <a href="historia.html#N12">N12</a> <a href="historia.html#M25">M25</a></p>
+<p>Queda el reloj. De él conocemos una reparación de 1715. El día en que dio la hora por primera vez en Badajoz sigue sin aparecer en las fuentes que hemos podido consultar. <a href="historia.html#N04">N04</a></p>
+<div class="acciones"><a href="lugares.html#catedral">Seguir la historia hasta la sede metropolitana →</a></div>
+</section>
+<section id="lampara"><div class="meta">1878–1879 · El crucero</div>
+<h2>La lámpara que esperó en un sótano</h2>
+<figure><a href="crucero-san-juan.jpg"><img src="crucero-san-juan.jpg" alt="Vista hacia la bóveda desde debajo de la araña de bronce, con los brazos en forma de radios." loading="lazy" width="960" height="720"></a><figcaption><a href="https://commons.wikimedia.org/wiki/File:Crucero_con_l%C3%A1mpara_de_ara%C3%B1a._Catedral_de_Badajoz._Espa%C3%B1a._Spain.jpg">Crucero con lámpara de araña</a> · Carlos Teixidor Cadenas, 30 de marzo de 2025 · <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> · Versión reducida de Wikimedia Commons.</figcaption></figure>
+<p>Levanta los ojos al llegar al crucero. La gran lámpara de bronce estuvo guardada en los sótanos del Congreso de los Diputados. La quisieron para Toledo, Granada, Zaragoza y Santiago. Dos diputados, José Reina Frías y José Garrido Estrada, la pidieron para Badajoz. <a href="historia.html#N13">N13</a></p>
+<p>El 9 de agosto de 1878 el presidente del Congreso, Adelardo López de Ayala, escribió al marqués de Guadalest para que la entregaran. El Cabildo fecha el encendido en el día de la Inmaculada del año siguiente, 8 de diciembre de 1879. <a href="historia.html#N15">N15</a> <a href="historia.html#N16">N16</a></p>
+<div class="nota"><strong>Dos preguntas que siguen abiertas</strong>El Congreso sitúa el acuerdo en julio. El estudio de Abraham Rubio Celada remite a abril. Además, la petición de los diputados y el pie de la fotografía cuentan de forma distinta si la lámpara llegó a colgar en el Salón de Sesiones. <a href="historia.html#N14">D14-02</a> · <a href="historia.html#N17">D14-03</a></div>
+<p>Al salir, busca el nombre del presidente del Congreso en la plaza de López de Ayala. La prensa relaciona esa dedicatoria con el regalo de la lámpara. Queda por comprobar el acuerdo municipal. Lo que sí encontramos en el callejero publicado por Tirso Lozano en 1930 es el otro nombre del lugar, plaza de las Descalzas. <a href="historia.html#N18">N18</a></p>
+</section>
+<section id="mudanza"><div class="meta">Del Campo de San Francisco a las Descalzas</div>
+<h2>Cuatro coches con las cortinas echadas</h2>
+<p>Para entender aquel nombre hay que retroceder a la tarde del 11 de mayo de 1674. A las dos salieron cuatro coches del Campo de San Francisco. Dentro viajaban las Descalzas. Esa mañana, después de los laudes, veintidós religiosas habían aceptado el traslado. Entre ellas había una novicia. <a href="historia.html#N19">N19</a> <a href="historia.html#N21">N21</a> <a href="historia.html#N22">N22</a></p>
+<p>Iban camino de las casas que Sebastián Montero de Espinosa había destinado a hospital. Para recibirlas hubo que cerrar la clausura, poner un torno y preparar una capilla. El regidor Diego de Moscoso adelantó 357 reales. El Ayuntamiento se los devolvió en junio. <a href="historia.html#N20">N20</a> <a href="historia.html#N27">N27</a></p>
+<p>En el convento que acababan de dejar, un notario hizo inventario. Dos tornos, doce celdas, veintiuna alacenas y seis escaleras. En ese solar se levantaría el Hospital de San Sebastián. Las dos instituciones se habían cambiado de sitio. <a href="historia.html#N23">N23</a> <a href="historia.html#N20">N20</a></p>
+<p>En 1675 se sacó a concurso el cuerpo de la nueva iglesia. La torre podía esperar. También quedaban por ajustar las cuentas. En 1679, el albañil Alonso Hernández Manzano tasó las casas de Montero en 68.000 reales y la antigua residencia de las religiosas en 60.200. <a href="historia.html#N24">N24</a> <a href="historia.html#N25">N25</a></p>
+<p>Desde la tarde de la mudanza hasta la firma del acuerdo pasaron veintidós años. El 11 de septiembre de 1696 se formalizó el convenio por 650 ducados de vellón. <a href="historia.html#N26">N26</a></p>
+<div class="acciones"><a class="boton" href="/?lugar=minayo">Pasear por Minayo →</a><a href="/?lugar=descalzas">Ir a López de Ayala →</a></div>
+</section>
+<section id="medir"><div class="meta">D14-01 · Discrepancia abierta</div><h2>¿Dónde termina la torre?</h2>
+<div class="medidas"><div><b>41 m</b>Ayuntamiento</div><div><b>40 m</b>Cabildo</div><div><b>&gt; 40 m</b>Cronología del Cabildo</div></div>
+<p>El Ayuntamiento y el Cabildo no indican los extremos de la medición. La cronología del propio Cabildo da una descripción compatible con la cifra municipal. Hasta contar con un levantamiento acotado, el visor ofrece las dos alturas numéricas por separado. <a href="historia.html#N01">N01</a></p>
+<button id="zoom">Inspeccionar las muestras de la torre ↑</button>
+<p>La malla del IGN tampoco resuelve la diferencia. En el rectángulo de trabajo de la torre, el centro interior más alto da 33 m. Hay otro que da 39 m a 2,58 m por fuera del frente tomado como referencia. El desplazamiento aparente merece estudio. Trasladar el edificio hasta hacerlo coincidir con una sola celda falsearía el contraste.</p>
+<div class="nota"><strong>Qué se ha calculado</strong>La huella 58239 contiene 580 centros de celda. De ellos, 553 tienen altura positiva. Para la cubierta se usaron 467 fuera de la zona de la torre, a 1,25 m o más del borde y con alturas entre 8 y 20 m. Del exterior solo se señalan los tres centros de al menos 20 m a un máximo de 4 m del rectángulo de la torre.</div>
+<p>El tejado se calcula por proximidad a las cuatro muestras seleccionadas más cercanas. Al retirar y predecir cada muestra por turno, el error absoluto medio interno es de 0,50 m. En el 90 % de los casos el error queda en torno a 1,06 m o por debajo. Este control mide la consistencia de las muestras, sin certificar la exactitud del edificio. En el extremo menos cubierto hay un vértice a 8,20 m de la muestra más cercana.</p>
+<p>La posición y la forma de los huecos, las cornisas, el número y tamaño de las campanas visibles, las agujas del reloj, la reja, el pavimento y los materiales son recreaciones. La hornacina y los escudos se señalan sin reproducir sus figuras. El visor muestra el exterior actual y la planta conserva el vacío del patio.</p>
+<div class="nota"><strong>Procedencia y reutilización</strong>Contorno de trabajo transformado a partir de la Dirección General del Catastro. MDSn de edificación de 2,5 m, © Instituto Geográfico Nacional de España, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Dibujo y modelo propios. <a href="cotas14.json">Datos y petición del IGN</a> · <a href="https://github.com/antoniourutz-dev/badajozistoria/blob/main/analisis/catedral.py">Reproducir el cálculo</a> · <a href="metodo.html">Método del casco</a>.</div>
+<div class="acciones"><a class="boton" href="/?lugar=catedral">Comparar en 3D →</a><a href="historia.html#era5">Volver a la quinta era</a></div></section>
+</div></div></main>
+<script>
+const el=id=>document.getElementById(id);
+let datos,torre=false,ver=true;
+function pintar(){
+ const svg=el('mapa');
+ el('todo').setAttribute('aria-pressed',!torre);
+ el('detalle').setAttribute('aria-pressed',torre);
+ el('celdas').setAttribute('aria-pressed',ver);
+ if(!datos)return;
+ const {techo,caras,bordes,medidas,fuera}=datos;
+ const ancho=torre?.48:2.05;
+ const t=(x,y,n,tam=1.6,c='#173e35')=>'<text x="'+x+'" y="'+y+'" font-size="'+tam+'" fill="'+c+'" font-family="D,sans-serif" text-anchor="middle" font-weight="650">'+n+'</text>';
+ svg.setAttribute('viewBox',torre?'-2 -15 20 21':'-6 -90 90 100');
+ let html='<g stroke="#b89971" stroke-width=".08">';
+ for(const tri of caras){
+  const v=tri.map(i=>techo[i]);
+  const tono=Math.round(87-v.reduce((a,b)=>a+b[2],0)*.38);
+  html+='<polygon fill="hsl(35 42% '+tono+'%)" points="'+v.map(p=>p[0]+','+(-p[1])).join(' ')+'"/>';
+ }
+ html+='</g><rect x="0" y="-10.8" width="11" height="10.8" fill="#dec099" stroke="#674531" stroke-width=".21"/>';
+ for(const [a,b] of bordes){
+  html+='<path stroke="#70543c" stroke-width=".16" d="M'+techo[a][0]+' '+(-techo[a][1])+'L'+techo[b][0]+' '+(-techo[b][1])+'"/>';
+ }
+ if(ver)for(const [x,y,h,usada] of medidas.concat(fuera)){
+  if(torre&&(x>17||y>14))continue;
+  const color=usada?'#136257':usada===0?'#ab6815':'#b12a33';
+  html+='<circle cx="'+x+'" cy="'+(-y)+'" r="'+(torre?.78:.67)+'" fill="'+color+'"><title>'+h+' m</title></circle>';
+  if(torre)html+=t(x,-y+.19,h,.56,'white')
+ }
+ if(torre)html+=t(5.5,4.7,'FRENTE DE LA PLAZA',.72);
+ else html+=t(57.7,-63.7,'PATIO',3)+t(5.5,6.6,'TORRE',2.55)+t(24,6.6,'PERDÓN',2.55)+t(22,-86,'CABECERA',2.8);
+ const [x,y,m]=torre?[12,3,5]:[54,-6,20];
+ html+='<path stroke="#173e35" stroke-width="'+ancho*.2+'" fill="none" d="M'+x+' '+(y-ancho)+'v'+ancho+'h'+m+'v-'+ancho+'"/>'+t(x+m/2,y-ancho*1.6,m+' m',ancho*1.33);
+ svg.innerHTML=html;
+ svg.setAttribute('aria-label',torre?'Detalle de la torre y del frente. La muestra máxima de 39 metros está fuera del rectángulo.':'Huella 58239. La torre se localiza abajo a la izquierda y el patio en la parte superior derecha.');
+ el('leyenda').textContent=!ver?'Superficie interpolada, recortada en el borde del patio. La torre se ha separado para estudiar su altura.':torre?'Cada cifra es una altura en metros sobre el terreno. El punto rojo de 39 m queda fuera de la huella.':'467 muestras del IGN sustentan el tejado. Acércate a la torre para ver las alturas que han quedado fuera del cálculo.'
+}
+el('celdas').onclick=()=>{ver=!ver;pintar()};
+el('todo').onclick=()=>{torre=false;pintar()};
+el('detalle').onclick=()=>{torre=true;ver=true;pintar()};
+el('zoom').onclick=()=>{el('detalle').click();el('detalle').focus({preventScroll:true});el('plano').scrollIntoView({block:'nearest'})};
+fetch('cotas14.json').then(r=>r.json()).then(d=>{datos=d;pintar()}).catch(()=>{el('leyenda').textContent='No ha sido posible cargar el plano. Puedes leer el método y las fichas al pie.';document.querySelectorAll('button').forEach(b=>b.disabled=true)});
+</script>
+</body></html>
