@@ -59,9 +59,9 @@ footer{padding:13px 4vw;font-size:13px;border-top:1px solid var(--linea);color:#
 }
 @media(max-width:430px){.barra button,select{padding:6px 7px}.barra{padding:8px}.fila{font-size:11px}.marca{font-size:20px}header>a:last-child{font-size:12px}#menos,#mas{min-width:29px}small{font-size:10px}#volver{font-size:0}#volver:after{content:"Inicio";font-size:12px}}
 @media(max-width:359px){.barra{justify-content:center}.marca svg{display:none}.fila small{letter-spacing:.05em}.fila{font-size:10px}}
-#captura{display:flex;align-items:center;margin-top:18px;border-top:1px solid var(--linea);padding-top:12px;gap:12px;font:600 14px D,sans-serif}
-#captura[hidden]{display:none}
-#captura select{font:600 15px F,serif;background:#e6e9db;border-radius:8px;max-width:100%}
+#captura,#vuelo17{display:flex;align-items:center;margin-top:18px;border-top:1px solid var(--linea);padding-top:12px;gap:12px;font:600 14px D,sans-serif}
+#captura[hidden],#vuelo17[hidden]{display:none}
+#captura select,#vuelo17 select{font:600 15px F,serif;background:#e6e9db;border-radius:8px;max-width:100%}
 footer a{text-decoration:underline;text-underline-offset:2px}
 @media(min-width:851px){#texto:has(#captura:not([hidden]))+nav{margin:21px 0}}
 </style>
@@ -73,7 +73,8 @@ footer a{text-decoration:underline;text-underline-offset:2px}
 <div id="texto" aria-live="polite">
 <div class="etiqueta" id="modo">Sobre el Guadiana</div>
 <h1 id="titulo">La cigüeña</h1>
-<p id="detalle">Gira la vista hasta ver el ave de perfil. Fíjate en cómo el movimiento llega a las puntas de las alas y se detiene durante el planeo.</p>
+<p id="detalle">Gira el ave de perfil. Compara el batido con el planeo y observa cómo se abre la cola al virar.</p>
+<label hidden id="vuelo17">Vuelo <select id="patron17"><option value="auto">Libre</option><option value="batido">Batido</option><option value="planeo">Planeo</option><option value="giro">Viraje</option></select></label>
 <label hidden id="captura">Marcha <select id="marcha"><option value="0">Paseo · 02_01</option><option value="1">Paso vivo · 02_02</option></select></label>
 </div>
 <nav aria-label="Elige tu forma de visitar Badajoz">

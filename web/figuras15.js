@@ -1,7 +1,7 @@
 (()=>{
  const $=id=>document.getElementById(id);
  const vistas={
-  persona:{sitio:'Calle San Juan',titulo:'El caminante',texto:'Elige una de las dos marchas capturadas en Carnegie Mellon. Mira cómo cambia el balanceo de los brazos. En San Juan, cada pie se ajusta al pavimento.',accion:'Pasear por San Juan',ruta:'calle=san-juan&persona=3',centro:[0,.9,0],vista:[2.48,.14,3.8],detalle:[0,1.563,-.032,2.8,.054,1.06],radio:1.12},
+  persona:{sitio:'Calle San Juan',titulo:'El caminante',texto:'Elige una de las dos marchas capturadas en Carnegie Mellon. Mira cómo cambia el balanceo de los brazos. Observa los pliegues en los codos y las rodillas.',accion:'Pasear por San Juan',ruta:'calle=san-juan&persona=3',centro:[0,.9,0],vista:[2.48,.14,3.8],detalle:[0,1.563,-.032,2.8,.054,1.06],radio:1.12},
   ciguena:{sitio:'Sobre el Guadiana',titulo:'La cigüeña',texto:$('detalle').textContent,accion:'Volar sobre Badajoz',ruta:'vuelo=ciguena',centro:[0,.05,0],vista:[2.52,.62,3.44],detalle:[0,.066,-.48,2.12,.28,1.84],radio:1.3},
   globo:{sitio:'A la altura de las nubes',titulo:'El globo',texto:'Sigue con la vista los cables que unen la cesta y la envoltura. Acércate al quemador para ver la llama. En la ciudad, el vaivén del globo acompaña la deriva sobre el río.',accion:'Subir al globo',ruta:'vuelo=globo',centro:[0,4.9,0],vista:[.55,.14,45],detalle:[0,-4.24,0,.65,.24,10.15],radio:13},
   avioneta:{sitio:'Por encima de los tejados',titulo:'La avioneta',texto:'Busca las luces en los extremos de las alas y gira hasta ver la hélice de frente. En el vuelo sobre Badajoz prueba a inclinarte hacia una orilla y luego hacia la otra.',accion:'Pilotar la avioneta',ruta:'vuelo=avioneta',centro:[0,.21,.23],vista:[2.48,.47,15.8],detalle:[0,.21,-1.32,2.29,.21,7.77],radio:6.5}
@@ -31,7 +31,7 @@
   antes=ahora;
   const n=Number($('marcha').value);
   const paso=t*2*pi/tomas16[n].duracion;
-  figura.animar(t,paso,1,0,null,n);
+  figura.animar(t,paso,1,0,null,n,id==='ciguena'?$('patron17').value:'auto');
   const dis=distancia*Math.max(1,(cerca?.75:id==='persona'?.46:id==='globo'?.81:1.19)/cam.aspect)/zoom;
   const radio=dis*Math.cos(elevacion);
   cam.position.set(radio*Math.sin(giro),dis*Math.sin(elevacion),radio*Math.cos(giro)).add(punto);
@@ -55,7 +55,7 @@
   $('detalle').textContent=modo.texto;$('accion').textContent=modo.accion;
   $('entrar').href='./?'+modo.ruta;
   for(let b of botones)b.setAttribute('aria-pressed',String(b.dataset.id===k));
-  $('captura').hidden=k!=='persona';
+  $('captura').hidden=k!=='persona';$('vuelo17').hidden=k!=='ciguena';
   rotular();
   if(!r)return;
   if(figura)figura.p.visible=false;
@@ -93,6 +93,7 @@
  $('reproducir').onclick=()=>{pausa=!pausa;antes=0;rotular();pedir()};
  document.addEventListener('visibilitychange',()=>{antes=0;pedir()});
  window.addEventListener('hashchange',()=>elegir(location.hash.slice(1)));
+ $('patron17').onchange=()=>{figura.p.rotation.z=0;t=.14;pedir()};
  $('marcha').onchange=()=>{t=.09;pedir()};
  materia16.avisar(pedir);materia16.entorno(s,true);
  elegir(location.hash.slice(1));ajustar();new ResizeObserver(ajustar).observe(caja)

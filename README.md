@@ -1,6 +1,12 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v16, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v17, en castellano.
+
+## La Plaza Alta y las calles
+
+[Entra en la Plaza Alta](https://badajozistoria.vercel.app/?plaza=0) y compara los cuatro puntos de vista. El [taller de fotogrametría](https://badajozistoria.vercel.app/plaza.html) muestra los alzados y la nube dispersa en escala relativa. [Observaciones, límites, derechos y huecos](documentacion/registro-v17.md).
+
+En [San Juan](https://badajozistoria.vercel.app/?calle=san-juan&edificio=13709), recorre las fachadas con las flechas del panel. También hay paradas en Moreno Zancudo, Menacho, Montesinos y Vasco Núñez. En el [visor de la cigüeña](https://badajozistoria.vercel.app/figuras.html#ciguena) se pueden comparar batido, planeo y viraje.
 
 ## Leer la ciudad
 
@@ -49,6 +55,7 @@ El menú **Luz y visitas** incluye enlaces a tres visores de estudio.
 | Ruta en el servidor local | Contenido |
 | --- | --- |
 | / | Ciudad 3D, lector de ocho eras, historias y fuentes |
+| /plaza.html | Tres alzados de las Casas Coloradas y nube giratoria |
 | /materiales.html | Origen de la figura, marcha humana y mapas PBR |
 | /figuras.html | Visor interactivo de las cuatro figuras y acceso a sus recorridos |
 | /catedral.html | Historia de San Juan, plano de mediciones y mudanza de las Descalzas |
@@ -89,6 +96,8 @@ python3 pruebas/catedral14.py
 python3 pruebas/figuras15.py
 python3 pruebas/ciudad16.py
 python3 pruebas/materiales16.py
+python3 pruebas/plaza17.py
+python3 pruebas/calles17.py
 node pruebas/movimiento.cjs
 ```
 

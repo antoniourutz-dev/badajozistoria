@@ -571,7 +571,7 @@ function updatePiece(o){
  if((ev||!now())&&wall.map){wall.map=null;wall.needsUpdate=true}else if(now()&&!ev&&!wall.map){wall.map=wintex;wall.needsUpdate=true}
  let vv=o.geometry.attributes.color.array;let I=t.ind,arr=[];
  if(now()&&!hi)o.geometry.setIndex(new T.BufferAttribute(I,1));else{
- let vis=f.clave.map((id,j)=>now()?!(hi&&((id===58239&&!ev)||[61969,61970,45045,45046,45047].includes(id)||(id>=60316&&id<=60329)||(id>=60296&&id<=60315))):f.fecha[j]>1900&&f.fecha[j]<=years()&&id!==61969&&id!==61970&&(id<45045||id>45047));
+ let vis=f.clave.map((id,j)=>now()?!(hi&&((id===58239&&!ev)||[61969,61970,45045,45046,45047].includes(id)||(!ev&&id>=60296&&id<=60329))):f.fecha[j]>1900&&f.fecha[j]<=years()&&id!==61969&&id!==61970&&(id<45045||id>45047));
  for(let i=0;i<I.length;i+=3)if(vis[t.fid[I[i]]])arr.push(I[i],I[i+1],I[i+2]);
  o.geometry.setIndex(new T.BufferAttribute(new Uint32Array(arr),1))}
  if(ev||!now()){
@@ -641,7 +641,7 @@ function draw(t){
  else{camera.position.set(X+dist*cp*si,eye,Z+dist*cp*co);camera.lookAt(X,h+Y,Z)}
  camara10(h,eye,t);camera.near=visita10.tipo?.06:walk?.07:Math.max(.16,dist*.0025);camera.far=Math.max(4600,dist*5.2);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  scene.fog.density=1.10/(dist*3.52+(walk?740:610));let w=now()&&hi;
- MON.visible=GAL.visible=PLA.visible=w;MER.visible=hi&&marketOn();if(air)air.visible=hi&&now();
+ MON.visible=GAL.visible=w;PLA.visible=w&&!ev;MER.visible=hi&&marketOn();if(air)air.visible=hi&&now();
  const salto=walk?22:68;let sx=Math.round(X/salto)*salto,sz=Math.round(Z/salto)*salto;let sh=H(sx,sz)+3;
  luces8(t,sx,sh,sz);
  acabados16.detalleSolar();
@@ -848,9 +848,10 @@ function front(root,x,z,ang,length,h,n,red){
 }
 function plaza(){
  const r=group(scene);r.position.set(OX,195.68,OZ);r.rotation.y=-phi;
- front(r,0,0,-pi/2,26.35,14.4,6,true);
- front(r,0,26.35,pi,29.24,14.4,7,true);
- front(r,-25.5,0,0,25.5,13.4,6,false);
+ casas17(r,0,0,0,-pi/2);
+ casas17(r,1,0,26.35,pi);
+ casas17(r,2,-10.36,0,0);
+ front(r,-25.5,0,0,15.14,10.1,6,false);
  front(r,-62.8,0,0,37.3,9.3,9,false);
  const t=group(r);t.position.set(-20.2,0,-2.8);
  return r
@@ -1495,11 +1496,11 @@ function article(i){
  let c=cards[i],n=(i+1)%cards.length;story=i;
  let h='<div class="h"><button onclick="go('+((i+12)%13)+')">‹</button><select id="toc" aria-label="Elegir una parada" onchange="go(+this.value)">'+cards.map((v,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+String(j+1).padStart(2,'0')+' · '+v.name+'</option>').join('')+'</select><button onclick="go('+n+')">›</button></div><small>'+c.tag+'</small><h1>'+c.title+'</h1>';
  if(i===10)h+='<div class="row"><button class="solid" onclick="toGate()">A pie ante la puerta</button><button onclick="puente(0)">Puente</button><button onclick="liGate()">15 consultas LiDAR</button></div><p class="note">González Rodríguez describe dos torreones de 16 metros con 16 almenas cada uno. Sus centros se han situado sobre los cuerpos del Catastro. El portal, la ornamentación y el color se interpretan. '+href('Monografía · pp. 47–48 y 78–79',monografia)+'</p>';
- if(i===5)h+='<div class="row"><button class="solid"  onclick="squareWalk()">Dentro de la plaza</button><button onclick="go(0)">Torre →</button></div><p>Dos fotografías de 2020 permiten comparar los soportales y la decoración del modelo con el lugar.</p><div class="row"><button onclick="picture(7)">Fotografía 1</button><button onclick="picture(6)">Fotografía 2</button></div>';
+ if(i===5)h+=panelPlaza17()+'<div class="row"><button class="solid"  onclick="squareWalk()">Dentro de la plaza</button><button onclick="go(0)">Torre →</button></div><p>Compara los soportales y la decoración del modelo con dos de las fotografías de 2020.</p><div class="row"><button onclick="picture(7)">Fotografía 1</button><button onclick="picture(6)">Fotografía 2</button></div>';
  if([0,5,6,10].includes(i))h+='<div class="row"><button class="solid" onclick="tema8('+({0:0,5:3,6:1,10:2}[i])+')">Visita de detalle</button></div>';
  if(i===0||i===6)h+='<div class="row"><button onclick="showReadings('+ (i===0?61969:61970)+')">7 consultas LiDAR</button><button onclick="go('+(i===0?6:5)+')">'+(i===0?'La Galera':'Plaza Alta')+' →</button></div>';
  if(i===4)h+='<button onclick="$(\'compare\').click()">Ver el cambio de época</button>';
- if(i===5)h+='<div class="note">Reconstrucción interpretativa. La posición sigue la parcela y los soportales se inspiran en las fotografías. La composición de los vanos, la cubierta y el pavimento son aproximados.</div>';
+
  if(i===6)h+='<div class="note">La arquería lateral sigue la lectura del alzado D313_42. Los huecos inferiores y el tejado son interpretativos. La maqueta no restituye el jardín histórico.</div>';
  h+='<div class="story">'+c.story.map(t=>'<p>'+t+'</p>').join('')+'</div>';
  if(i===5)h+='<figure><img id="outside" class="photo" alt="Fachada exterior de las Casas Coloradas"><figcaption>Zarateman · 2024 · CC0</figcaption></figure>';
@@ -1528,7 +1529,7 @@ function infoBase(){if(visita10.era>=0)return panelEra10(visita10.era);if(mode==
 function selectInfo(q){
  if(q.clave===58239&&now()&&hi&&!ev){reveal();return ficha14()}
  let r=ST[q.via],t=(q.altoDm/10).toFixed(1).replace('.',',');choice=q;reveal();
- read('<small>Cuerpo construido · '+q.clave+'</small><h2>'+textEsc(r?r[0]:'Vía sin asociar')+'</h2>'+table([['Plantas sobre rasante',q.plantas],['Año del edificio',q.fecha||'Sin dato'],['Altura del modelo',t+' m'],['Cota interpolada',(q.cotaDm/10).toFixed(1).replace('.',',')+' m'],['Cuerpo',q.clave],['Edificio interno',q.edificio]])+'<p class="note">'+(['Estimación de 3,10 m por planta. Sin control independiente.','Altura derivada de una consulta puntual al modelo de superficies IGN. No representa necesariamente la cumbrera.','Torre simplificada a distancia. En detalle se emplean las cotas de ATARAL.','Volumen de contexto. La vista cercana interpreta el encuentro con el adarve.','Torreón según las dimensiones de González Rodríguez, p. 47.','Cuerpo de unión provisional de la Puerta de Palmas.','Altura derivada de la malla normalizada de edificación del IGN.'][q.metodo])+'</p>'+ficha9(q)+cerca10(q.esteDm/10,q.surDm/10)+'<div class="row"><button onclick="focusChoice()">Centrar</button><button class="solid" onclick="evolution()">Comparar vuelos</button><button onclick="epoch(\'foto\')">Ortofoto</button></div><p>Los perfiles genéricos son simplificaciones. Los huecos, balcones y comercios son interpretativos. La proyección de la ortofoto es orientativa. La fecha pertenece al edificio de la ficha catastral. No acredita la forma de este cuerpo en aquel año. La vía es la de una dirección asociada a la parcela.</p>'+(readouts[q.clave]||[]).map(r=>href('Muestra de contraste · '+(r[3]===null?'sin lectura':r[3]+' m'),r[4])).join('')+href('Dirección General del Catastro · BU 06900',src.bu)+href('IGN · MDT',src.terrain)+'<p>ETRS89 / UTM 29 N · referencia interna para esta versión. Identificadores de trabajo sin datos de titulares.</p>','data');animate()
+ read('<small>Cuerpo construido · '+q.clave+'</small><h2>'+textEsc(r?r[0]:'Vía sin asociar')+'</h2>'+table([['Plantas sobre rasante',q.plantas],['Año catastral',q.fecha||'Sin dato'],['Altura del modelo',t+' m'],['Cota interpolada',(q.cotaDm/10).toFixed(1).replace('.',',')+' m'],['Cuerpo',q.clave],['Edificio interno',q.edificio]])+'<p class="note">'+(['Estimación de 3,10 m por planta. Sin control independiente.','Altura derivada de una consulta puntual al modelo de superficies IGN. No representa necesariamente la cumbrera.','Torre simplificada a distancia. En detalle se emplean las cotas de ATARAL.','Volumen de contexto. La vista cercana interpreta el encuentro con el adarve.','Torreón según las dimensiones de González Rodríguez, p. 47.','Cuerpo de unión provisional de la Puerta de Palmas.','Altura derivada de la malla normalizada de edificación del IGN.'][q.metodo])+'</p>'+ficha9(q)+cerca10(q.esteDm/10,q.surDm/10)+'<div class="row"><button onclick="focusChoice()">Centrar</button><button class="solid" onclick="evolution()">Comparar vuelos</button><button onclick="epoch(\'foto\')">Ortofoto</button></div><p>Los perfiles genéricos son simplificaciones. Los huecos, balcones y comercios son interpretativos. La proyección de la ortofoto es orientativa. La fecha pertenece al edificio de la ficha catastral. No acredita la forma de este cuerpo en aquel año. La vía es la de una dirección asociada a la parcela.</p>'+(readouts[q.clave]||[]).map(r=>href('Muestra de contraste · '+(r[3]===null?'sin lectura':r[3]+' m'),r[4])).join('')+href('Dirección General del Catastro · BU 06900',src.bu)+href('IGN · MDT',src.terrain)+'<p>ETRS89 / UTM 29 N · referencia interna para esta versión. Identificadores de trabajo sin datos de titulares.</p>','data');animate()
 }
 function focusChoice(){if(!choice)return;let q=choice;reset();X=q.esteDm/10;Z=q.surDm/10;Y=q.altoDm/20;dist=104;pitch=.88;mode='today';state();mobile()}
 function places(){
@@ -1701,4 +1702,4 @@ crossDefs.forEach((v,j)=>$('jump').add(new Option(v.name,j+21)));$('jump').add(n
 for(let k of modes){if(!standalone&&['da','ed'].includes(k)){let x=document.createElement('button');x.textContent=L[k].s+' · ficha';x.title='Original de consulta privada';x.onclick=()=>epoch(k);$('strip').append(x);continue;}let b=document.createElement('button');b.textContent=L[k].s;b.dataset.era=k;b.title=L[k].title;b.onclick=()=>epoch(k);$('strip').append(b)}
 $('book').onclick=async()=>{if(readyView)return menu10(1);let f=$('readbook').querySelector('iframe');if(!f.src)f.src=URL.createObjectURL(new Blob([await bytes('lecturas.html')],{type:'text/html;charset=utf-8'}));$('readbook').showModal()};
 bindSearch(searchPlace);
-</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="acabados16.js"></script><script src="viaje.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>
+</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="acabados16.js"></script><script src="plaza17.js"></script><script src="viaje.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>

@@ -132,6 +132,16 @@ const figuras15=(()=>{
    cabeza.oval('#8d3424',.0145*s,.061,-.437,.0018,.0021,.0085,10);
    cabeza.cinta('#4e3332',[[s*.027,.059,-.408],[s*.034,.065,-.401],[s*.039,.071,-.387]],[.002,.003,.004]);
   }
+  // Plumas más cortas sobre la nuca y la garganta, separadas del pico y del ojo.
+  for(let s of [-1,1])for(let f=0;f<3;f++)for(let j=0;j<12;j++){
+   const h=j/12,ancho=.017+.003*f,altura=.031-.011*f-.012*h;
+   cabeza.superficie(5,3,(u,v)=>{
+    const t=h+.17*u;
+    const r=.024+.012*t*t;
+    const y=altura+.022*(1-h)*(1-h)-.013*u+.003*sin(pi*v);
+    return [s*(r*(.58+.21*f)+ancho*(v-.5)*(1-u**4)),y,-.302+t*.28,.83+.17*sin(pi*v)]
+   },(j+f)%3?blanco:perla)
+  }
   cabeza.cerrar();pecho.cerrar('pluma');
   const cola=pieza(p,0,.004,.137);
   for(let i=-6;i<=6;i++){
@@ -139,14 +149,27 @@ const figuras15=(()=>{
    cola.superficie(8,4,(a,b)=>[k*(.026+.108*a)+(b-.5)*.043*(1-.45*a**6),
     .022*(1-k*k)-.026*a+.006*sin(b*pi),a*(.234-.025*k*k)-.015*(2*b-1)**2,.76+.24*sin(b*pi)],i%2?perla:blanco)
   }
-  cola.cerrar();
-  const patas=pieza(p,0,-.045,.105);
-  for(let s of [-1,1]){
-   patas.cinta(rojo,[[s*.042,0,0],[s*.036,-.006,.191],[s*.029,-.015,.423],[s*.025,-.026,.498]],[.015,.009,.007,.005],10);
-   patas.oval(rojo,s*.036,-.006,.19,.012,.012,.022);
-   for(let k=-1;k<=1;k++)patas.cinta(coral,[[s*.026,-.026,.495],[s*.026+.013*k,-.039,.534],[s*.026+.019*k,-.052,.56-abs(k)*.014]],[.005,.004,.0015],6)
+  const timon=cola.cerrar('pluma'),rectrices=timon.geometry.attributes.position,colaBase=rectrices.array.slice();
+  rectrices.setUsage(T.DynamicDrawUsage);timon.name='Rectrices';
+  const extremidades=[];
+  for(const s of [-1,1]){
+   const pata=pieza(p,s*.04,-.045,.106);
+   pata.cinta(rojo,[[0,0,0],[-s*.004,-.006,.17],[-s*.009,-.011,.302],[-s*.014,-.02,.428]],[.015,.009,.0068,.0058],10);
+   pata.oval('#b73321',-s*.004,-.006,.17,.011,.012,.019,12);
+   for(let j=0;j<14;j++){
+    const u=j/14;
+    pata.oval('#c05437',-s*(.004+.01*u),-.007-.012*u,.19+.22*u,.0076-.002*u,.0078-.002*u,.002,6)
+   }
+   pata.cerrar();
+   const dedos=pieza(pata.g,-s*.014,-.02,.426);
+   for(let k=-1;k<=1;k++){
+    const z=.101-abs(k)*.025,dx=.016*k;
+    dedos.cinta(coral,[[0,0,0],[dx*.7,-.012,z*.52],[dx,-.024,z]],[.005,.003,.0019],7);
+    dedos.cinta('#5d382a',[[dx,-.024,z],[dx,-.028,z+.007],[dx,-.029,z+.01]],[.0018,.0012,.0002],5)
+   }
+   dedos.cinta(rojo,[[0,0,0],[0,-.013,-.012],[0,-.02,-.023]],[.0036,.0028,.0008],6);
+   dedos.cerrar();extremidades.push([s,pata.g,dedos.g])
   }
-  patas.cerrar();
   const alas=[];
   for(let s of [-1,1]){
    const brazo=pieza(p,s*.037,.025,-.085);
@@ -183,29 +206,85 @@ const figuras15=(()=>{
       j%4===0?'#f4f0e2':blanco,.048-.012*u,.013,1-.092*u)
    }
    const a=brazo.cerrar('pluma'),g=a.geometry,q=g.attributes.position;
-   brazo.g.scale.x=s;g.boundingSphere=new T.Sphere(V(.47,0,0),1.42);
+   a.name=s===1?"Ala derecha":"Ala izquierda";brazo.g.scale.x=s;g.boundingSphere=new T.Sphere(V(.47,0,0),1.42);
    q.setUsage(T.DynamicDrawUsage);alas.push({s,g,q,base:q.array.slice()})
   }
-  return (t,f,v,banco=0)=>{
-   const pulso=Math.max(0,sin(1.11*t+.38))**2,onda=t*12.35;
-   const impulso=pulso*(.83+.17*cos(onda));
-   const aleteo=sin(onda)*impulso;
-   cabeza.g.rotation.y=.042*sin(t*1.41)-.24*banco;cabeza.g.rotation.x=.021*cos(t*2.08)-.04*aleteo;
-   patas.g.rotation.x=-.042-.038*aleteo;cola.g.rotation.y=-banco*.4;cola.g.rotation.x=.045+.054*aleteo;
+  // El antebrazo se recoge en el retorno y la mano lo sigue con retraso.
+  // Los giros de hombro, codo y muñeca se integran por tramos de longitud constante.
+  return (t,f,v,banco=0,suelo=null,ritmo=0,accion='auto')=>{
+   const viraje=accion==='giro'?.36*sin(t*1.25+.81):banco;
+   const onda=t*12.35+.10*sin(t*2.7),serie=clamp(2.6*sin(t*.831+.38),0,1);
+   const batir=accion==='batido'?1:accion==='auto'?serie*serie*(3-2*serie)*(1-.83*abs(viraje)):0;
+   const aleteo=sin(onda)*batir;
+   const retorno=(.5+.5*cos(onda))*batir;
+   cabeza.g.rotation.y=.041*sin(t*1.41)-.29*viraje;
+   cabeza.g.rotation.x=.014*cos(t*2.08)-.067*aleteo;
+   cabeza.g.rotation.z=-.84*viraje;
+   if(accion!=='auto')p.rotation.z=viraje;
+   for(const [s,pata,dedos] of extremidades){
+    pata.rotation.set(-.024-.061*aleteo+.019*sin(2*t+s),-.034*viraje+s*.016*retorno,s*viraje*.07);
+    dedos.rotation.x=.061+.075*retorno+.025*cos(2*t+s)
+   }
+   cola.g.rotation.y=-viraje*.52;cola.g.rotation.x=.046+.082*aleteo;
+   for(let i=0;i<colaBase.length;i+=3){
+    const x=colaBase[i],y=colaBase[i+1],z=colaBase[i+2];
+    const apertura=z*(.26*batir+.73*abs(viraje));
+    rectrices.setXYZ(i/3,x*(1+apertura),y+viraje*x*.52+.006*sin(onda-.56)*batir*z*4,z-apertura*abs(x))
+   }
+   rectrices.needsUpdate=true;timon.geometry.computeVertexNormals();
    for(const {s,g,q,base} of alas){
-    const hombro=.116+aleteo*.7+s*banco*.25;
-    const mano=.039+.14*impulso+sin(onda-.96)*impulso*.88+s*banco*.22;
-    const ch=cos(hombro),sh=sin(hombro),cm=cos(mano),sm=sin(mano);
+    const h=.092+.68*aleteo+s*viraje*.23;
+    const c=h-.30*retorno+.087*batir*sin(onda-.68);
+    const m=.044+.88*batir*sin(onda-.77)+s*viraje*.27-.13*retorno;
+    const ch=cos(h),sh=sin(h),cc=cos(c),sc=sin(c),cm=cos(m),sm=sin(m);
+    const plegado=.52*retorno,cp=cos(plegado),sp=sin(plegado);
+    const ataque=.24*batir*cos(onda-.53),n=clamp(.035+abs(viraje)*.046,0,.1);
     for(let i=0;i<base.length;i+=3){
      const x=base[i],y=base[i+1],z=base[i+2];
-     const r=clamp((x-.365)/.25,0,1),distal=Math.max(0,x-.49)*r,prox=x-distal;
-     const torsion=(z+.059)*impulso*cos(onda-.63)*(.21+.26*r);
-     q.array[i]=prox*ch+distal*cm-y*(sh+(sm-sh)*r);
-     q.array[i+1]=prox*sh+distal*sm+y*(ch+(cm-ch)*r)+.04*x*(1-x)+torsion+.033*x**5;
-     q.array[i+2]=z+distal*impulso*(.24+.17*cos(onda))+.03*banco*s*x
+     const brazo=Math.min(x,.275),mano=Math.max(x-.61,0),ante=x-brazo-mano;
+     const r=clamp((x-.48)/.25,0,1),v=clamp((x-.18)/.21,0,1);
+     const caida=((z+.06)*(.41+.58*r)*ataque+.033*x**5);
+     const flex=mano*mano*(.089*batir*sin(onda-1.45)+.31*z*(.6+retorno));
+     const alto=sh+(sc-sh)*v+(sm-sc)*r,ancho=ch+(cc-ch)*v+(cm-cc)*r;
+     q.array[i]=brazo*ch+ante*cc*cp+mano*cm*cp-y*alto;
+     q.array[i+1]=brazo*sh+ante*sc+mano*sm+y*ancho+n*x*(1-x)+caida+flex;
+     q.array[i+2]=z+(ante-mano*.46)*sp+.026*viraje*s*x+mano*mano*z*(.39-.68*retorno)
     }
     q.needsUpdate=true;g.computeVertexNormals()
    }
+  }
+ }
+ // Deformación en el espacio de cada prenda. Referencia inmutable para evitar deriva.
+ function prenda(obj,nombre,largo,lado=0){
+  obj.name=nombre;
+  const g=obj.geometry,q=g.attributes.position,base=q.array.slice(),datos=[];
+  const torso=nombre==='Chaqueta',inferior=nombre==='Manga'||nombre==='Pernera';
+  for(let i=0;i<q.count;i++){
+   const x=q.getX(i),y=q.getY(i),z=q.getZ(i),h=clamp((torso?y:-y)/largo,0,1);
+   if(torso&&(y>.49||abs(z)>.145||y<.036))continue;
+   const dx=x-(nombre==='Brazo'?lado*.045*h:0);
+   const r=Math.hypot(dx,z)||1,ang=Math.atan2(dx,z);
+   const u=inferior?h:1-h;
+   const zona=torso?Math.exp(-((h-.38)**2)/.082):Math.exp(-((u-.17)**2)/.062)+.32*sin(pi*h);
+   const borde=Math.min(1,h*12,(1-h)*12);
+   const onda=torso?36*h+2.7*sin(ang*3):30*u+1.6*sin(ang*2)+lado*.7;
+   datos.push([i*3,dx/r,z/r,h,zona*borde,onda,ang])
+  }
+  g.boundingSphere=null;g.computeBoundingSphere();g.boundingSphere.radius+=.03;
+  q.setUsage(T.DynamicDrawUsage);
+  return (fase,impulso,doblez)=>{
+   const fuerza=clamp(abs(doblez),0,1.3);
+   for(const [i,rx,rz,h,m,w,ang] of datos){
+    const faseTela=fase-h*2.4+lado*.42;
+    const avance=sin(faseTela)*impulso;
+    const frunce=.0036+.006*fuerza+.003*impulso;
+    const relieve=m*frunce*(sin(w+.65*avance+.7*doblez)+.29*sin(1.7*w-.56*avance));
+    const torsion=m*(torso?.007:.0035)*avance;
+    q.array[i]=base[i]+rx*relieve-rz*torsion;
+    q.array[i+1]=base[i+1]+m*(.003*cos(w+.28*avance)+.004*impulso*cos(faseTela+ang));
+    q.array[i+2]=base[i+2]+rz*relieve+rx*torsion
+   }
+   q.needsUpdate=true;g.computeVertexNormals()
   }
  }
  function caminante(p){
@@ -313,7 +392,7 @@ const figuras15=(()=>{
   }
   mochila.cinta(pespunte,[[-.123,-.056,.162],[-.121,-.132,.159],[-.106,-.14,.161],[.104,-.14,.161],[.122,-.132,.159],[.123,-.056,.162]],.0025);
   mochila.estuche(metal,.078,-.059,.164,.012,.032,.005);
-  mochila.cerrar('cuero');tronco.cerrar('tejido');
+  mochila.cerrar('cuero');const abrigo=prenda(tronco.cerrar('tejido'),'Chaqueta',.51);
   const lados=[];
   for(const s of [-1,1]){
    const brazo=pieza(tronco.g,s*.203,.453,0),ante=pieza(brazo.g,s*.045,-.283,.017);
@@ -323,31 +402,31 @@ const figuras15=(()=>{
    brazo.cinta(sombra,[[s*.103,-.244,.017],[s*.11,-.264,.023],[s*.09,-.279,.055]],.004);
    brazo.oval('#115e57',s*.104,-.132,.012,.009,.042,.039);
    brazo.oval('#e8b55e',s*.112,-.132,.012,.004,.03,.028);
-   brazo.cerrar('tejido');
+   const brazoTela=prenda(brazo.cerrar('tejido'),'Brazo',.312,s);
    ante.perfil(luz,[[-.265,.046,.047],[-.242,.058,.054],[-.219,.053,.056],[-.183,.058,.057],[-.12,.064,.061],[-.063,.075,.069],[-.017,.067,.067],[.023,.051,.056]],16);
    ante.perfil(sombra,[[-.278,.047,.046],[-.243,.056,.054]],16);
    ante.cinta(sombra,[[s*.036,-.205,.039],[s*.055,-.194,.01],[s*.051,-.172,-.021]],[.001,.004,.001]);
    ante.cinta(chaqueta,[[s*.04,-.152,.046],[s*.061,-.136,.01],[s*.058,-.118,-.022]],[.001,.004,.001]);
-   ante.cerrar('tejido');
+   const manga=prenda(ante.cerrar('tejido'),'Manga',.262,s);
    escultura16('mano',ante.g,s);
    const muslo=pieza(pelvis.g,s*.095,0,0),tibia=pieza(muslo.g,0,-.415,0),pie=pieza(tibia.g,0,-.41,0);
    muslo.perfil(azul,[[-.452,.064,.061],[-.422,.079,.076,0,-.01],[-.377,.08,.08],
     [-.325,.077,.081],[-.221,.085,.092],[-.098,.097,.113],[.005,.098,.112],[.046,.07,.081]],16);
-   muslo.cinta(costura,[[s*.081,-.39,.006],[s*.089,-.235,.012],[s*.103,-.063,.011]],.0034);muslo.cerrar('vaquero');
+   muslo.cinta(costura,[[s*.081,-.39,.006],[s*.089,-.235,.012],[s*.103,-.063,.011]],.0034);const pantalon=prenda(muslo.cerrar('vaquero'),'Muslo',.438,s);
    tibia.perfil(azul,[[-.39,.063,.063],[-.357,.071,.068],[-.333,.064,.067],[-.272,.063,.067,0,.006],
     [-.162,.077,.082,0,.016],[-.089,.079,.079,0,.014],[-.046,.077,.072,0,.008],[-.022,.081,.082],[.014,.074,.072]],16);
    tibia.perfil(costura,[[-.384,.068,.07],[-.375,.075,.071],[-.349,.075,.068]],16);
    tibia.cinta(costura,[[s*.066,-.344,.007],[s*.077,-.16,.012],[s*.078,-.054,.015]],.003);
    tibia.cinta(vaquero,[[s*.042,-.303,.055],[s*.023,-.318,.067],[-s*.043,-.336,.049]],[.002,.005,.0015]);
    tibia.cinta(costura,[[s*.034,-.261,.059],[s*.004,-.278,.071],[-s*.028,-.286,.059]],[.001,.004,.002]);
-   tibia.cerrar('vaquero');
+   const pernera=prenda(tibia.cerrar('vaquero'),'Pernera',.39,s);
    pie.perfil(bota,[[-.064,.066,.132,0,-.066],[-.041,.068,.137,0,-.066],[-.014,.063,.127,0,-.066],
     [.005,.061,.086,0,-.03],[.033,.057,.067,0,-.007],[.068,.064,.064],[.073,.052,.05]],18,'y',.73);
    pie.estuche(goma,0,-.081,-.066,.14,.026,.273,.012);
    pie.estuche(crema,0,-.062,-.066,.141,.02,.277,.01);
    pie.estuche(cuero,0,-.02,.06,.053,.096,.014);
    for(let i=0;i<4;i++)pie.cinta(crema,[[-.045,.031-.011*i,-.058-.022*i],[0,.044-.012*i,-.062-.022*i],[.045,.031-.011*i,-.058-.022*i]],.004);
-   pie.cerrar('cuero');lados.push({s,b:brazo.g,a:ante.g,m:muslo.g,k:tibia.g,z:pie.g})
+   pie.cerrar('cuero');lados.push({s,b:brazo.g,a:ante.g,m:muslo.g,k:tibia.g,z:pie.g,brazoTela,manga,pantalon,pernera})
   }
   // Marcha con dos segmentos por pierna e inversión analítica de la rodilla.
   // El pie de apoyo retrocede en coordenadas del cuerpo a la velocidad del avance.
@@ -379,7 +458,8 @@ const figuras15=(()=>{
    cabeza.g.rotation.x=-canal(2)*v+.72*canal(3)*v+.027;
    cabeza.g.rotation.y=-canal(0)*v+.034*sin(.84*t);
    mochila.g.rotation.z=.036*v*oscilacion;
-   for(const {s,b,a,m,k,z,tobillo,largo,fase,u} of lados){
+   abrigo(f,v,tronco.g.rotation.y*4);
+   for(const {s,b,a,m,k,z,tobillo,largo,fase,u,brazoTela,manga,pantalon,pernera} of lados){
     const dy=h-tobillo;
     const d=Math.min(.82498,Math.hypot(dy,largo));
     const flex=Math.acos(clamp((d*d-.415**2-.41**2)/(2*.415*.41),-1,1));
@@ -390,7 +470,10 @@ const figuras15=(()=>{
     b.rotation.x=-.073+(canal(j)+.073)*v;
     b.rotation.z=s*(.038+v*clamp(.042+.58*canal(j+2),-.013,.133));
     a.rotation.x=.22*(1-v)+v*clamp(canal(j+1)*.86,.13,1.08);
-    a.rotation.z=-s*.084
+    a.rotation.z=-s*.084;
+    const paso=f+(s<0?pi:0);
+    brazoTela(paso,v,a.rotation.x);manga(paso-.26,v,a.rotation.x);
+    pantalon(paso+pi,v,flex);pernera(paso+pi-.24,v,flex)
    }
   }
  }

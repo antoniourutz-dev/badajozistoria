@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casas Coloradas · Plaza Alta · Badajozistoria</title>
+<link rel="stylesheet" href="data/tipos.css">
+<style>
+*{box-sizing:border-box}
+:root{color:#193c35;background:#f8f6ef;font:17px/1.53 F,Georgia,serif;--linea:#193c3530;--teja:#933e20}
+body{margin:0}header,section,footer{width:min(1220px,92%);margin:auto}header,footer,.fila,nav,.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:16px 0;border-bottom:1px solid var(--linea)}
+header>a{font:26px L,serif;letter-spacing:-.7px}a{color:inherit;text-underline-offset:.2em}
+header a,nav a{text-decoration:none}a:hover{color:var(--teja);text-decoration:underline}
+nav,small,button,footer,figcaption,.nota,label,summary,.boton{font:14px/1.45 D,system-ui,sans-serif}
+nav{gap:20px;font-weight:700}
+section{padding:32px 0 29px;border-bottom:1px solid var(--linea)}
+small{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--teja);font-weight:bold}
+h1,h2{font:400 44px/1.08 L,serif;letter-spacing:-.025em;margin:.22em 0}
+h1{font-size:clamp(42px,5vw,71px)}h2{font-size:clamp(27px,2.7vw,39px);margin-bottom:18px}
+p{max-width:65ch;margin:0 0 .92em;text-wrap:pretty}
+.pieza{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:5%;margin-bottom:22px}
+figure{margin:0}figcaption{margin-top:10px}section p a{font-weight:700}
+.barra{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+button,.boton{color:inherit;border:1px solid var(--linea);border-radius:8px;padding:9px 16px;cursor:pointer;background:transparent;font-weight:bold}
+button:hover{border-color:currentColor}button[aria-pressed=true]{color:white;background:#193c35}
+.nota{color:#40554c;margin:12px 0 0;max-width:85ch}
+.boton{display:inline-block;background:var(--teja);color:white;padding:11px 20px;text-decoration:none}
+.boton:hover{color:white;background:#193c35}
+#origen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
+footer{padding:20px 0 32px}
+#lienzo{background:#e5e3d8;display:block;width:100%;height:clamp(275px,29vw,425px);margin:14px 0;border-radius:4px;touch-action:pan-y}
+#lienzo.girar{cursor:grab;background:#0d2b29}#lienzo:active{cursor:grabbing}
+input{accent-color:#933e20;vertical-align:middle}
+label{cursor:pointer}#rot{width:min(220px,41vw)}.leyenda{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#control{display:flex;gap:18px;flex-wrap:wrap}#control b{font:400 32px L,serif;display:block}
+#control div{border-left:2px solid #c29974;padding-left:13px;font:13px D,sans-serif}
+#pie{font-weight:700}
+summary{cursor:pointer;font-weight:700;margin:18px 0 12px}
+[hidden]{display:none!important}
+@media(max-width:770px){
+ section{padding:22px 0}.pieza,#origen{grid-template-columns:1fr;gap:16px}
+ header{gap:9px}nav{gap:14px}button{padding:8px 11px}p{font-size:16px}
+ #lienzo{height:250px}#lienzo.girar{height:290px}#control b{font-size:26px}.boton{font-size:14px}
+ .leyenda{gap:10px}#control{gap:12px}
+}
+</style>
+</head>
+<body>
+<header><a href="./">Badajozistoria</a><nav aria-label="Secciones"><a href="./?calle=san-juan">Calles</a><a href="figuras.html#ciguena">Figuras 3D</a><a href="metodo.html">Fuentes y método</a></nav></header>
+<main>
+<section>
+<div class="pieza">
+<div><small>Plaza Alta · Fotogrametría de archivo</small>
+<h1>Las Casas Coloradas</h1></div>
+<div><p>Una farola tapa dos balcones en la vista de frente. Desde la esquina, la cámara ve lo que queda detrás. Al buscar el mismo dibujo en las dos fotografías podemos situarlo en el espacio.</p>
+<a class="boton" href="./?plaza=0">Entrar en la plaza en 3D →</a></div>
+</div>
+<div class="fila">
+<div class="barra" role="group" aria-label="Vista de la plaza">
+<button aria-pressed="true" data-v="0">Frente</button>
+<button aria-pressed="false" data-v="1">Lateral</button>
+<button aria-pressed="false" data-v="2">Paño claro</button>
+<button aria-pressed="false" data-v="3">Nube 3D</button>
+</div>
+<div class="leyenda">
+<label id="cruce"><input type="checkbox" id="puntos"> Ver correspondencias</label>
+<label id="angulo" hidden>Girar <input type="range" min="-180" max="180" value="41" id="rot"></label>
+<label id="solo" hidden><input type="checkbox" id="test"> Solo reserva</label>
+</div>
+</div>
+<figure>
+<canvas id="lienzo" aria-label="Alzado rectificado de las Casas Coloradas">Consulta los alzados desde el visor de la plaza.</canvas>
+<figcaption class="fila"><span id="pie" aria-live="polite">Cargando las observaciones…</span><a id="ver" href="plaza17-0.webp">Abrir en detalle ↗</a></figcaption>
+</figure>
+<p class="nota">Fotografías de Diego Delso, <a href="https://delso.photo/">delso.photo</a>, 22 de julio de 2020. Rectificación, combinación, recorte y adaptación a la malla por Badajozistoria. Fotografías, fotoalzados y datos derivados bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</section>
+<section id="origen">
+<div><small>01 · Lectura de la fachada</small><h2>Donde termina la fotografía</h2>
+<p>En el frente contamos diez vanos de soportal. Al doblar la esquina hay once y, hacia el extremo, la cubierta baja dos veces. El modelo sigue esas diferencias. Los puntos se concentran en los pisos altos del encuentro entre las fachadas.</p>
+<p>El paño claro se ha rectificado con una sola fotografía. Los fondos del soportal, el saliente de los balcones y las cubiertas son interpretativos. Las texturas corresponden a 2020. No acreditan el aspecto de la plaza en otras épocas.</p>
+<p class="nota">Consulta las fotografías originales en Wikimedia Commons</p>
+<nav style="justify-content:flex-start;margin-top:10px" aria-label="Fuente fotográfica">
+<a href="https://commons.wikimedia.org/wiki/File:Plaza_Alta,_Badajoz,_Espa%C3%B1a,_2020-07-22,_DD_31.jpg">DD 31 ↗</a>
+<a href="https://commons.wikimedia.org/wiki/File:Plaza_Alta,_Badajoz,_Espa%C3%B1a,_2020-07-22,_DD_35.jpg">DD 35 ↗</a>
+<a href="https://commons.wikimedia.org/wiki/File:Casas_Coloradas,_Plaza_Alta,_Badajoz,_Espa%C3%B1a,_2020-07-22,_DD_49.jpg">DD 49 ↗</a>
+<a href="https://commons.wikimedia.org/wiki/File:Casas_Coloradas,_Plaza_Alta,_Badajoz,_Espa%C3%B1a,_2020-07-22,_DD_50.jpg">DD 50 ↗</a>
+</nav></div>
+<div><small>02 · Comprobación</small><h2>Qué se ha podido medir</h2>
+<div id="control"></div>
+<p class="nota">Errores de reproyección en la muestra que se reservó antes de ajustar las proyecciones. Las imágenes se comparan a una anchura común de 2360 píxeles.</p>
+<p style="margin-top:15px">La nube representa las coincidencias que han pasado el filtro. Varios pares pueden describir un mismo detalle. Los huecos quedan a la vista. Falta control topográfico independiente para convertir el error en una precisión sobre el terreno.</p>
+<details><summary>Cómo se hizo el contraste</summary>
+<p>Se fijaron los planos de referencia según las líneas de cornisa de DD 31 y DD 35. Se buscaron coincidencias locales con DD 50 y se reservó uno de cada cinco pares. Cada par se trianguló por separado. Se tomó el mayor de los dos errores al proyectar de vuelta sobre las fotos.</p>
+<p>La vista conserva errores de hasta dos píxeles y puntos a un máximo de 0,55 unidades del plano de referencia. Los errores de reserva incluyen los descartes. Las líneas de la nube indican los dos planos del ajuste.</p>
+<a href="nube17.json">Descargar observaciones y proyecciones · JSON</a></details>
+</div></section>
+</main>
+<footer><span>Badajozistoria · Plaza Alta</span><a href="./?plaza=3">Mirar desde la esquina →</a></footer>
+<script>
+const $=id=>document.getElementById(id),l=$('lienzo'),ctx=l.getContext('2d');
+const grupos=document.querySelectorAll('[data-v]'),fotos=[],muestras=['Frente · DD 31 y DD 50','Lateral escalonado · DD 35','Paño claro · DD 49 · Una sola vista'];
+let vista=0,datos=null;const num=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
+function pintar(){
+ const w=l.clientWidth,h=l.clientHeight,ratio=Math.min(2,window.devicePixelRatio||1);
+ l.width=w*ratio;l.height=h*ratio;ctx.scale(ratio,ratio);
+ if(!datos)return;
+ let n=0;
+ if(vista<3){
+  const img=fotos[vista];if(!img.naturalWidth)return;
+  const iw=img.naturalWidth,ih=img.naturalHeight;
+  const z=Math.min(w/iw,h/ih),dx=(w-iw*z)/2,dy=(h-ih*z)/2;
+  ctx.save();ctx.translate(dx,dy);ctx.scale(z,z);ctx.beginPath();
+  if(vista===1){
+   ctx.moveTo(0,0);
+   for(const [x,y] of [[1004,0],[1004,84],[1075,84],[1075,249],[1433,249],[1433,354],[0,354]])ctx.lineTo(iw*x/1433,ih*y/354)
+  }else ctx.rect(0,0,iw,ih);
+  ctx.clip();ctx.drawImage(img,0,0);
+  if($('puntos').checked)for(let [x,y,b,i,k,j,e,r] of datos.pares){
+   if(j!==vista*2)continue;
+   ctx.fillStyle=r?'#ffcd68':'#80fff2';ctx.strokeStyle='#132922';ctx.lineWidth=.85/z;
+   ctx.beginPath();ctx.arc((vista?b/29.24:1-x/26.35)*iw,y*ih/7.23,1.9/z,0,Math.PI*2);ctx.fill();ctx.stroke();n++
+  }
+  ctx.restore();
+  $('pie').textContent=muestras[vista]+(n?' · '+num(n)+' pares · Reserva en oro':'');
+  $('ver').href='plaza17-'+vista+'.webp';$('ver').textContent='Abrir en detalle ↗'
+ }else{
+  const a=Number($('rot').value)*Math.PI/180,s=Math.sin(a),c=Math.cos(a);
+  function p(x,y,z){return [(z-14)*s-(x-12)*c,(y-3.6)*1.25+.26*((x-12)*s+(z-14)*c)]}
+  const vertices=[[26.35,0,0],[0,0,0],[0,0,29.24],[0,7.23,29.24],[0,7.23,0],[26.35,7.23,0]],vs=vertices.map(v=>p(...v));
+  const lim=[0,1].map(i=>vs.map(t=>t[i])),lo=lim.map(v=>Math.min(...v)),hi=lim.map(v=>Math.max(...v));
+  const scale=Math.min((w-42)/(hi[0]-lo[0]),(h-34)/(hi[1]-lo[1]));
+  ctx.translate(w/2-(hi[0]+lo[0])*scale/2,h/2-(hi[1]+lo[1])*scale/2);
+  ctx.strokeStyle='#79a79a88';ctx.lineWidth=1;
+  for(let f of [[0,1,2,3,4,5,0],[1,4]]){
+   ctx.beginPath();for(let i of f)ctx.lineTo(vs[i][0]*scale,vs[i][1]*scale);ctx.stroke()
+  }
+  for(const [x,y,z,i,k,j,e,r] of datos.pares){
+   if($('test').checked&&!r)continue;
+   const [u,v]=p(x,y,z);ctx.fillStyle=r?'#ffce7e':'#8de1c7bb';
+   ctx.fillRect(u*scale,v*scale,w>700?2.45:1.75,w>700?2.45:1.75);n++
+  }
+  $('pie').textContent=num(n)+' pares triangulados · Reserva en oro · Escala relativa';
+  $('ver').href='nube17.json';$('ver').textContent='Datos de la nube ↗'
+ }
+}
+function elegir(v){
+ vista=v;l.classList.toggle('girar',v===3);$('angulo').hidden=$('solo').hidden=v!==3;$('cruce').hidden=v>1;
+ for(const b of grupos)b.setAttribute('aria-pressed',String(+b.dataset.v===v));
+ l.setAttribute('aria-label',muestras[v]||'Nube de puntos en la esquina de los dos frentes rojos');
+ pintar()
+}
+for(const b of grupos)b.onclick=()=>elegir(+b.dataset.v);
+for(const id of ['puntos','rot','test'])$(id).oninput=pintar;
+let drag;
+l.onpointerdown=e=>{if(vista===3){l.setPointerCapture(e.pointerId);drag=[e.clientX,+$('rot').value]}};
+l.onpointermove=e=>{if(drag){$('rot').value=drag[1]+(e.clientX-drag[0])*.65;pintar()}};
+l.onlostpointercapture=()=>drag=null;
+for(let i=0;i<3;i++){const f=new Image();f.onload=pintar;f.src='plaza17-'+i+'.webp';fotos.push(f)}
+new ResizeObserver(pintar).observe(l);
+fetch('nube17.json').then(r=>r.json()).then(d=>{
+ datos=d;
+ $('control').innerHTML=[[d.control,'Pares reservados'],[num(d.mediana)+' px','Mediana'],[num(d.p90)+' px','Percentil 90']].map(([m,k])=>'<div><b>'+m+'</b>'+k+'</div>').join('');
+ elegir(location.hash==='#nube'?3:0)
+}).catch(()=>{$('pie').textContent='No se han podido leer los datos. Abre el alzado en detalle.'})
+</script>
+</body></html>

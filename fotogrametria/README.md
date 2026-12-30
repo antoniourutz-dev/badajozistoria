@@ -1,5 +1,12 @@
 # Control de fotogrametría
 
+## Edición v17
+
+[Restitución parcial de la Plaza Alta, atribuciones y límites](../documentacion/registro-v17.md). La serie de Diego Delso de 2020 se amplía con DD 31 y DD 35. Las fotografías, sus derivados, la adaptación de los frentes y la nube de puntos se ofrecen con atribución a Diego Delso, delso.photo, y Badajozistoria bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El registro mantiene abierto H71.
+
+## Antecedentes
+
+
 Los dos originales de Diego Delso, DD 49 y DD 50, se conservan con sus créditos. Los resultados del ensayo previo en la Plaza Alta son 123 parejas candidatas, seis compatibles con una homografía y 34 con una geometría epipolar estimada. No acreditan una dimensión sobre el terreno.
 
 La revisión local de fotos del visor comprueba lectura, tamaños y duplicados exactos mediante SHA-256. No estima poses ni guarda imágenes. No se debe incorporar material sin permiso o con personas identificables sin resolver sus derechos.

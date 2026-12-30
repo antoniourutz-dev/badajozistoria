@@ -1,5 +1,12 @@
 # Créditos y alcance de reutilización
 
+## Edición v17
+
+[Restitución parcial de la Plaza Alta, atribuciones y límites](../documentacion/registro-v17.md). La serie de Diego Delso de 2020 se amplía con DD 31 y DD 35. Las fotografías, sus derivados, la adaptación de los frentes y la nube de puntos se ofrecen con atribución a Diego Delso, delso.photo, y Badajozistoria bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El registro mantiene abierto H71.
+
+## Antecedentes
+
+
 El repositorio contiene materiales con licencias distintas. La disponibilidad del código no amplía los derechos de los documentos históricos. Las fichas del lector y del atlas identifican las piezas y remiten a sus condiciones.
 
 - Cartografía y vuelos, © IGN/CNIG y PNOA, [CC BY 4.0 scne.es](https://www.scne.es/). Se han recortado y remuestreado vistas para el terreno. [Mapa LiDAR](https://pnoa.ign.es/pnoa-lidar/mapa-lidar), consultas de superficie y mosaicos con tres escalas. El vuelo de 1945–46 lleva su atribución específica a CICTEX, Junta de Extremadura, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Servicios IDEEX](https://www.ideextremadura.com/).

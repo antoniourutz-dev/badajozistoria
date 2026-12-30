@@ -78,6 +78,13 @@ with sync_playwright() as pw:
     foto(k)
     pg.locator('#foco').click()
     assert pg.locator('#foco').get_attribute('aria-pressed')=='true'
+    if k=='ciguena':
+        assert pg.locator('#vuelo17').is_visible()
+        for modo in ('planeo','batido','giro','auto'):
+            pg.locator('#patron17').select_option(modo)
+            pg.evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))')
+    else:
+        assert pg.locator('#vuelo17').is_hidden()
     if k=='persona':
         assert pg.locator('#captura').is_visible()
         pg.locator('#marcha').select_option('1')

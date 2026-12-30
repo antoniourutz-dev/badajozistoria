@@ -35,13 +35,19 @@ function ficha9(q){
  href('Criterios y discrepancias','metodo.html')+(bz9.destinos?.[q.clave]?href('Ver en el plano del casco','casco.html?cuerpo='+q.clave):'')+'</div>';
 }
 async function entrada9(){
+ if(pageParams.has('plaza')&&/^[0-3]$/.test(pageParams.get('plaza')))return visitaPlaza17(+pageParams.get('plaza'));
  if(pageParams.has('lugar')&&verLugar13(pageParams.get('lugar')))return;
  const era=Number(pageParams.get('era')),vehiculo=pageParams.get('vuelo');
  if(Number.isInteger(era)&&era>=1&&era<=8)return abrirEra10(era-1);
  if(['avioneta','globo','ciguena'].includes(vehiculo)){puente(0);yaw=-2.52;elegir10(vehiculo);return}
  if(pageParams.get('visita')==='historias'){puente(0);menu10(2);return}
  const id=Number(pageParams.get('cuerpo')),r=ruta9.findIndex(a=>a[1]===pageParams.get('calle'));
- if(r>=0){ir9(r);if(pageParams.get('persona')==='3')elegir10('persona');return}
+ if(r>=0){
+  if(r<5&&pageParams.has('edificio')){
+   const i=frentes17(r).findIndex(a=>a.edificio===Number(pageParams.get('edificio')));
+   if(i>=0)return mirar17(r,i)
+  }
+  ir9(r);if(pageParams.get('persona')==='3')elegir10('persona');return}
  if(id&&bz9.destinos[id]){
   [X,Z]=bz9.destinos[id].map(n=>n/10);Y=6;dist=100;yaw=.1;pitch=1.28;labels=false;bz9.pendiente=id;state();return
  }
@@ -80,7 +86,7 @@ function ir9(j){
  read('<small>Casco histórico · A pie</small><h1>'+(j>=5?'':'Calle ')+r.name+'</h1><div class="row"><button id="andar9" class="solid" onclick="andar9()">Iniciar paseo</button><button onclick="ir9('+j+')">Al inicio</button><button onclick="vista9()">Desde arriba</button></div>'+
  '<p>Arrastra para mirar. Para salir del paseo automático y seguir por tu cuenta, usa las flechas o W, A, S, D.</p>'+
  '<div class="row"><button onclick="elegir10(\'persona\')">Tercera persona</button>'+enlaceCalle10(j)+'</div>'+
- (j>=5?plaza14(j):'')+
+ (j>=5?plaza14(j):boton17(j))+
  '<div class="ribnav">'+ruta9.map(([n],k)=>'<button class="'+(k===j?'on':'')+'" onclick="ir9('+k+')">'+n+'</button>').join('')+'</div>'+
  '<div class="row"><button onclick="puente(0,1)">Puente de Palmas</button><button onclick="squareWalk();article(5)">Plaza Alta</button><button onclick="alternar9()" id="realce9"></button></div>'+
  '<p class="note">Recorrido virtual de unos '+Math.round(r.L)+' m sobre ejes de OpenStreetMap. Las fachadas, el mobiliario y el pavimento se recrean para dar escala. No representan un inventario de puertas, comercios ni itinerarios accesibles.</p>'+
@@ -307,5 +313,66 @@ function sombra9(){
 }
 function escena9(t){
  bz9.sombra.visible=water.visible&&!ev;
- actualizar9();foco9();corriente9(t);paso9(t)
+ actualizar9();foco9();registro17();corriente9(t);paso9(t)
+}
+
+// El recorrido usa la orientación y anchura de cada segmento. El vínculo al eje
+// es espacial y nunca se interpreta como número de portal o titularidad.
+const calles17=new Map();
+function frentes17(j){
+ if(calles17.has(j))return calles17.get(j);
+ const r=tramo9(j),porCasa=new Map(),ejes=new Set(r.ids);
+ for(const lista of bz9.barrios.values())for(const f of lista){
+  if(!ejes.has(f[9]))continue;
+  const [a,b,c,d,top,plantas,clave,edificio]=f;
+  const x=(a+c)/20,z=(b+d)/20,ancho=Math.hypot(c-a,d-b)/10;
+  if(top/10-H(x,z)<2.35||top/10-H(x,z)>42||onSquare(x,z,1.8))continue;
+  let mejor=Infinity,s=0;
+  for(let i=0;i<r.L;i+=.4){
+   const [u,v]=r.pos(i),e=(x-u)**2+(z-v)**2;
+   if(e<mejor){mejor=e;s=i}
+  }
+  const [u,v]=r.pos(s),[px,pz]=r.pos(s-.7),[qx,qz]=r.pos(s+.7);
+  const sentido=(qx-px)*(z-v)-(qz-pz)*(x-u)>0?'Derecha':'Izquierda';
+  if(mejor>121||mejor<1||porCasa.get(edificio)?.ancho>=ancho)continue;
+  porCasa.set(edificio,{clave,edificio,x,z,u,v,s,ancho,plantas,sentido})
+ }
+ const lista=[...porCasa.values()].sort((a,b)=>a.s-b.s||a.edificio-b.edificio);
+ calles17.set(j,lista);return lista
+}
+function boton17(j){
+ if(j>=5)return '';
+ const m=frentes17(j);if(!m.length)return '';
+ return '<div class="row"><button id="casas17" onclick="mirar17('+j+',0)">Edificio a edificio · '+m.length+'</button></div>'
+}
+function mirar17(j,i){
+ const m=frentes17(j),a=m[i];if(!a)return;
+ reset();walk=true;mode='today';dist=48;labels=false;Y=0;
+ const d=Math.hypot(a.u-a.x,a.v-a.z);
+ X=a.u+(a.u-a.x)*.82/d;Z=a.v+(a.v-a.z)*.82/d;
+ yaw=Math.atan2(X-a.x,Z-a.z);pitch=-Math.min(.47,Math.atan(1.43/d));
+ const url='./?calle='+ruta9[j][1]+'&amp;edificio='+a.edificio;
+ const opciones=m.map((f,k)=>'<option value="'+k+'" '+(k===i?'selected':'')+'>'+(k+1)+' · '+f.sentido+' · '+f.edificio+'</option>').join('');
+ const enlace='<a class="link" href="'+url+'">Enlace a este frente</a>';
+ read('<small>'+textEsc(ruta9[j][0])+' · '+(i+1)+' de '+m.length+'</small><h2>Edificio '+a.edificio+'</h2>'+
+  '<div class="row"><button aria-label="Edificio anterior" onclick="mirar17('+j+','+((i+m.length-1)%m.length)+')">‹</button><select id="frente17" style="max-width:65%" aria-label="Frentes del recorrido" onchange="mirar17('+j+',Number(this.value))">'+opciones+'</select><button aria-label="Edificio siguiente" onclick="mirar17('+j+','+((i+1)%m.length)+')">›</button></div>'+
+  '<p>'+a.sentido+' en el sentido del paseo, a unos '+Math.round(a.s)+' m del inicio. Segmento de fachada de unos '+a.ancho.toFixed(1).replace('.',',')+' m.</p>'+
+  '<div id="dato17" data-clave="'+a.clave+'">Consultando la geometría del cuerpo '+a.clave+'…</div>'+
+  '<div class="row"><button onclick="ir9('+j+')">Volver a la calle</button><button onclick="alternar9()" id="realce9"></button></div>'+enlace+
+  '<p class="note">Número interno del modelo. La relación con la calle procede de la proximidad al eje de OpenStreetMap. La huella procede del Catastro. El año administrativo no acredita una fase constructiva. Los huecos y acabados son interpretativos.</p>'+href('Geometría, alturas y fuentes','metodo.html'),'data');
+ revisarBoton9();registro17();state();mobile()
+}
+function registro17(){
+ const panel=$('dato17');if(!panel||!panel.dataset.clave||!walk||!now())return;
+ const id=Number(panel.dataset.clave);
+ for(const {o} of active){
+  const campos=o?.userData?.fields;if(!campos)continue;
+  const i=campos.clave.indexOf(id);if(i<0)continue;
+  const q=Object.fromEntries(Object.keys(campos).map(k=>[k,campos[k][i]]));
+  delete panel.dataset.clave;
+  const metodo=({0:'Estimación por plantas',1:'Sondeo IGN',6:'Malla de edificación IGN'})[q.metodo]||'Tratamiento individual';
+  panel.innerHTML=table([['Cuerpo',q.clave],['Vía indicativa',textEsc(ST[q.via]?.[0]||'Sin dato')],['Plantas',q.plantas],['Año catastral',q.fecha||'Sin dato'],['Altura del modelo',(q.altoDm/10).toFixed(1).replace('.',',')+' m'],['Método',metodo]])+
+   '<div class="row"><button class="solid" id="vuelos17">Comparar vuelos</button><button id="ficha17">Ficha 3D</button></div>';
+  $('vuelos17').onclick=()=>{choice=q;evolution()};$('ficha17').onclick=()=>selectInfo(q);return
+ }
 }

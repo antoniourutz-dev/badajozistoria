@@ -79,3 +79,34 @@ for(const ritmo of [0,.5,1]){
  console.log('Error máximo de altura bajo el tobillo de apoyo en la prueba de desnivel',error);
  assert(error<.00001&&botas.length===2)
 }
+{
+ const [p,caminar,mallas]=montar('persona');
+ const tejidos=mallas.filter(m=>['Chaqueta','Manga','Brazo','Muslo','Pernera'].includes(m.name));
+ assert.equal(tejidos.length,9);
+ const muestra=f=>{caminar(f,f,1,0,null,.6);return tejidos.map(m=>m.geometry.attributes.position.array.slice())};
+ const antes=muestra(0),despues=muestra(2.42),vuelta=muestra(0);
+ for(let j=0;j<tejidos.length;j++){
+  const delta=antes[j].map((v,i)=>Math.abs(v-despues[j][i]));
+  assert(delta.every(Number.isFinite)&&Math.max(...delta)>.0005&&Math.max(...delta)<.041);
+  assert.deepEqual(antes[j],vuelta[j])
+ }
+ console.log('Nueve mallas textiles deformables, sin deriva al volver a la pose de partida')
+}
+{
+ const [p,volar,mallas]=montar('ciguena');
+ const mano=mallas.find(m=>m.name==='Ala derecha'),cola=mallas.find(m=>m.name==='Rectrices');
+ function estado(modo,t){
+  volar(t,0,0,0,null,0,modo);
+  return [mano,cola].map(o=>o.geometry.attributes.position.array.slice())
+ }
+ const planeo=estado('planeo',0);
+ assert.deepEqual(planeo,estado('planeo',1.64));
+ const giro=estado('giro',.1);
+ assert.notDeepEqual(planeo[1],giro[1]);
+ assert(Math.abs(p.rotation.z)>.1);
+ const batido=estado('batido',1.12);
+ assert.notDeepEqual(planeo[0],batido[0]);
+ assert.equal(p.rotation.z,0);
+ for(const d of [planeo,giro,batido])for(const a of d)assert(a.every(Number.isFinite));
+ console.log('Planeo sostenido, maniobra de viraje y batido independientes')
+}
