@@ -1,4 +1,4 @@
-// Figuras de visita originales. Coordenadas en metros. Se avanza hacia -Z.
+// Figuras de visita. Procedencia en materiales.html. Coordenadas en metros. Se avanza hacia -Z.
 // Una malla de color por articulación para limitar los envíos a la GPU.
 const figuras15=(()=>{
  const tau=2*pi,sin=Math.sin,cos=Math.cos,abs=Math.abs;
@@ -10,13 +10,13 @@ const figuras15=(()=>{
  }
  function pieza(p,x=0,y=0,z=0){
   const g=group(p);g.position.set(x,y,z);
-  const pts=[],colors=[],caras=[];
+  const pts=[],colors=[],caras=[],costillas=[];
   function superficie(n,m,fn,color,cerrada=false){
    const b=pts.length/3,cols=m+(cerrada?0:1);
    for(let j=0;j<=n;j++)for(let i=0;i<cols;i++){
     const [x,y,z,k=1]=fn(j/n,i/m,j,i);
     const c=tono(typeof color==='function'?color(j/n,i/m,j,i):color);
-    pts.push(x,y,z);colors.push(c.r*k,c.g*k,c.b*k);
+    costillas.push(i/m,j/n);pts.push(x,y,z);colors.push(c.r*k,c.g*k,c.b*k);
     if(j<n&&i<m){
      let a=b+j*cols+i,d=b+j*cols+(i+1)%cols;
      caras.push(a,a+cols,d,d,a+cols,d+cols)
@@ -25,6 +25,23 @@ const figuras15=(()=>{
   }
   // Anillos [cota, semieje, fondo, centro X, centro Z]. Las secciones pueden seguir tres ejes.
   function perfil(c,anillos,n=14,eje='y',potencia=1){
+   if(eje==='y'&&anillos.length>=6&&anillos.length<=12&&potencia===1&&n>=16){
+    // Interpolar el perfil y conservar el contorno en los puños y dobladillos.
+    const filas=[];
+    for(let i=0;i<anillos.length-1;i++){
+     const a=anillos[Math.max(0,i-1)],b=anillos[i],c=anillos[i+1],d=anillos[Math.min(anillos.length-1,i+2)];
+     filas.push(b);
+     if(c[0]-b[0]<.012)continue;
+     const f=[];
+     for(let j=0;j<5;j++){
+      const m=((b[j]||0)+(c[j]||0))*.5;
+      const r=j?clamp((2*m-(a[j]||0)-(d[j]||0))*.059,-.004,.004):0;
+      f.push(j===1||j===2?Math.max(.0005,m+r):m+r)
+     }
+     filas.push(f)
+    }
+    filas.push(anillos.at(-1));anillos=filas
+   }
    const red=t=>Math.sign(t)*Math.pow(abs(t),potencia);
    superficie(anillos.length-1,n,(u,v,i)=>{
     const [h,a,b,x0=0,z0=0,luz=1]=anillos[i];
@@ -58,11 +75,21 @@ const figuras15=(()=>{
    perfil(c,[[y-h/2,0,0,x,z],[y-h/2,a/2-r,d/2-r,x,z,.78],[y-h/2+r,a/2,d/2,x,z],
     [y+h/2-r,a/2,d/2,x,z],[y+h/2,a/2-r,d/2-r,x,z],[y+h/2,0,0,x,z]],12,'y',.26)
   }
-  function cerrar(){
+  function cerrar(acabado=null){
    const geo=new T.BufferGeometry();
    geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));
    geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setIndex(caras);geo.computeVertexNormals();
-   const m=mesh(g,geo,material);return m
+   if(acabado){
+    const uv=[],a=geo.attributes.position,n=geo.attributes.normal;
+    const escala=acabado==='cuero'?4.2:acabado==='sombrero'?9:5.7;
+    // Proyección en el plano dominante de cada pieza, antes de animarla.
+    for(let i=0;i<a.count;i++){
+     const x=a.getX(i),y=a.getY(i),z=a.getZ(i);
+     uv.push((x+.57*z)*escala,(y-.41*z)*escala)
+    }
+    geo.setAttribute('uv',new T.Float32BufferAttribute(acabado==='pluma'?costillas:uv,2))
+   }
+   const m=mesh(g,geo,acabado?materia16.material(acabado):material);return m
   }
   return {g,superficie,perfil,oval,cinta,estuche,cerrar}
  }
@@ -105,7 +132,7 @@ const figuras15=(()=>{
    cabeza.oval('#8d3424',.0145*s,.061,-.437,.0018,.0021,.0085,10);
    cabeza.cinta('#4e3332',[[s*.027,.059,-.408],[s*.034,.065,-.401],[s*.039,.071,-.387]],[.002,.003,.004]);
   }
-  cabeza.cerrar();pecho.cerrar();
+  cabeza.cerrar();pecho.cerrar('pluma');
   const cola=pieza(p,0,.004,.137);
   for(let i=-6;i<=6;i++){
    const k=i/6;
@@ -155,7 +182,7 @@ const figuras15=(()=>{
     pluma(x,-.045-.064*u,x+.04+.041*u,.038+.029*sin(pi*u)-.062*u,.061,
       j%4===0?'#f4f0e2':blanco,.048-.012*u,.013,1-.092*u)
    }
-   const a=brazo.cerrar(),g=a.geometry,q=g.attributes.position;
+   const a=brazo.cerrar('pluma'),g=a.geometry,q=g.attributes.position;
    brazo.g.scale.x=s;g.boundingSphere=new T.Sphere(V(.47,0,0),1.42);
    q.setUsage(T.DynamicDrawUsage);alas.push({s,g,q,base:q.array.slice()})
   }
@@ -187,7 +214,7 @@ const figuras15=(()=>{
    lona='#c3542a',coral='#e9743d',crema='#f1e4ce',goma='#292c31',metal='#adbec1',bota='#99482a';
   const pelvis=pieza(p),tronco=pieza(pelvis.g),cabeza=pieza(tronco.g,0,.625,-.019);
   pelvis.perfil(vaquero,[[-.093,.138,.093],[-.061,.177,.12],[.055,.179,.125],[.14,.161,.102]],16);
-  pelvis.cerrar();
+  pelvis.cerrar('vaquero');
   tronco.perfil(chaqueta,[[.036,.159,.119],[.051,.193,.14],[.084,.2,.145],[.111,.189,.137],
    [.148,.196,.137],[.222,.177,.126],[.33,.195,.136],[.443,.216,.139],[.477,.224,.128],
    [.508,.206,.105],[.541,.135,.09],[.557,.076,.073]],22);
@@ -215,41 +242,48 @@ const figuras15=(()=>{
    tronco.estuche(cuero,s*.151,.364,-.131,.056,.091,.022);
    tronco.estuche(metal,s*.151,.36,-.147,.052,.016,.012)
   }
-  // Cara y pelo. El ala del sombrero se curva y tiene un ribete independiente.
-  cabeza.perfil(piel,[[-.033,.041,.045,0,-.038],[-.022,.059,.068,0,-.03],[.016,.087,.088,0,-.013],
-    [.071,.092,.103,0,-.003],[.131,.089,.092,0,.001],[.166,.068,.07],[.181,.001,.001]],20,'y',.86);
-  cabeza.oval(pelo,0,.099,.042,.098,.115,.084,24);
-  // Nariz, párpados, iris, barba corta y una sonrisa tenue.
-  cabeza.perfil(piel,[[.031,.009,.009,0,-.104],[.042,.016,.017,0,-.109],[.054,.011,.014,0,-.108],[.09,.008,.006,0,-.098]],14);
-  cabeza.perfil('#654433',[[-.044,.021,.033,0,-.049],[-.038,.052,.059,0,-.035],[-.022,.071,.077,0,-.025],[.001,.083,.086,0,-.014],[.02,.089,.073,0,-.009]],22,'y',.82);
-  for(let s of [-1,1])cabeza.cinta('#58362b',[[s*.002,.03,-.108],[s*.012,.029,-.106],[s*.023,.025,-.099],[s*.031,.018,-.095]],[.004,.005,.004,.002]);
-  cabeza.cinta('#794034',[[-.026,.018,-.095],[-.014,.013,-.102],[0,.012,-.103],[.016,.014,-.102],[.027,.019,-.094]],[.0017,.003,.0035,.003,.0016]);
-  cabeza.cinta('#d39679',[[-.013,.008,-.102],[0,.006,-.104],[.015,.009,-.101]],.0025);
+  // Anatomía del rostro y manos modelada en Blender sobre HM08.
+  const cara=escultura16('rostro',cabeza.g);
+  const ojos=pieza(cabeza.g);
   for(let s of [-1,1]){
-   cabeza.oval(piel,s*.091,.052,.004,.015,.029,.017);
-   cabeza.oval('#a1634f',s*.103,.052,.003,.004,.016,.011);
-   cabeza.oval(pelo,s*.081,.098,-.04,.014,.053,.04);
-   cabeza.cinta('#654433',[[s*.084,.066,-.035],[s*.081,.021,-.051],[s*.063,-.004,-.065],[s*.03,-.013,-.084]],[.006,.012,.014,.011]);
-   cabeza.oval('#f5e1c4',s*.037,.067,-.099,.015,.009,.006,12);
-   cabeza.oval('#71432c',s*.036,.066,-.104,.0075,.0085,.003,12);
-   cabeza.oval('#241e1b',s*.036,.067,-.107,.0048,.006,.002,10);
-   cabeza.oval('#fff6de',s*.036-.002,.07,-.109,.0018,.0018,.001,8);
-   cabeza.cinta('#643e32',[[s*.022,.069,-.104],[s*.035,.076,-.106],[s*.046,.075,-.104],[s*.054,.07,-.098]],.002);
-   cabeza.cinta(pelo,[[s*.02,.086,-.103],[s*.033,.09,-.103],[s*.049,.09,-.096],[s*.06,.085,-.089]],[.003,.005,.004,.002])
+   const x=s*.03106,y=.0782,z=-.082;
+   ojos.oval('#e0d1be',x,y,z,.0154,.0149,.01563,22);
+   ojos.oval('#34221a',x,y,z-.0146,.0063,.0063,.00163,18);
+   ojos.oval('#77513a',x,y,z-.015,.0056,.0056,.00155,18);
+   ojos.oval('#1b1b19',x,y,z-.0159,.0031,.0031,.001,14);
+   ojos.oval('#fbedc9',x-.0016,y+.002,z-.01685,.00094,.00094,.00036,8);
+   // La ceja se estrecha en las sienes y descansa sobre el arco superciliar.
+   for(let j=0;j<7;j++){
+    const alt=j*.00075;
+    ojos.cinta(j%3?'#50372a':'#604432',[[s*(.012+j*.00045),.093+alt*.52,-.1104],[s*.022,.095+alt,-.1109],
+     [s*.034,.0971+alt,-.1085],[s*.043,.097+alt*.62,-.104],[s*(.053-j*.00025),.092+alt*.4,-.0943]],
+     [.00017,.00087,.00077,.00064,.00008],5)
+   }
   }
-  for(let i=0;i<13;i++){
-   const a=pi*(i+.3)/13;
-   cabeza.oval(i%3?'#443228':pelo,.078*cos(a),.046+.006*sin(4*i),.038+.062*sin(a),.019,.044,.024,8)
+  ojos.cerrar('ojo');
+  // Cabello bajo el ala. Construir mechones curvos en torno a las orejas.
+  const melena=pieza(cabeza.g);
+  melena.oval('#33261f',0,.10,.051,.080,.088,.062,20);
+  for(let s of [-1,1]){
+   for(let j=0;j<34;j++){
+    const u=j/33,a=u*1.94-.39,seguir=a+.17;
+    const radio=.075+.003*sin(6*j);
+    const q=(ang,y,r=.08)=>[s*r*cos(ang),y,.008+.103*sin(ang)];
+    const punta=.043+.014*sin(3.21*a)-.012*u+.004*sin(2.1*j)+.034*Math.exp(-(((a+.035)/.345)**2));
+    melena.cinta(['#3a271b','#433126','#5e4532','#332619'][j%4],
+     [q(a,.142,.08),q(a+.025,.112,.081),q(seguir,.084,.08),q(seguir+.085,punta,radio-.006)],
+     [.004,.006,.0053,.0006],6)
+   }
   }
-  cabeza.perfil('#c99654',[[.12,.117,.127],[.142,.112,.127],[.209,.098,.107],[.227,.092,.102],[.237,.062,.073],[.221,.015,.019],[.221,0,0]],28,'y',.93);
-  cabeza.perfil(cuero,[[.133,.118,.133],[.162,.115,.129]],40,'y',.93);
+  melena.cerrar();
+  cabeza.perfil('#c99654',[[.127,.106,.12],[.142,.106,.123],[.204,.094,.106],[.218,.09,.102],[.228,.062,.073],[.215,.015,.019],[.215,0,0]],48,'y',.93);
+  cabeza.perfil(cuero,[[.133,.11,.125],[.162,.106,.12]],48,'y',.93);
   cabeza.superficie(5,38,(u,v)=>{
    const a=tau*v,r=.098+.088*u;
    return [cos(a)*r,.14+u*u*(.016*cos(a*2)+.007*sin(a))-.006*u,sin(a)*(r+.014),.78+.22*u]
   },(u)=>u>.92?'#9b643e':'#dfb77b',true);
-  for(let i=0;i<3;i++)cabeza.perfil(i===1?'#e4b779':'#ad7747',[[.167+.013*i,.111-i*.003,.125-i*.0038],[.169+.013*i,.111-i*.003,.125-i*.0038]],40,'y',.93);
-  cabeza.estuche('#d9a14d',.114,.149,-.021,.011,.024,.044);
-  cabeza.cerrar();
+  cabeza.estuche('#d9a14d',.107,.149,-.021,.009,.019,.037);
+  cabeza.cerrar('sombrero');
   const mochila=pieza(tronco.g,0,.284,.196);
   mochila.estuche(cuero,0,-.008,0,.346,.402,.192,.041);
   mochila.estuche(lona,0,.014,.009,.342,.394,.197,.036);
@@ -279,7 +313,7 @@ const figuras15=(()=>{
   }
   mochila.cinta(pespunte,[[-.123,-.056,.162],[-.121,-.132,.159],[-.106,-.14,.161],[.104,-.14,.161],[.122,-.132,.159],[.123,-.056,.162]],.0025);
   mochila.estuche(metal,.078,-.059,.164,.012,.032,.005);
-  mochila.cerrar();tronco.cerrar();
+  mochila.cerrar('cuero');tronco.cerrar('tejido');
   const lados=[];
   for(const s of [-1,1]){
    const brazo=pieza(tronco.g,s*.203,.453,0),ante=pieza(brazo.g,s*.045,-.283,.017);
@@ -289,52 +323,61 @@ const figuras15=(()=>{
    brazo.cinta(sombra,[[s*.103,-.244,.017],[s*.11,-.264,.023],[s*.09,-.279,.055]],.004);
    brazo.oval('#115e57',s*.104,-.132,.012,.009,.042,.039);
    brazo.oval('#e8b55e',s*.112,-.132,.012,.004,.03,.028);
-   brazo.cerrar();
+   brazo.cerrar('tejido');
    ante.perfil(luz,[[-.265,.046,.047],[-.242,.058,.054],[-.219,.053,.056],[-.183,.058,.057],[-.12,.064,.061],[-.063,.075,.069],[-.017,.067,.067],[.023,.051,.056]],16);
    ante.perfil(sombra,[[-.278,.047,.046],[-.243,.056,.054]],16);
-   ante.oval(piel,0,-.317,-.006,.034,.07,.045);
-   for(let i=0;i<4;i++)ante.cinta(piel,[[0,-.337,i*.017-.03],[-s*.008,-.389,i*.017-.033],[-s*.022,-.396+abs(i-1)*.008,i*.017-.046]],[.012,.011,.008],6);
-   ante.oval(piel,-s*.027,-.33,-.04,.015,.039,.018);ante.cerrar();
+   ante.cinta(sombra,[[s*.036,-.205,.039],[s*.055,-.194,.01],[s*.051,-.172,-.021]],[.001,.004,.001]);
+   ante.cinta(chaqueta,[[s*.04,-.152,.046],[s*.061,-.136,.01],[s*.058,-.118,-.022]],[.001,.004,.001]);
+   ante.cerrar('tejido');
+   escultura16('mano',ante.g,s);
    const muslo=pieza(pelvis.g,s*.095,0,0),tibia=pieza(muslo.g,0,-.415,0),pie=pieza(tibia.g,0,-.41,0);
    muslo.perfil(azul,[[-.452,.064,.061],[-.422,.079,.076,0,-.01],[-.377,.08,.08],
     [-.325,.077,.081],[-.221,.085,.092],[-.098,.097,.113],[.005,.098,.112],[.046,.07,.081]],16);
-   muslo.cinta(costura,[[s*.081,-.39,.006],[s*.089,-.235,.012],[s*.103,-.063,.011]],.0034);muslo.cerrar();
+   muslo.cinta(costura,[[s*.081,-.39,.006],[s*.089,-.235,.012],[s*.103,-.063,.011]],.0034);muslo.cerrar('vaquero');
    tibia.perfil(azul,[[-.39,.063,.063],[-.357,.071,.068],[-.333,.064,.067],[-.272,.063,.067,0,.006],
     [-.162,.077,.082,0,.016],[-.089,.079,.079,0,.014],[-.046,.077,.072,0,.008],[-.022,.081,.082],[.014,.074,.072]],16);
    tibia.perfil(costura,[[-.384,.068,.07],[-.375,.075,.071],[-.349,.075,.068]],16);
    tibia.cinta(costura,[[s*.066,-.344,.007],[s*.077,-.16,.012],[s*.078,-.054,.015]],.003);
    tibia.cinta(vaquero,[[s*.042,-.303,.055],[s*.023,-.318,.067],[-s*.043,-.336,.049]],[.002,.005,.0015]);
    tibia.cinta(costura,[[s*.034,-.261,.059],[s*.004,-.278,.071],[-s*.028,-.286,.059]],[.001,.004,.002]);
-   tibia.cerrar();
+   tibia.cerrar('vaquero');
    pie.perfil(bota,[[-.064,.066,.132,0,-.066],[-.041,.068,.137,0,-.066],[-.014,.063,.127,0,-.066],
     [.005,.061,.086,0,-.03],[.033,.057,.067,0,-.007],[.068,.064,.064],[.073,.052,.05]],18,'y',.73);
    pie.estuche(goma,0,-.081,-.066,.14,.026,.273,.012);
    pie.estuche(crema,0,-.062,-.066,.141,.02,.277,.01);
    pie.estuche(cuero,0,-.02,.06,.053,.096,.014);
    for(let i=0;i<4;i++)pie.cinta(crema,[[-.045,.031-.011*i,-.058-.022*i],[0,.044-.012*i,-.062-.022*i],[.045,.031-.011*i,-.058-.022*i]],.004);
-   pie.cerrar();lados.push({s,b:brazo.g,a:ante.g,m:muslo.g,k:tibia.g,z:pie.g})
+   pie.cerrar('cuero');lados.push({s,b:brazo.g,a:ante.g,m:muslo.g,k:tibia.g,z:pie.g})
   }
   // Marcha con dos segmentos por pierna e inversión analítica de la rodilla.
   // El pie de apoyo retrocede en coordenadas del cuerpo a la velocidad del avance.
   // Una altura por bota. Se resuelve primero el alcance de las dos piernas y
   // después la posición de cada rodilla, manteniendo el pie de apoyo en el firme.
-  return (t,f,v,banco=0,muestrear=null)=>{
+  return (t,f,v,banco=0,muestrear=null,ritmo=0)=>{
+   const canal=capturar16(f,clamp(ritmo,0,1));
    const oscilacion=sin(f),balanceo=cos(f),lateral=.022*v*oscilacion;
-   let h=.916-v*(.023+.048*balanceo**2),limite=Infinity,media=0;
+   let h=.916-v*(.022+.048*balanceo**2)+v*canal(4)*.68,limite=Infinity,media=0;
    for(const lado of lados){
     const u=((f/tau+(lado.s<0?.5:0))%1+1)%1;
     const fase=u<.5?0:sin(tau*(u-.5));
-    const largo=.339*(u<.5?4*u-1:cos(tau*(u-.5)))*v;
+    const j=lado.s>0?5:10;
+    const tVuelo=fase*fase;
+    const avance=u<.5?4*u-1:cos(tau*(u-.5))*(1-.82*tVuelo)+canal(j+4)*.82*tVuelo;
+    const largo=.339*avance*v;
     const nivel=muestrear?clamp(muestrear(lateral+.095*lado.s,largo),-.14,.14):0;
-    const tobillo=.095+.138*fase*v+nivel;
+    // Margen de la puntera al rotar la bota durante el despegue.
+    const angulo=fase*(.27+.39*cos(tau*(u-.5)))*v;
+    const minimo=.206*Math.max(0,sin(angulo))+.095*(cos(angulo)-1);
+    const tobillo=.095+Math.max(minimo,(.087+.056*canal(j+3))*fase*v)+nivel;
     limite=Math.min(limite,tobillo+Math.sqrt(.82498**2-largo*largo));
     media+=nivel*.5;
     Object.assign(lado,{tobillo,largo,fase,u})
    }
    h=Math.min(limite,h+media);
    pelvis.g.position.set(lateral,h,0);
-   tronco.g.rotation.set(-.04-.046*v,.158*balanceo*v,-.043*oscilacion*v);
-   cabeza.g.rotation.y=-.12*balanceo*v+.063*sin(.84*t);
+   tronco.g.rotation.set(-.038+v*(canal(2)-.018),canal(0)*v*1.47,canal(1)*v);
+   cabeza.g.rotation.x=-canal(2)*v+.72*canal(3)*v+.027;
+   cabeza.g.rotation.y=-canal(0)*v+.034*sin(.84*t);
    mochila.g.rotation.z=.036*v*oscilacion;
    for(const {s,b,a,m,k,z,tobillo,largo,fase,u} of lados){
     const dy=h-tobillo;
@@ -343,8 +386,10 @@ const figuras15=(()=>{
     m.rotation.x=Math.atan2(-largo,dy)+Math.atan2(.41*sin(flex),.415+.41*cos(flex));
     k.rotation.x=-flex;
     z.rotation.x=flex-m.rotation.x-fase*(.27+.39*cos(tau*(u-.5)))*v;
-    b.rotation.x=-.073-s*.34*balanceo*v;b.rotation.z=(.018+.046*v)*s;
-    a.rotation.x=.245+v*(.18-.13*s*balanceo);
+    const j=s>0?5:10;
+    b.rotation.x=-.073+(canal(j)+.073)*v;
+    b.rotation.z=s*(.038+v*clamp(.042+.58*canal(j+2),-.013,.133));
+    a.rotation.x=.22*(1-v)+v*clamp(canal(j+1)*.86,.13,1.08);
     a.rotation.z=-s*.084
    }
   }
@@ -386,7 +431,7 @@ const figuras15=(()=>{
    ala.oval(alu,1.149,-1.17,.155,.05,.14,.14);
    ala.oval(s>0?'#62d1b3':'#ff6039',5.39,1.208,-.484,.045,.047,.094);
    ala.cinta('#9e9c94',[[2.86,1.128,.128],[4.9,1.219,.133]],.012);
-   ala.cerrar()
+   ala.cerrar('esmalte')
   }
   c.perfil((u)=>u>.825?rojo:u>.64?oro:u>.5?tinta:rojo,
    [[.224,.096,.762,0,3.628],[.519,.094,.642,0,3.79],[.889,.083,.498,0,3.98],
@@ -394,7 +439,7 @@ const figuras15=(()=>{
   c.cinta(alu,[[0,-.33,-2.39],[0,-1.192,-2.38]],.059);
   c.oval(carbon,0,-1.212,-2.36,.097,.192,.192);
   c.cinta(carbon,[[0,.61,1.19],[0,1.48,1.47]],.012);
-  c.oval(rojo,0,1.935,4.104,.052,.041,.067);c.cerrar();
+  c.oval(rojo,0,1.935,4.104,.052,.041,.067);c.cerrar('esmalte');
   h.perfil(u=>u<.1||u>.89?oro:carbon,
    [[-1.176,.031,.013],[-1.104,.074,.021],[-.77,.092,.032],[-.36,.061,.036],[0,.044,.036],[.36,.061,.036],[.77,.092,.032],[1.104,.074,.021],[1.176,.031,.013]],10);
   h.oval(rojo,0,0,-.088,.248,.251,.347,18);h.cerrar();
@@ -423,7 +468,7 @@ const figuras15=(()=>{
    cesta.cinta(cable,[[Math.sign(sin(a+.01))*1.12,-.2,Math.sign(cos(a+.01))*.86],
     [1.34*sin(a),1.81,1.34*cos(a)],[1.59*sin(a),2.72,1.59*cos(a)]],.018)
   }
-  casquete.perfil('#a83523',[[-2.272,1.34,1.34],[-2.006,1.59,1.59],[-1.67,1.78,1.78]],32);casquete.cerrar();
+  casquete.perfil('#a83523',[[-2.272,1.34,1.34],[-2.006,1.59,1.59],[-1.67,1.78,1.78]],32);casquete.cerrar('lona');
   cesta.estuche(cable,0,-1.52,0,2.45,.12,1.92,.06);
   for(let s of [-1,1]){
    cesta.estuche('#805434',0,-.92,s*.91,2.48,1.25,.079);
@@ -445,7 +490,7 @@ const figuras15=(()=>{
    cesta.cinta(laton,[[s*.643,1.38,.32],[s*.744,.878,.44],[s*1.095,-.17,.77]],.032);
    for(let i=0;i<4;i++)cesta.perfil('#887461',[[1.425+.055*i,.265,.321,.315*s,0],[1.453+.055*i,.265,.321,.315*s,0]],16)
   }
-  cesta.cerrar();
+  cesta.cerrar('cuero');
   for(let s of [-1,1]){
    llama.perfil(t=>t<.14?'#6d9cff':t<.38?'#ffed86':t<.75?'#ffbd38':'#ff7829',
     [[0,.146,.14,.293*s],[.159,.169,.149,.27*s],[.37,.185,.135,.22*s],[.6,.134,.099,.179*s],[.84,.045,.072,.149*s],[1.21,.002,.001,.108*s]],18)
@@ -464,7 +509,7 @@ const figuras15=(()=>{
    const c=o.geometry.attributes.color;
    for(let i=0;i<c.count;i++){
     const v=a.charCodeAt(j++)/255;
-    const luz=k==='persona'?.42+.9*v:k==='ciguena'?.67+.44*v:.55+.56*v;
+    const luz=o.name==='rostro'?.70+.41*v:k==='persona'?.42+.9*v:k==='ciguena'?.67+.44*v:.55+.56*v;
     c.setXYZ(i,c.getX(i)*luz,c.getY(i)*luz,c.getZ(i)*luz)
    }
   });

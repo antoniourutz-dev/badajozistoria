@@ -1,6 +1,6 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v15, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v16, en castellano.
 
 ## Leer la ciudad
 
@@ -15,6 +15,8 @@ Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con s
 [Registro de la v14](documentacion/investigacion-v14.md) · [Registro de la v13](documentacion/investigacion-v13.md) · [Registro de la v12](documentacion/investigacion-v12.md) · [Registro de investigación de la v11](documentacion/investigacion-v11.md) · [Datos con referencias](https://badajozistoria.vercel.app/data/fichas.json)
 
 ## Entrar en el visor
+
+[La ciudad de cerca](https://badajozistoria.vercel.app/materiales.html) reúne el origen de la escultura, las dos marchas capturadas y los seis juegos de materiales. En la vista del caminante, elige **Paseo** o **Paso vivo**. En la ciudad, el ritmo se adapta a la velocidad. Los acabados recreados se distinguen de la evidencia cartográfica.
 
 [Las cuatro figuras en movimiento](https://badajozistoria.vercel.app/figuras.html) permite ver de cerca el aleteo, la marcha, la hélice y el quemador. Arrastra para girar o usa las flechas con el foco en el visor. Prueba **Detalle** y cambia la velocidad. Puedes entrar en Badajoz desde cada figura. Dentro de la ciudad pulsa **Seguimiento** para pasar a tres cuartos, perfil y vista frontal.
 
@@ -47,6 +49,7 @@ El menú **Luz y visitas** incluye enlaces a tres visores de estudio.
 | Ruta en el servidor local | Contenido |
 | --- | --- |
 | / | Ciudad 3D, lector de ocho eras, historias y fuentes |
+| /materiales.html | Origen de la figura, marcha humana y mapas PBR |
 | /figuras.html | Visor interactivo de las cuatro figuras y acceso a sus recorridos |
 | /catedral.html | Historia de San Juan, plano de mediciones y mudanza de las Descalzas |
 | /historia.html | Las ocho eras y las evidencias de la lectura |
@@ -84,12 +87,14 @@ python3 pruebas/lectura11.py
 python3 pruebas/lugares13.py
 python3 pruebas/catedral14.py
 python3 pruebas/figuras15.py
+python3 pruebas/ciudad16.py
+python3 pruebas/materiales16.py
 node pruebas/movimiento.cjs
 ```
 
 ### Modelos de navegación
 
-Los cuatro modelos proceden de [geometría original](web/modelos15.js). El caminante articula pies, rodillas y caderas a partir de la distancia recorrida. [La prueba de movimiento](pruebas/movimiento.cjs) mide el apoyo y el deslizamiento en una zancada recta a régimen constante sobre un plano, el apoyo por tobillo en una calle sintética con pendiente del 6 % y bordillo de 9 cm, y la simetría de las alas en vuelo recto. El cálculo no certifica el apoyo sobre cada acera del modelo. La postura y el vuelo se han animado a mano. No se ha utilizado captura de movimiento.
+Los [modelos de navegación](web/modelos15.js) combinan diseño propio, anatomía HM08 trabajada en Blender y materiales de Poly Haven. [Fuentes y regeneración](documentacion/creditos.md#edición-v16). El caminante articula pies, rodillas y caderas a partir de la distancia recorrida. [La prueba de movimiento](pruebas/movimiento.cjs) mide el apoyo y el deslizamiento en una zancada recta a régimen constante sobre un plano, el apoyo por tobillo en una calle sintética con pendiente del 6 % y bordillo de 9 cm, y la simetría de las alas en vuelo recto. El cálculo no certifica el apoyo sobre cada acera del modelo. Se adaptaron las dos marchas humanas 02_01 y 02_02 de CMU al visitante. El aleteo, la hélice y el globo mantienen animación propia.
 
 La oclusión ambiental se precalcula sobre una postura de referencia, con 128 vistas ortográficas. Para regenerarla después de cambiar la geometría, usa Node con `node analisis/iluminar.cjs` tras una primera preparación, seguido de `python3 preparar.py`. El despliegue usa el resultado versionado y no necesita Node.
 

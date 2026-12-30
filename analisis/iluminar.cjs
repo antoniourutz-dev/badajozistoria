@@ -5,7 +5,7 @@ process.chdir(path.join(__dirname,'..'));
 globalThis.window=globalThis;globalThis.self=globalThis;
 require('../dist/motor.js');
 const modelos=Function('pi','V','group','mesh','clamp',
- fs.readFileSync('web/modelos15.js','utf8')+'\nreturn figuras15;')(Math.PI,(...p)=>new T.Vector3(...p),
+ ['anatomia16','marcha16','material16','modelos15'].map(n=>fs.readFileSync('web/'+n+'.js','utf8')).join('\n')+'\nreturn figuras15;')(Math.PI,(...p)=>new T.Vector3(...p),
  p=>{let a=new T.Group();p.add(a);return a},(p,g,m)=>{let a=new T.Mesh(g,m);p.add(a);return a},T.MathUtils.clamp);
 function sombras(k,crear){
  const raiz=new T.Group(),animar=crear(raiz);

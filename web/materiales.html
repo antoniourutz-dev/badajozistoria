@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ciudad de cerca · Badajozistoria</title>
+<link rel="stylesheet" href="data/tipos.css">
+<style>
+*{box-sizing:border-box}
+:root{color:#193c35;background:#f8f6ef;font:17px/1.53 F,Georgia,serif;--linea:#193c3530;--teja:#933e20}
+body{margin:0}header,section,footer{width:min(1150px,91%);margin:auto}header,footer,.fila,nav,.selector{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--linea)}
+header>a{font:26px L,serif;letter-spacing:-.7px}a{color:inherit;text-underline-offset:.2em}
+header a,nav a{text-decoration:none}a:hover{color:var(--teja);text-decoration:underline}
+nav,small,button,footer,figcaption,.nota{font:14px/1.45 D,system-ui,sans-serif}
+nav{gap:20px;font-weight:700}
+section{padding:40px 0 34px;border-bottom:1px solid var(--linea)}
+small{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--teja);font-weight:bold}
+h1,h2,h3{font:400 44px/1.08 L,serif;letter-spacing:-.025em;margin:.22em 0 .45em}
+h1{font-size:clamp(44px,6vw,80px)}h2{font-size:clamp(32px,3vw,48px)}
+p{max-width:65ch;margin:0 0 1em;text-wrap:pretty}
+.pieza{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:5%}
+.foto{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:4px}
+figure{margin:0}figcaption{margin-top:8px}article a,section p a{font-weight:700}
+.selector{justify-content:flex-start;gap:6px}
+button{color:inherit;border:1px solid var(--linea);border-radius:24px;padding:8px 15px;cursor:pointer;background:transparent;font-weight:bold}
+button:hover{border-color:currentColor}button[aria-pressed=true]{color:white;background:#193c35}
+#muestras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:22px}
+h3{font-size:27px;margin:12px 0 6px}
+article p{font-size:16px;margin:0 0 6px}
+.nota{color:#40554c;margin:12px 0 0;max-width:84ch}
+#info{min-height:2.9em}
+.enlace{display:inline-block;background:var(--teja);color:white;padding:13px 20px;text-decoration:none;border-radius:6px;font:700 15px D,sans-serif}
+.enlace:hover{color:white;background:#193c35}
+#origen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
+footer{padding:24px 0 38px}
+@media(max-width:750px){
+ section{padding:28px 0}#muestras{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+ .pieza,#origen{grid-template-columns:1fr;gap:24px}
+ header{gap:8px}nav{gap:14px}button{padding:8px 11px}h3{font-size:23px}
+ article p{font-size:15px}.foto{aspect-ratio:1.2}
+}
+@media(max-width:370px){#muestras{grid-template-columns:1fr}.foto{aspect-ratio:1.9}}
+</style>
+</head>
+<body>
+<header><a href="./">Badajozistoria</a><nav aria-label="Secciones"><a href="figuras.html">Figuras 3D</a><a href="metodo.html">Evidencia</a><a href="./?vuelo=ciguena">Volar →</a></nav></header>
+<main>
+<section class="pieza">
+<div><small>La ciudad de cerca · Taller 3D</small>
+<h1>El peso de un paso</h1>
+<p>Cuando el caminante de San Juan adelanta el pie derecho, el hombro izquierdo lo acompaña. Prueba a cambiar de «Paseo» a «Paso vivo». Fíjate en el balanceo de los brazos y en el instante en que el talón deja el suelo.</p>
+<a class="enlace" href="figuras.html#persona">Comparar las dos marchas →</a></div>
+<div>
+<h2>Del gesto a la calle</h2>
+<p>Las tomas <a href="https://github.com/una-dinosauria/cmu-mocap/tree/master/data/002">02_01 y 02_02</a> proceden del <a href="https://mocap.cs.cmu.edu/">laboratorio de gráficos de Carnegie Mellon</a>. Se adaptó un ciclo de cada grabación al esqueleto del visitante. En el paseo, las rodillas y los tobillos responden a la superficie virtual que pisa cada pie.</p>
+<p class="nota">Captura de movimiento humana de archivo · CMU Graphics Lab · NSF #0196217 · Conversión a BVH de cgspeed. La marcha se adaptó al modelo. El vuelo de la cigüeña y los movimientos del globo y la avioneta se animaron a mano.</p>
+</div></section>
+<section>
+<div class="fila"><div><small>Materiales PBR</small><h2>Cómo lee la luz una superficie</h2></div>
+<div class="selector" role="group" aria-label="Mapa del material">
+<button type="button" aria-pressed="true" data-m="d">Color</button>
+<button type="button" aria-pressed="false" data-m="n">Relieve</button>
+<button type="button" aria-pressed="false" data-m="r">Canales ARM</button></div></div>
+<p class="nota" id="info" aria-live="polite"></p>
+<div id="muestras"></div>
+<noscript>Activa JavaScript para comparar los mapas de los materiales.</noscript>
+<p class="nota">Muestras de <a href="https://polyhaven.com/es/license">Poly Haven</a>, adaptadas a WebP bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Pulsa el nombre de cada autor para abrir la ficha original.</p>
+</section>
+<section id="origen">
+<div><small>01 · Figura</small><h2>El visitante</h2>
+<p>El rostro y las manos se modelaron en Blender sobre la base anatómica HM08 de <a href="https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md">MakeHuman</a>. Se ajustaron pómulos, cejas, nariz y mandíbula. La ropa y la mochila son diseños del proyecto. El personaje es ficticio.</p>
+<p class="nota"><a href="https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html">Material facial y base anatómica</a> · MakeHuman Community · Data Collection AB, Joel Palmius, Jonas Hauquier y Manuel Bastioni · CC0.</p>
+</div>
+<div><small>02 · Ciudad</small><h2>El límite de la recreación</h2>
+<p>Los materiales del <a href="./?calle=san-juan&amp;persona=3">paseo por San Juan</a> son interpretaciones. El detalle de la piedra, el estuco de una casa o las hojas de un árbol no acreditan el aspecto de ese lugar. Las cubiertas con ortofoto conservan su fotografía.</p>
+<p>En el visor, activa <strong>Evidencia</strong> para consultar las alturas al margen de estos acabados. Las escenas históricas tienen sus propias fuentes y límites.</p>
+<a href="metodo.html">Consultar el método →</a></div>
+</section>
+</main>
+<footer><span>Badajozistoria · Ciudad en tres dimensiones</span><a href="figuras.html#ciguena">Observar el vuelo de la cigüeña →</a></footer>
+<script>
+const datos=[
+ ['pav','Adoquín','Calles y pavimentos peatonales.','cobblestone_pavement','Charlotte Baglioni'],
+ ['baldosa','Piedra','Enlosados y fábrica del puente.','cobblestone_floor_05','Rob Tuytel'],
+ ['walls','Revoco','Fachadas próximas y relieve fino en otras superficies.','plastered_wall','Amal Kumar'],
+ ['teja','Teja cerámica','Cubiertas recreadas en los modelos de detalle.','clay_roof_tiles','Amal Kumar'],
+ ['tela','Tejido','Trama de prendas y lona. Cada pieza conserva su tinte.','denim_fabric','Rob Tuytel'],
+ ['piel','Cuero','Relieve de los accesorios del caminante.','brown_leather','Rob Tuytel']
+];
+const mapas={
+ d:'El color base se muestra sin la luz del visor. En tejidos y cuero se aprovecha el relieve y se conserva el color de la figura.',
+ n:'El mapa de normales cambia la dirección en que se refleja la luz. Simula las juntas, las vetas y la trama sin alterar las medidas del modelo.',
+ r:'El rojo guarda la oclusión ambiental, el verde la rugosidad y el azul el carácter metálico. El visor lee los dos primeros y ajusta los metales por pieza.'
+};
+const panel=document.getElementById('muestras'),botones=document.querySelectorAll('button[data-m]');
+for(const [id,nombre,uso,slug,autor] of datos){
+ const a=document.createElement('article');
+ a.innerHTML='<img class="foto" alt=""><h3>'+nombre+'</h3><p>'+uso+'</p><a class="nota" href="https://polyhaven.com/a/'+slug+'">'+autor+' ↗</a>';
+ panel.append(a)
+}
+function mostrar(m){
+ const b=[...botones].find(el=>el.dataset.m===m);
+ for(const el of botones)el.setAttribute('aria-pressed',el===b?'true':'false');
+ document.getElementById('info').textContent=mapas[m];
+ panel.querySelectorAll('img').forEach((img,j)=>{
+  img.alt=datos[j][1]+' · '+b.textContent;
+  img.src=datos[j][0]+'-16'+m+'.webp'
+ })
+}
+botones.forEach(el=>el.onclick=()=>mostrar(el.dataset.m));
+mostrar('d')
+</script>
+</body></html>

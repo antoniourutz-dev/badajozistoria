@@ -11,7 +11,7 @@ function montar(k){
  p.traverse(o=>{if(o.isMesh){m.push(o);assert(o.geometry.attributes.color.array.every(Number.isFinite))}});
  return [p,animar,m]
 }
-{
+for(const ritmo of [0,.5,1]){
  const [p,caminar,mallas]=montar('persona');
  caminar(0,0,0);p.updateMatrixWorld(true);
  const botas=mallas.filter(m=>m.getWorldPosition(new T.Vector3()).y<.12);
@@ -20,7 +20,7 @@ function montar(k){
  let minimo=1,alto=0;
  for(let j=0;j<=120;j++){
   const fase=j/120;
-  caminar(fase,2*Math.PI*fase,1);p.updateMatrixWorld(true);
+  caminar(fase,2*Math.PI*fase,1,0,null,ritmo);p.updateMatrixWorld(true);
   for(let m of botas){
    const b=new T.Box3().setFromObject(m,true),pie=m.getWorldPosition(new T.Vector3());
    const u=(fase+(pie.x<0?.5:0))%1;

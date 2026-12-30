@@ -77,7 +77,8 @@ function luces8(t,x,y,z){
  sun.color.set(al<0?'#99b7ff':'#fff4dd').lerp(new T.Color('#ff9d59'),tarde*.92);
  v8.cielo.color.set('#aac4fc').lerp(new T.Color('#f6f7ed'),k);
  v8.cielo.groundColor.set('#555874').lerp(new T.Color('#c7b9ac'),k);
- v8.cielo.intensity=.44+k*1.24;
+ v8.cielo.intensity=.39+k*1.13;
+ scene.environmentIntensity=.04+.245*k;
  scene.fog.color.set('#17294a').lerp(new T.Color('#e6ece8'),k).lerp(new T.Color('#f3a978'),tarde*.73);
  scene.background.copy(scene.fog.color);
  riverSky.material.color.set('#334b80').lerp(new T.Color('#ffffff'),k).lerp(new T.Color('#feb684'),tarde*.73);
@@ -103,6 +104,7 @@ function mundo8(t){
  for(let a of active){
   if(!a.o?.visible)continue;
   const u=a.o.userData;
+  if(u.wall.isMeshStandardMaterial){u.wall.color.setScalar(1.15);if(u.roof)u.roof.color.setScalar(1.22);continue}
   u.wall.color.setRGB(1-dark*.911,1-dark*.872,1-dark*.767);
   if(u.roof)u.roof.color.setRGB(1-dark*.959,1-dark*.933,1-dark*.875);
  }

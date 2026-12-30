@@ -78,6 +78,13 @@ with sync_playwright() as pw:
     foto(k)
     pg.locator('#foco').click()
     assert pg.locator('#foco').get_attribute('aria-pressed')=='true'
+    if k=='persona':
+        assert pg.locator('#captura').is_visible()
+        pg.locator('#marcha').select_option('1')
+        pg.wait_for_function("performance.getEntriesByName(location.origin+'/rostro16.webp').length===1")
+        assert ev("tomas16.length===2 && tomas16.every(t=>t.curvas.length===64)")
+    else:
+        assert pg.locator('#captura').is_hidden()
     foto(k+'-cerca')
     pg.locator('#encuadre').press('ArrowRight')
     pg.locator('#mas').click()

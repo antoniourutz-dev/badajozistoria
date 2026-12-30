@@ -358,7 +358,7 @@ dialog .x{float:right}#modalImg p{font-size:13px}
 <div class="row"><button onclick="tiempo8(7)">Alba</button><button onclick="tiempo8(12)">Mediodía</button><button onclick="tiempo8(18.5)">Tarde</button><button onclick="tiempo8(22)">Noche</button></div>
 <select id="dia8" aria-label="Estación"><option value="110">Primavera</option><option value="172">Verano</option><option value="288">Otoño</option><option value="355">Invierno</option></select>
 <div class="row"><button id="play8" aria-pressed="false">Ciclo</button><button id="vida8" aria-pressed="false">Tráfico y brisa</button><button onclick="puente(3,1);$('fin8').click()">Puente Real</button></div>
-<p>Luz orientativa y tráfico recreado en tres puentes modernos. Sin datos en directo. Usa «Ondas» para animar el agua.</p>
+<p><a href="figuras.html#persona">Caminante y vuelos en detalle</a> · <a href="materiales.html">Materiales y límites</a></p><p>Luz orientativa y tráfico recreado en tres puentes modernos. Sin datos en directo. Usa «Ondas» para animar el agua.</p>
 <div class="row"><button class="principal8" onclick="ir9(0)">Pasear por el casco</button><button id="ambiente9" onclick="alternar9()">Ocultar recreación</button></div><div class="ruta8"><button class="principal8" data-tema="0">Espantaperros</button><button data-tema="1">La Galera</button><button data-tema="2">Puerta de Palmas</button><button data-tema="3">Casas Coloradas</button></div>
 <p><button onclick="$('fin8').click();seccion8()">Corte de la torre</button> <button onclick="$('fin8').click();reveal();captura8()">Fotogrametría</button></p>
 </div>
@@ -549,7 +549,8 @@ function mapRoofs(o,slab){
  const v=index[j+k];ii[right+k]=v;uv[2*v]=(p[3*v]-a)/w;uv[2*v+1]=1-(p[3*v+2]-b)/h}
  }else{ii[left++]=index[j];ii[left++]=index[j+1];ii[left++]=index[j+2]}}
  if(left===index.length)return;
- if(!t.roof)t.roof=new T.MeshBasicMaterial({side:T.DoubleSide,map:M});
+ if(t.roof&&!!t.roof.isMeshStandardMaterial!==!!t.wall.isMeshStandardMaterial){t.roof.dispose();t.roof=null}
+ if(!t.roof){t.roof=t.wall.isMeshStandardMaterial?acabados16.cubierta():new T.MeshBasicMaterial({side:T.DoubleSide});t.roof.map=M}
  else if(t.roof.map!==M){t.roof.map=M;t.roof.needsUpdate=true}
  g.attributes.uv.needsUpdate=true;g.setIndex(new T.BufferAttribute(ii,1));
  if(left)g.addGroup(0,left,0);g.addGroup(left,index.length-left,1);o.material=[t.wall,t.roof]
@@ -562,7 +563,11 @@ function updatePiece(o){
  let roofSheets=terrain.concat(Object.values(extraSheets));for(let i=roofSheets.length-1;i>=0;i--){let s=roofSheets[i],{a,b,w,h}=s.userData;
  if(s.visible&&s.material.map&&box[0]>=a&&box[0]<a+w&&-box[1]>=b&&-box[1]<b+h){slab=s;break}}}
  key+=':'+(slab?.material.map?.id??'-');
- if(t.version===key)return;t.version=key;const wall=t.wall;
+ const cerca16=now()&&!ev&&dist<850;
+ key+=':'+cerca16;
+ if(t.version===key)return;t.version=key;
+ acabados16.renovar(o,cerca16);
+ const wall=t.wall;
  if((ev||!now())&&wall.map){wall.map=null;wall.needsUpdate=true}else if(now()&&!ev&&!wall.map){wall.map=wintex;wall.needsUpdate=true}
  let vv=o.geometry.attributes.color.array;let I=t.ind,arr=[];
  if(now()&&!hi)o.geometry.setIndex(new T.BufferAttribute(I,1));else{
@@ -597,7 +602,7 @@ function selectTiles(){
  }
  if(show)walkNode(root);
  active=active.filter(n=>{if(n.seen!==tick)n.o.visible=false;
- if(n.seen!==tick&&active.length>24&&performance.now()-n.last>2300){n.o.geometry.dispose();n.o.userData.wall.dispose();n.o.userData.roof?.dispose();scene.remove(n.o);n.o=null;return false}return true});
+ if(n.seen!==tick&&active.length>24&&performance.now()-n.last>2300){n.o.geometry.dispose();(n.o.userData.liso||n.o.userData.wall).dispose();n.o.userData.revoco?.dispose();n.o.userData.roof?.dispose();scene.remove(n.o);n.o=null;return false}return true});
  queue=nearest.sort((a,b)=>a[0]-b[0]).map(q=>q[1]);pump()
 }
 function pump(){
@@ -637,9 +642,10 @@ function draw(t){
  camara10(h,eye,t);camera.near=visita10.tipo?.06:walk?.07:Math.max(.16,dist*.0025);camera.far=Math.max(4600,dist*5.2);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  scene.fog.density=1.10/(dist*3.52+(walk?740:610));let w=now()&&hi;
  MON.visible=GAL.visible=PLA.visible=w;MER.visible=hi&&marketOn();if(air)air.visible=hi&&now();
- let sx=Math.round(X/68)*68,sz=Math.round(Z/68)*68;let sh=H(sx,sz)+3;
+ const salto=walk?22:68;let sx=Math.round(X/salto)*salto,sz=Math.round(Z/salto)*salto;let sh=H(sx,sz)+3;
  luces8(t,sx,sh,sz);
- const k=mode+':'+ev+':'+api+':'+sx+':'+sz;
+ acabados16.detalleSolar();
+ const k=mode+':'+ev+':'+api+':'+sx+':'+sz+':'+processed;
  if(api.includes('WebGL')&&sun.shadow){sun.shadow.autoUpdate=false;
  if(lastShadow!==k){sun.shadow.needsUpdate=true;lastShadow=k}}
  
@@ -685,7 +691,7 @@ async function init(){
  terrain=[drape(-16384,-33792,57344,73728,224,288,-1.7),drape(-6144,-4608,16384,12288,384,288,-.65),drape(0,0,4096,3072,512,384,-.12),drape(2232,1032,384,320,96,80,.035)];
  for(let [tile,n,x,z] of closer)terrain.push(drape(x-640,z-640,1280,1280,96,96,.046,tile));
  MON=compact(towerModel());MER=compact(marketModel());PLA=compact(plaza());GAL=compact(galera());air=compact(patio());
- await Promise.all([setupRiver(),datos9(),json('destinos.json').then(d=>bz9.destinos=d)]);await preparar8();construir14();readyView=true;resize();new ResizeObserver(resize).observe(stageBox);$('carga').hidden=true;animate();
+ await Promise.all([setupRiver(),datos9(),json('destinos.json').then(d=>bz9.destinos=d)]);await preparar8();construir14();acabados16.base();readyView=true;resize();new ResizeObserver(resize).observe(stageBox);$('carga').hidden=true;animate();
 }
 const pi=Math.PI,group=p=>{const a=new T.Group();p.add(a);return a},mat=(color,opts={})=>new T.MeshStandardMaterial({color,roughness:.93,...opts});
 function mesh(p,geo,m,x=0,y=0,z=0){const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=a.receiveShadow=true;p.add(a);return a}
@@ -1117,11 +1123,11 @@ let mirrorTex,mirrorCam,riverUniform,restWater,riverTick=0,riverCheck='',liveRip
 function flowMat(){
  if(api==='WebGPU'||typeof T.ShaderMaterial==='undefined')return agua9();
  if(!mirrorTex){mirrorTex=new T.WebGLRenderTarget(602,352,{type:T.UnsignedByteType});mirrorCam=camera.clone()}
- riverUniform={mirror:{value:mirrorTex.texture},clock:{value:0},screen:{value:new T.Vector2(100,100)},amt:{value:0},tint:{value:0}};
+ riverUniform={mirror:{value:mirrorTex.texture},clock:{value:0},screen:{value:new T.Vector2(100,100)},amt:{value:0},tint:{value:0},haciaSol:{value:V(0,1,0)},luzSolar:{value:V(1,1,1)}};
  return new T.ShaderMaterial({side:T.DoubleSide,uniforms:riverUniform,vertexShader:
  'varying vec3 worldPos;void main(){vec4 p=modelMatrix*vec4(position,1.);worldPos=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
  fragmentShader:`
- varying vec3 worldPos;uniform float clock;uniform sampler2D mirror;uniform vec2 screen;uniform float amt;uniform float tint;
+ varying vec3 worldPos;uniform vec3 haciaSol;uniform vec3 luzSolar;uniform float clock;uniform sampler2D mirror;uniform vec2 screen;uniform float amt;uniform float tint;
  void main(){
  vec2 uv=gl_FragCoord.xy/screen;
  vec2 p=worldPos.xz;float d=length(worldPos-cameraPosition);
@@ -1130,11 +1136,19 @@ function flowMat(){
  float b=cos(dot(p,vec2(.44,1.39))*3.23-clock*1.24+a+offset*2.7)+sin(p.x*3.2+clock*1.83+a*3.+offset);
  float wave=(a+b*.34)*clamp(1.1-d*.00052,.15,1.);
  vec3 look=normalize(cameraPosition-worldPos);
- float f=.19+.53*pow(1.-clamp(look.y,0.,1.),2.);
+ float onda=sin(dot(p,vec2(4.6,-7.2))+clock*2.7+.75*b)*cos(3.43*p.y+clock*1.67+a);
+ float detalle=1.-smoothstep(27.,164.,d);
+ vec3 N=normalize(vec3(.061*a+.044*b+.047*onda*detalle,1.,.092*wave+.036*onda*detalle));
+ float cosV=clamp(dot(N,look),0.,1.);
+ float f=.024+.976*pow(1.-cosV,5.);
+ float brillo=pow(max(0.,dot(reflect(-haciaSol,N),look)),mix(80.,315.,detalle));
+ float halo=pow(max(0.,dot(reflect(-haciaSol,N),look)),23.);
+
  vec3 ref=texture2D(mirror,clamp(vec2(uv.x,1.-uv.y)+vec2(.002*a,.006*wave+.001*b),.002,.998)).rgb;
  vec3 sky=mix(vec3(.23,.44,.54),vec3(.86,.85,.7),clamp(1.-look.y*1.5,0.,1.));
  vec3 base=mix(vec3(.013,.079,.063),vec3(.034,.154,.143),.45+.32*wave+.22*sin(.045*p.x+.071*p.y));
- vec3 outc=mix(base,mix(sky,ref,amt),f*.74+.023*wave);
+ vec3 outc=mix(base,mix(sky,ref,amt),.105+f*.79+.023*wave);
+ outc+=luzSolar*(brillo*.74+.046*halo)*(1.-smoothstep(155.,510.,d));
  outc+=vec3(.15,.168,.143)*pow(clamp(wave*.84,0.,1.),8.)*.36;
  outc=mix(outc,vec3(.46,.61,.62),.56*smoothstep(290.,1760.,d));
  outc=mix(outc,outc*vec3(.113,.184,.307)+ref*vec3(.147,.125,.095)*amt,tint);gl_FragColor=vec4(outc,1.);
@@ -1170,6 +1184,8 @@ function mirror7(t){
  if(!water||!water.visible||!riverUniform||api==='WebGPU')return;
  let uniforms=riverUniform;
  uniforms.clock.value=t*.00058;
+ uniforms.haciaSol.value.copy(sun.position).sub(sun.target.position).normalize();
+ uniforms.luzSolar.value.set(sun.color.r,sun.color.g,sun.color.b).multiplyScalar(sun.intensity*.52*(1-uniforms.tint.value));
  let px=camera.position;
  uniforms.screen.value.set(cv.width,cv.height);
  let y=px.y-riverLevel;
@@ -1210,10 +1226,18 @@ function plant7(model,patches){
  let x=atr.getX(k),y=atr.getY(k),z=atr.getZ(k),m=1+.118*Math.sin(63*x+y*1.7+z*14)*Math.cos(38*y-z);
  atr.setXYZ(k,x*m,y*m,z*m)
  }leafgeo.computeVertexNormals();
+ const colHoja=[],normHoja=leafgeo.attributes.normal;
+ for(let j=0;j<atr.count;j++){
+  const n=V().fromBufferAttribute(atr,j).normalize();
+  const v=.82+n.y*.26+.081*Math.sin(26*n.x+45*n.z);
+  colHoja.push(v*.97,v,v*.94);normHoja.setXYZ(j,n.x,n.y,n.z)
+ }
+ leafgeo.setAttribute('color',new T.Float32BufferAttribute(colHoja,3));
  let leaffar=new T.IcosahedronGeometry(1,0),bark=new T.CylinderGeometry(.076,.18,1,6),wood=mat('#624631'),lmat=new T.MeshLambertMaterial({color:0xffffff}),m=new T.Matrix4(),v=new T.Quaternion(),sc=new T.Vector3(),vec=new T.Vector3();
+ const copa=new T.MeshLambertMaterial({vertexColors:true});
  let k=0;
  for(let set of groups.values()){
- let g=group(scene),n=set.length,f=new T.InstancedMesh(leaffar,lmat,n),leaf=new T.InstancedMesh(leafgeo,lmat,n*4),trunk=new T.InstancedMesh(bark,wood,n);
+ let g=group(scene),n=set.length,f=new T.InstancedMesh(leaffar,lmat,n),leaf=new T.InstancedMesh(leafgeo,copa,n*4),trunk=new T.InstancedMesh(bark,wood,n);
  g.add(f,leaf,trunk);
  for(let [j,[x,h,z,r,id]] of set.entries()){
  let height=r*(id?1.06+luck()*.55:.76+luck()*.47)+.61,up=height+r*.55;
@@ -1249,13 +1273,19 @@ function pave7(model){
  for(let i=0;i<count;i++){
  let a=len*i/count,b=len*(i+1)/count,px=x+vx*(a+b)*.5,pz=z+vz*(a+b)*.5;
  if(isWater(px,pz)||onSquare(px,pz,4)||atCross(px,pz,.5))continue;
- let key=Math.floor(px/300)+'_'+Math.floor(pz/300);
- let sec=sectors.get(key);if(!sec){sec={p:[],c:[],uv:[],x:px,z:pz};sectors.set(key,sec)}
+ let key=Math.floor(px/300)+'_'+Math.floor(pz/300)+'_'+Number(kind===0);
+ let sec=sectors.get(key);if(!sec){sec={p:[],c:[],uv:[],x:px,z:pz,asfalto:kind===0};sectors.set(key,sec)}
  function strip(l,r,color,level,aa,bb){
- let y=baseColors[color],way=kind===2?.25:.145;
+ let y=baseColors[color],way=kind===0?.145:.4,grupo=sec;
+ if(color===5){
+  const k=key+'-borde';
+  grupo=sectors.get(k);
+  if(!grupo){grupo={p:[],c:[],uv:[],x:px,z:pz,acera:true};sectors.set(k,grupo)}
+  way=.49
+ }
  for(let [s,t] of [[aa,l],[aa,r],[bb,l],[bb,l],[aa,r],[bb,r]]){
  let u=x+vx*s+wx*t,w=z+vz*s+wz*t;
- sec.p.push(u,H(u,w)+level,w);sec.c.push(y.r*1.11,y.g*1.16,y.b*1.2);sec.uv.push(t*way,s*way)}
+ grupo.p.push(u,H(u,w)+level,w);grupo.c.push(y.r*1.11,y.g*1.16,y.b*1.2);grupo.uv.push(t*way,s*way)}
  }
  let half=width*.5;
  strip(-half,half,kind,.128+kind*.009,a-.19,b+.19);
@@ -1265,15 +1295,23 @@ function pave7(model){
  strip(t-.12,t+.12,1,.177,a-.1,b+.1);
  strip(t-.028,t+.028,0,.195,a-.11,b+.11)}
  }
+ // Extensión enrasada de los ejes peatonales, sin introducir escalones medidos.
+ if(kind===2&&width>=3){
+  strip(-half-1.42,-half+.06,5,.134,a-.07,b+.07);strip(half-.06,half+1.42,5,.134,a-.07,b+.07)
+ }
  if(kind<2&&width>3.9){
  strip(-half-.83,-half,5,.228,a-.08,b+.08);strip(half,half+.83,5,.228,a-.08,b+.08);
  if(kind===0&&width>=6&&i%2===0)strip(-.075,.075,6,.169,a,a+(b-a)*.69)}
  km+=b-a;drawn++
  }}}
- let mt=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
- for(let {p,c,uv,x,z} of sectors.values()){
+ let mt=acabados16.firme();
+ const asfalto=new T.MeshStandardMaterial({name:'Calzada',side:T.DoubleSide,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,...materia16.superficie('walls',false,.69)});
+ asfalto.map=roadTex(0);asfalto.color.setRGB(1.48,1.48,1.48);
+ const acera=new T.MeshStandardMaterial({name:'Enlosado',side:T.DoubleSide,vertexColors:true,
+  ...materia16.superficie('baldosa',true,.62),color:new T.Color().setRGB(2.23,2.24,2.33)});
+ for(let {p,c,uv,x,z,asfalto:via,acera:borde} of sectors.values()){
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();
- let o=new T.Mesh(g,mt);o.receiveShadow=true;scene.add(o);laneGroups.push({x,z,o})
+ let o=new T.Mesh(g,borde?acera:via?asfalto:mt);o.receiveShadow=true;scene.add(o);laneGroups.push({x,z,o})
  }
  riverInfo.roadKm=km/1000;riverInfo.stretch=drawn
 }
@@ -1663,4 +1701,4 @@ crossDefs.forEach((v,j)=>$('jump').add(new Option(v.name,j+21)));$('jump').add(n
 for(let k of modes){if(!standalone&&['da','ed'].includes(k)){let x=document.createElement('button');x.textContent=L[k].s+' · ficha';x.title='Original de consulta privada';x.onclick=()=>epoch(k);$('strip').append(x);continue;}let b=document.createElement('button');b.textContent=L[k].s;b.dataset.era=k;b.title=L[k].title;b.onclick=()=>epoch(k);$('strip').append(b)}
 $('book').onclick=async()=>{if(readyView)return menu10(1);let f=$('readbook').querySelector('iframe');if(!f.src)f.src=URL.createObjectURL(new Blob([await bytes('lecturas.html')],{type:'text/html;charset=utf-8'}));$('readbook').showModal()};
 bindSearch(searchPlace);
-</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="viaje.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>
+</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="acabados16.js"></script><script src="viaje.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>

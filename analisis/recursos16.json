@@ -1,0 +1,127 @@
+{
+  "02_01.bvh": {
+    "origen": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/002/02_01.bvh",
+    "bytes": 260091,
+    "sha256": "cf56db43157acc3d200b3d4215523f54d354a8926bea67e1f6c8031bd335ba7e"
+  },
+  "02_02.bvh": {
+    "origen": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/002/02_02.bvh",
+    "bytes": 228144,
+    "sha256": "569a1dcb5dba169249761fe32c9fc1e5fed5e75db43bd50576a514e57d1ca7a1"
+  },
+  "man.target": {
+    "origen": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/macrodetails/caucasian-male-young.target",
+    "bytes": 396479,
+    "sha256": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5"
+  },
+  "adult.target": {
+    "origen": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/macrodetails/caucasian-male-old.target",
+    "bytes": 400125,
+    "sha256": "b0d2b1d58cba0358af59833740e70229265f7da1c20a11240f4123b7192cfd6d"
+  },
+  "hm": {
+    "origen": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj",
+    "bytes": 1749303,
+    "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+  },
+  "pav_Diffuse.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_pavement/cobblestone_pavement_diff_1k.jpg",
+    "bytes": 811243,
+    "sha256": "23836906f541944eac09108d94d232a4f80d0c22f52aa5b2f849c22f1dda3a25"
+  },
+  "pav_nor_gl.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_pavement/cobblestone_pavement_nor_gl_1k.jpg",
+    "bytes": 606222,
+    "sha256": "46695fa2e50044144d866c4305bf9e391dce7ecfa6fb4e24f7770fe849b60276"
+  },
+  "pav_arm.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_pavement/cobblestone_pavement_arm_1k.jpg",
+    "bytes": 438100,
+    "sha256": "1b2945aa93cb7dc0186cf529a4086da225090a13b6910c7dcdc630fdd15047ad"
+  },
+  "teja_Diffuse.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles/clay_roof_tiles_diff_1k.jpg",
+    "bytes": 878367,
+    "sha256": "aac0f4e742a2cce21afb5dfb523b47c720c6a8e2782a312b823608fe3f80eae6"
+  },
+  "teja_nor_gl.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles/clay_roof_tiles_nor_gl_1k.jpg",
+    "bytes": 1101177,
+    "sha256": "e6b364661f6c3045bf5268f684047968fc6550e5fa9b22b4b1266df47b495faa"
+  },
+  "teja_arm.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles/clay_roof_tiles_arm_1k.jpg",
+    "bytes": 644850,
+    "sha256": "dc86408a71ded3d94b1ff1a7bf2253647118b07b83b611fea37a528dc41791cb"
+  },
+  "tela_Diffuse.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+    "bytes": 886486,
+    "sha256": "d6d0254e2c90768482b0be8cfdc16e18117acc92bad00d406fd4b9be24facdec"
+  },
+  "tela_nor_gl.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_nor_gl_1k.jpg",
+    "bytes": 474669,
+    "sha256": "de0e9c5ed5cce7dacd50a67be16c6d8b8dc036907638e3702729c2f60296094e"
+  },
+  "tela_arm.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_arm_1k.jpg",
+    "bytes": 223457,
+    "sha256": "2f46deb1894bff05a9416f89ecdc42a33d8f879f5152d18b2e2dc3b6b675eb8e"
+  },
+  "piel_Diffuse.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_albedo_1k.jpg",
+    "bytes": 503348,
+    "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+  },
+  "piel_nor_gl.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_nor_gl_1k.jpg",
+    "bytes": 863280,
+    "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+  },
+  "piel_arm.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_arm_1k.jpg",
+    "bytes": 436931,
+    "sha256": "8f40d242830b2c1310470abfaf2df15f52658d01c21d97dd96f0679589677de1"
+  },
+  "baldosa_Diffuse.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_05/cobblestone_floor_05_diff_1k.jpg",
+    "bytes": 482704,
+    "sha256": "641f75f0809557c8fdf8b3490e4b93634b0c2694320f38ad65834fead8d5f938"
+  },
+  "baldosa_nor_gl.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_05/cobblestone_floor_05_nor_gl_1k.jpg",
+    "bytes": 317881,
+    "sha256": "9787946d15f479388e56576b9b598c357c3894e75f73771d976a3e9d6697ffdb"
+  },
+  "baldosa_arm.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_05/cobblestone_floor_05_arm_1k.jpg",
+    "bytes": 164030,
+    "sha256": "3de73c2598939d7699ec6bdb391ffe846d1c213f9d54ce71aebe1453e7278e52"
+  },
+  "walls_Diffuse.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall/plastered_wall_diff_1k.jpg",
+    "bytes": 617080,
+    "sha256": "73312ebb6eabc8e0a55addd8a82a8924bcd1e717b9488a887cc77f14b6ea554e"
+  },
+  "walls_nor_gl.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall/plastered_wall_nor_gl_1k.jpg",
+    "bytes": 1072153,
+    "sha256": "504e1f7baf4b68714c64b6670e7954bebe99efe31c49f7ce5a2089e4b76023b5"
+  },
+  "walls_arm.jpg": {
+    "origen": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall/plastered_wall_arm_1k.jpg",
+    "bytes": 624131,
+    "sha256": "cd927f46fa85b7e5c1a9747b90258c505529d7347d5f4dd356ae0ed2bda34d4f"
+  },
+  "assets.zip": {
+    "origen": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "bytes": 280737770,
+    "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+  },
+  "piel.png": {
+    "origen": "assets.zip#skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png",
+    "bytes": 3668589,
+    "sha256": "3f94f3f6a5cab92dedf5cce392a87332312fc435f1cb44c6e7b897daef9a5fbb"
+  }
+}

@@ -11,9 +11,7 @@ const ruta9=[
 ];
 function arrancar9(model){
  for(const [id,, ,name,p] of model.roads)bz9.ejes.set(id,{name,p});
- const acera=roadTex(2);
- acera.repeat.set(1,1);
- for(const {o} of laneGroups){o.material.map=acera;o.material.needsUpdate=true}
+ for(const {o} of laneGroups)o.material.needsUpdate=true;
 }
 async function datos9(){
  const [datos,frentes]=await Promise.all([json('malla.json'),json('frentes.json')]);
@@ -125,7 +123,7 @@ function paso9(t){
  animate()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)parar9()});
-// Una llamada de dibujo por sector para el relieve de los frentes. Escala métrica en el plano de cada muro.
+// Agrupación por material y sector para el relieve de los frentes. Escala métrica en el plano de cada muro.
 const cal9=['#f1e7d2','#ede8de','#ecd9b3','#e5b57e','#faf2df','#e0c3ab','#efe9df','#e6decf','#d4a591'];
 const marcos9=['#b89468','#b67952','#b09369','#d2b37f','#9a7261','#d4cbc0'];
 function frente9(f,caja,cerca){
@@ -215,17 +213,6 @@ function frente9(f,caja,cerca){
   for(let i=1;i<alto-1;i+=2.2)pieza(.15,h+i,.19,.119,.052,.203,'#50473d')
  }
 }
-function sector9(list,cerca){
- const modelos=[],colores=[],vec=V(),tam=V(),rot=new T.Quaternion(),up=V(0,1,0),paleta=new Map;
- function caja(x,y,z,w,h,d,c,s,col){
-  if(!paleta.has(col))paleta.set(col,new T.Color(col));
-  colores.push(paleta.get(col));modelos.push(new T.Matrix4().compose(vec.set(x,y,z),rot.setFromAxisAngle(up,-Math.atan2(s,c)),tam.set(w,h,d)))
- }
- for(let f of list)frente9(f,caja,cerca);
- const g=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshLambertMaterial(),modelos.length);
- modelos.forEach((v,i)=>{g.setMatrixAt(i,v);g.setColorAt(i,colores[i])});
- g.castShadow=cerca;g.receiveShadow=true;scene.add(g);return g
-}
 function actualizar9(){
  const visible=bz9.fachadas&&now()&&!ev&&(walk||dist<230);
  const x=camera.position.x,z=camera.position.z;
@@ -243,11 +230,11 @@ function actualizar9(){
    if(d>lim)continue;
    const cerca=d<47&&(walk||dist<116),tag=k+'/'+cerca;
    usar.add(tag);
-   if(!bz9.grupos.has(tag))bz9.grupos.set(tag,sector9(list,cerca))
+   if(!bz9.grupos.has(tag))bz9.grupos.set(tag,acabados16.sector(list,cerca))
   }
  }
  for(const [k,obj] of bz9.grupos)if(!usar.has(k)){
-  scene.remove(obj);obj.dispose();obj.geometry.dispose();obj.material.dispose();bz9.grupos.delete(k)
+  scene.remove(obj);obj.dispose();bz9.grupos.delete(k)
  }
  lastShadow=''
 }

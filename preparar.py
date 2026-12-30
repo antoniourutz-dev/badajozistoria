@@ -57,9 +57,9 @@ def preparar():
         if f.is_file():shutil.copyfile(f,out/f.name)
     shutil.copyfile(ROOT/'editorial'/'fases.json',out/'data'/'fases.json')
     figuras=out/'modelos15.js'
-    sombras=out/'oclusion15.js'
-    figuras.write_bytes(sombras.read_bytes()+figuras.read_bytes())
-    sombras.unlink()
+    partes=[out/n for n in ('anatomia16.js','marcha16.js','material16.js','oclusion15.js')]
+    figuras.write_bytes(b'\n'.join([f.read_bytes() for f in partes]+[figuras.read_bytes()]))
+    for f in partes:f.unlink()
     adaptar_edicion_web(out)
     from edicion9 import generar
     generar(out)

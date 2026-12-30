@@ -53,7 +53,7 @@ function elegir10(tipo){
  ride=false;ev=false;labels=false;turn='girar';v.tipo=tipo;
  v.modelos[tipo]??=crearModelo10(tipo);v.altura=formatos10[tipo][2];v.vel=1;v.anterior=yaw;
  v.modelos[tipo].p.visible=true;v.ultimo=0;
- v.toma=0;v.paso=0;v.giro=0;v.impulso=0;v.altitud=null;v.fraccion=0;
+ v.toma=0;v.paso=0;v.giro=0;v.impulso=0;v.altitud=null;v.fraccion=0;v.ritmo=0;
  $('camara15').hidden=false;mostrarToma15();
  $('mandos10').hidden=false;$('vehiculo10').textContent=formatos10[tipo][0];
  $('aire10').hidden=a;$('pausa10').textContent='Pausa';$('persona10').hidden=!a;
@@ -115,7 +115,8 @@ function camara10(h,eye,t){
   const firme=pavimento15(X,Z),altura=firme(X,Z),rumbo=yaw+v.giro;
   const c=Math.cos(rumbo),s=Math.sin(rumbo);
   p.position.set(X,altura,Z);p.rotation.y=rumbo;
-  animar(t*.001,v.paso,v.impulso,0,(x,z)=>firme(X+x*c+z*s,Z+z*c-x*s)-altura);
+  v.ritmo+=(clamp((paso/Math.max(.001,v.dt)-1.5)/.32,0,1)-v.ritmo)*(1-Math.exp(-v.dt*6));
+  animar(t*.001,v.paso,v.impulso,0,(x,z)=>firme(X+x*c+z*s,Z+z*c-x*s)-altura,v.ritmo);
   const centro=V(X,altura+1.04,Z);
   const dir=V(si,clamp((j?.197:.344)+pitch*.64,.12,1),co).normalize();
   walker.set(centro,dir);walker.far=dis+.31;
