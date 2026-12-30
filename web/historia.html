@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De la Muela al Guadiana · Badajoz en ocho eras</title>
+<meta name="description" content="Lee la historia de Badajoz en ocho paradas. Cada párrafo enlaza con las fuentes, los debates abiertos y los lugares que puedes recorrer en tres dimensiones.">
+<link rel="stylesheet" href="data/tipos.css">
+<style>
+*{box-sizing:border-box}
+:root{--papel:#faf7ee;--verde:#153e37;--teja:#974027;--linea:#d7d4c6;--tinta:#1f302a;--gris:#51645b}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.53 D,system-ui,sans-serif}
+html{scroll-padding-top:82px}
+a{color:var(--verde);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--teja)}:focus-visible{outline:3px solid #bc6930;outline-offset:3px}
+a,button,summary,input,select{touch-action:manipulation}
+button,summary,select{cursor:pointer}
+header{position:sticky;top:0;background:var(--papel);border-bottom:1px solid var(--linea);z-index:5}
+.barra,.portada,article,.fin,.archivo,nav{max-width:1260px;margin:auto;padding:0 clamp(16px,5vw,68px)}
+.barra,.marca,.acciones{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.barra{min-height:70px;gap:23px}
+.barra a,.acciones a{font-weight:bold;text-decoration:none;font-size:14px}
+.barra .marca{margin-right:auto;gap:7px;font:26px F,Georgia,serif;letter-spacing:-.04em}
+.marca svg{width:33px;height:40px}
+.boton,button{background:var(--verde);padding:11px 17px;border:none;border-radius:6px;color:white;font:600 14px D,system-ui;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:11px}
+.boton:hover,button:hover{background:#245b4e;color:white}
+.portada,article{display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.06fr);gap:clamp(35px,6.6vw,102px)}
+.portada{padding-top:40px;align-items:center;padding-bottom:38px;grid-template-columns: .9fr 1.1fr}
+h1,h2,h3,.lugar{font-family:F,Georgia,serif;line-height:1.04;font-weight:400;letter-spacing:-.045em;margin:0;color:var(--verde)}
+h1{font-size:clamp(53px,6vw,84px);margin:18px 0}
+h1 i{color:var(--teja)}
+.meta{letter-spacing:.13em;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--teja)}
+.intro{font:clamp(18px,1.5vw,22px)/1.62 L,Georgia,serif;max-width:38ch;margin:1.2em 0}
+figure{margin:0}
+figure img{display:block;width:100%;max-height:58vh;object-fit:contain;object-position:0 50%;border-radius:4px}
+figure>a{display:block;cursor:zoom-in}
+.torre img{max-height:none;object-fit:cover;height:clamp(360px,53vh,610px);object-position:50% 40%}
+figcaption{font-size:13px;line-height:1.45;color:var(--gris);margin-top:10px}
+figcaption .by{display:block;font-size:12px;margin-top:3px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);padding-block:13px 22px}
+nav a{font-size:15px;font-weight:bold;display:flex;gap:10px;padding:13px 16px 13px 0;text-decoration:none;border-top:1px solid var(--linea)}
+nav b,summary b{color:var(--teja);font-variant-numeric:tabular-nums}
+article{border-top:1px solid var(--linea);padding-block:64px;align-items:start}
+.lugar{margin:.5em 0 .7em;font:600 16px D,system-ui;letter-spacing:.003em;color:var(--gris)}
+h2{font-size:clamp(35px,3.8vw,60px);margin-bottom:26px;text-wrap:balance}
+.parada{position:sticky;top:98px}
+.parada img{max-height:min(38vh,394px)}
+.relato{font:clamp(18px,1.55vw,21px)/1.79 L,Georgia,serif;max-width:58ch}
+.relato p{margin:0 0 1.18em}
+.relato p:first-child:not(.abierto)::first-letter{float:left;color:var(--teja);font:68px/.97 F,Georgia,serif;padding:5px 7px 0 0}
+.relato .acciones{font-family:D,system-ui;line-height:1.35;gap:18px;margin-top:30px}
+.acciones a:not(.boton){text-decoration:underline}
+h3{font-size:30px;margin:1.2em 0 .5em}
+h3:first-child{margin-top:0}
+.cita{display:inline-block;vertical-align:super;font:700 11px/1.2 D,system-ui;color:var(--teja);padding:3px 4px;margin-left:2px;text-decoration:none;background:#f2e7d8;border-radius:4px}
+.cita:hover{color:white;background:var(--teja)}
+.abierto{border-left:3px solid var(--teja);font:15px/1.5 D,system-ui;padding:9px 14px;background:#f1ece0}
+.archivo{border-top:1px solid var(--linea);padding-block:64px}
+.archivo h2{margin:12px 0 20px}
+.archivo>p{max-width:70ch}
+.filtros{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:9px;align-items:end;margin-top:30px}
+label{font-weight:600;font-size:14px}
+select,input{font:16px D,system-ui;color:var(--verde);margin-top:6px;border:1px solid #babfae;border-radius:6px;min-width:0;width:100%;background:#fffef9;height:46px;padding:9px}
+.filtros button{height:46px}
+#recuento{color:var(--gris);font-size:14px;font-weight:bold}
+.prueba{border-top:1px solid var(--linea);padding:16px}
+.prueba:target,.prueba[open]{background:#fffef9}
+summary{display:grid;align-items:center;grid-template-columns:54px auto 28px;list-style:none;font:23px/1.26 F,Georgia,serif;letter-spacing:-.02em;color:var(--verde)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';text-align:right;font:24px D,system-ui}
+details[open] summary:after{content:'−'}
+summary b{font:600 15px D,system-ui}
+small{font:14px/1.5 D,system-ui;display:block;margin:3px 0;color:var(--gris);letter-spacing:0}
+summary small{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--teja)}
+.detalle{padding-left:54px;max-width:87ch;overflow-wrap:anywhere}
+.detalle p{font:18px/1.66 L,Georgia,serif}
+.detalle ol{font-size:15px;padding-left:22px}
+.detalle li{margin-bottom:15px}
+.fin{padding-block:25px 48px;display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;border-top:1px solid var(--linea)}
+dialog{background:var(--papel);border:none;border-radius:12px;padding:24px 30px;width:min(670px,94vw);max-height:84dvh;color:inherit}
+dialog::backdrop{background:#0926229c}
+dialog .detalle{padding-left:0}
+dialog h3{margin:16px 0}
+dialog form{display:flex;align-items:center;justify-content:space-between;gap:12px}
+[hidden]{display:none!important}
+@media(min-width:881px) and (max-height:740px){.parada{position:static}}
+@media(max-width:880px){
+ .portada,article{grid-template-columns:1fr;gap:24px}.parada{position:static}.portada{padding-block:30px 18px}.torre img{height:clamp(265px,42vh,430px)}
+ nav{grid-template-columns:1fr 1fr}nav a{font-size:14px;padding-right:6px}.barra{gap:12px}.barra .marca{font-size:22px}.marca svg{width:27px}
+ .filtros{grid-template-columns:1fr 1fr}.filtros label:first-child,.filtros button{grid-column:span 2}
+ .filtros label{min-width:0}.filtros button{height:39px}
+ .parada img{max-height:48vh}.relato{max-width:70ch}.intro{max-width:52ch}
+ article,.archivo{padding-block:38px}
+}
+@media(max-width:580px){
+ .barra{min-height:58px;gap:10px}.barra .marca{font-size:19px;gap:2px}.barra a:not(.marca){font-size:13px}.barra .boton{padding:9px}
+ .opcional{display:none}.marca svg{width:22px}h1{font-size:51px}.relato{font-size:17.5px;line-height:1.72}
+ summary{grid-template-columns:39px auto 19px;font-size:20px}summary small{font-size:11px}.detalle{padding:0}.prueba{padding:13px 1px}
+ .acciones{gap:11px}.acciones a,.relato .acciones a{font-size:13px}.relato .acciones{gap:10px}dialog{padding:18px}
+}
+@media(max-width:374px){.barra .marca svg{display:none}.barra{padding:0 10px;gap:7px}.barra .marca{font-size:17px}h1{font-size:45px}}
+</style></head>
+<body>
+<header><div class="barra"><a href="#inicio" class="marca">{{marca}} Badajozistoria</a><a href="#indice" class="opcional">Ocho eras</a><a href="#fuentes">Fichas</a><a class="boton" href="/">Ciudad 3D</a></div></header>
+<main id="inicio">
+<div class="portada"><div><div class="meta">Badajoz en 10 minutos</div><h1>La ciudad<br>que mira al<br><i>Guadiana</i></h1>
+<p class="intro">Dos piedras que abrían una puerta. Un jueves del siglo X en que salió una expedición. Dos pescadores sin nombre. Sigue las huellas de Badajoz desde el cerro de la Muela.</p>
+<div class="acciones"><a class="boton" href="#era1">Empezar a leer ↓</a><a href="#fuentes">{{total}} fichas y sus fuentes</a></div></div>{{intro}}</div>
+<nav id="indice" aria-label="Elegir una era">{{nav}}</nav>
+{{capitulos}}
+<section class="archivo" id="fuentes">
+<div class="meta">Cuaderno de investigación</div><h2>De dónde sale cada historia</h2>
+<p>Pulsa una referencia en el texto para consultar la evidencia sin perder el hilo. Las fichas de Espantaperros se agrupan con la cuarta era y también recogen las reformas de siglos posteriores.</p>
+<div class="filtros">
+<label>Palabra, lugar o autor<input type="search" id="buscar" placeholder="Puerta de Palmas, siglo X, Sabur…" autocomplete="off"></label>
+<label>Periodo<select id="periodo"><option value="">Todas las eras</option>{{opciones}}</select></label>
+<label>Evidencia<select id="grado"><option value="">Todos los grados</option><option>Documentado</option><option>Probable</option><option>Debatido</option><option>Leyenda</option><option>Tradición</option></select></label>
+<button id="limpiar">Limpiar</button></div>
+<p role="status" id="recuento">{{total}} fichas</p><div id="resultados">{{fichas}}</div>
+</section>
+</main>
+<footer class="fin"><a href="#inicio">Volver arriba ↑</a><a href="/?visita=historias">Personajes, batallas y leyendas</a><a href="data/fichas.json" download>Descargar fichas</a><a href="https://github.com/antoniourutz-dev/badajozistoria/blob/main/documentacion/investigacion-v11.md">Investigación abierta</a></footer>
+<dialog id="cita" aria-labelledby="tit"><form method="dialog"><div id="tipo" class="meta"></div><button>Cerrar ×</button></form><h3 id="tit"></h3><div id="dato"></div></dialog>
+<script src="lectura11.js"></script>
+</body></html>

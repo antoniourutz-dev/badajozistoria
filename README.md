@@ -1,6 +1,12 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v10, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v11, en castellano.
+
+## Leer la ciudad
+
+[Badajoz en 10 minutos](https://badajozistoria.vercel.app/historia.html) recorre las ocho eras desde la Muela. Cada párrafo permite abrir sus evidencias sin perder el hilo. El [índice de 100 fichas](https://badajozistoria.vercel.app/historia.html#fuentes) permite buscar por lugar, época y grado de evidencia. Los enlaces a cada ficha son estables, por ejemplo [M18](https://badajozistoria.vercel.app/historia.html#M18). La lectura funciona sin WebGL.
+
+[Registro de investigación de la v11](documentacion/investigacion-v11.md) · [Datos con referencias](https://badajozistoria.vercel.app/data/fichas.json)
 
 ## Entrar en el visor
 
@@ -61,6 +67,7 @@ python3 pruebas/atlas.py
 python3 pruebas/recorrido.py
 python3 pruebas/casco9.py
 python3 pruebas/viajes10.py
+python3 pruebas/lectura11.py
 ```
 
 `fotogrametria/triangular.py` permite contrastar puntos con observaciones ya calibradas. [Protocolo y alcance](fotogrametria/README.md).

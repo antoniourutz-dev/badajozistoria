@@ -50,7 +50,7 @@ function abrirEra10(j){
 function panelEra10(j){
  const a=tiempos10[j],r=[null,8,12,0,10,null,4,null][j];
  read('<small>Era '+(j+1)+' de 8 · '+a[1]+'</small><h1>'+a[0]+'</h1><div class="row"><button aria-label="Era anterior" onclick="abrirEra10('+((j+7)%8)+')">←</button><button class="solid" onclick="leer10(\''+a[2]+'\')">Leer el relato</button><button aria-label="Era siguiente" onclick="abrirEra10('+((j+1)%8)+')">→</button></div>'+
- '<h2>'+a[7]+'</h2><p>'+a[8]+'</p><div class="fact"><small>Reconstrucción interpretativa</small><p>'+a[9]+'</p><p>'+a[10]+'</p><p>Terreno del IGN y cauce actual de referencia según OpenStreetMap. Las marcas indican zonas de lectura.</p></div>'+
+ '<h2>'+a[7]+'</h2><p>'+a[8]+'</p><a class="enlace11" href="historia.html#era'+(j+1)+'">Leer esta etapa y sus fuentes →</a><div class="fact"><small>Reconstrucción interpretativa</small><p>'+a[9]+'</p><p>'+a[10]+'</p><p>Terreno del IGN y cauce actual de referencia según OpenStreetMap. Las marcas indican zonas de lectura.</p></div>'+
  '<div class="row">'+(r!==null?'<button onclick="article('+r+')">Ficha del lugar</button>':'')+
  (j===2?'<button onclick="relato10(9)">Sagrajas</button>':'')+(j===4?'<button onclick="relato10(11)">Luis de Morales</button>':'')+(j===5?'<button onclick="relato10(10)">Las brechas de 1812</button>':'')+
  (j===3?'<button onclick="relato10(3)">El asedio</button>':'')+(j===5?'<button onclick="relato10(4)">Batalla del Gévora</button>':'')+
@@ -121,17 +121,20 @@ function mostrarEra10(){
  fort7.visible=j===5;MER.visible=j===6;
  $('sub').textContent='Interpretación · relieve y cauce actuales';
 }
+function portada11(){
+ return '<a class="enlace11" href="historia.html">Badajoz en 10 minutos · 100 fichas ↗</a>'
+}
 function tema10(k){
  const a=$('vistas10');
  [...$('pestanias10').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
  const boton=(evento,t,sub)=>'<button onclick="'+evento+'"><strong>'+textEsc(t)+'</strong><span>'+textEsc(sub)+'</span></button>';
  if(k===0){
-  a.innerHTML='<div class="grid10">'+Object.entries(formatos10).map(([v,[n]],i)=>boton("elegir10('"+v+"')",n,['Vuela con motor sobre los tejados','Déjate llevar sobre el Guadiana','Planea y bate las alas','Sigue a tu caminante por detrás'][i])).join('')+
+  a.innerHTML=portada11()+'<div class="grid10">'+Object.entries(formatos10).map(([v,[n]],i)=>boton("elegir10('"+v+"')",n,['Vuela con motor sobre los tejados','Déjate llevar sobre el Guadiana','Planea y bate las alas','Sigue a tu caminante por detrás'][i])).join('')+
   boton("elegir10('libre')",'Vista libre','Recorre la ciudad sin vehículo')+boton("ir9(0);elegir10('persona')",'Paseo por San Juan','Entra en la calle con el caminante')+'</div><p>Arrastra para orientar el vuelo. A y D giran, W acelera, S reduce la velocidad. E sube, Q baja. Pulsa espacio para detenerte. Los vehículos son modos de visita simulados.</p><h3>Recorridos a pie</h3><div class="grid10">'+ruta9.map(([n],i)=>boton("cerrarMenu10();ir9("+i+")",n,"Calle · "+Math.round(tramo9(i).L)+" m")).join('')+boton('cerrarMenu10();puente(0,1)','Puente de Palmas','Desde el tablero')+'</div>';
  }else if(k===1){
- a.innerHTML='<button onclick="leer10(\'inicio\')">Leer las ocho eras desde el principio ↗</button><p>Ocho miradas sobre el relieve moderno. Cada escena distingue las huellas interpretadas de los edificios documentados.</p><div class="grid10">'+tiempos10.map(([n,t],i)=>boton('abrirEra10('+i+')',n,'0'+(i+1)+' · '+t)).join('')+'</div><p>Entre 930 y 1022, la secuencia de esta edición queda pendiente.</p>'
+ a.innerHTML=portada11()+'<button onclick="leer10(\'inicio\')">Leer las ocho eras desde el principio ↗</button><p>Ocho miradas sobre el relieve moderno. Cada escena distingue las huellas interpretadas de los edificios documentados.</p><div class="grid10">'+tiempos10.map(([n,t],i)=>boton('abrirEra10('+i+')',n,'0'+(i+1)+' · '+t)).join('')+'</div><p>Para 930–1022 contamos con noticias de 936 y 973. <a href="historia.html#era3">Lee los indicios y sus límites.</a></p>'
  }else{
-  let h='';
+  let h=portada11();
   for(let grupo of ['Personajes','Batallas','Leyendas','Calles','Lugares']){
     let items=biblioteca10.map(([g,n,t,gr],i)=>g===grupo?boton('relato10('+i+')',n,gr+' · '+t):'').join('');
     for(let i=0;i<cards.length;i++)if((i===7?'Leyendas':[1,12].includes(i)?'Calles':'Lugares')===grupo)
@@ -164,6 +167,17 @@ function preparar10(){
  for(const [i,c] of cards.entries())DB.push([c.name,c.x,c.z,'',i,norm(c.name+' '+c.tag+' '+c.title),-1]);
  for(const [i,[g,n,t,,x,z]] of biblioteca10.entries())DB.push([n,x,z,g,-10,norm(n+' '+t+' '+g),i]);
  for(const [i,[n,,ids]] of ruta9.entries())DB.push(['A pie · '+n,0,0,'',-11,norm('paseo calle '+n),i]);
+ for(const [j,a] of tiempos10.entries())DB.push(['Era '+(j+1)+' · '+a[0],a[3],a[4],'',-13,norm('era '+(j+1)+' '+a[0]+' '+a[1]+' '+a[7]),j]);
+ fetch('data/indice-relatos.json').then(res=>{
+  if(!res.ok)throw Error('Índice no disponible');
+  return res.json()
+ }).then(fichas=>{
+  for(const [k,n,fecha,txt] of fichas)DB.push(['Ficha '+k+' · '+n,0,0,'',-12,norm('Ficha '+n+' '+k+' '+fecha+' '+txt),k]);
+  if($('query').value&&!$('answers').hidden)$('query').dispatchEvent(new Event('input'))
+ }).catch(()=>{
+  $('query').placeholder='Calles y lugares · fichas desde Historia';
+  $('guidebox').insertAdjacentHTML('beforeend','<p>El índice de fichas no se ha podido cargar.</p>'+portada11())
+ });
  $('persona10').onclick=()=>{
   if(bz9.tramo){andar9();$('persona10').textContent=bz9.auto?'Pausa':'Paseo automático'}
   else if(atCross(X,Z)){walkBridge();$('persona10').textContent=passage?'Pausa':'Cruzar'}

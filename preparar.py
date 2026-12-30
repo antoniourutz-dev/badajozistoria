@@ -59,6 +59,8 @@ def preparar():
     adaptar_edicion_web(out)
     from edicion9 import generar
     generar(out)
+    from editorial.libro11 import generar as historia
+    historia(out)
     print(f'{len(rutas)} recursos comprobados y visor preparado en {out}',flush=True)
     return out
 if __name__=='__main__':

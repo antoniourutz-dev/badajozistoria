@@ -76,6 +76,17 @@ with sync_playwright() as pw:
     foto('pantalla'+str(n))
  assert ev("!failed.length")
  print('Historias, vuelos históricos y móvil OK')
+ if not args:
+    pg.wait_for_function("DB.filter(a=>a[4]===-12).length===100")
+    assert ev("DB.filter(a=>a[4]===-13).length===8")
+    ev("salir10();menu10(1)")
+    assert pg.locator('#vistas10 a.enlace11').count()==1
+    ev("cerrarMenu10()")
+    pg.fill('#query','Madre de Dios número 19')
+    assert 'M01' in pg.locator('#answers').inner_text()
+    pg.locator('#answers button').filter(has_text='Ficha M01').first.click()
+    pg.wait_for_function("document.getElementById('M01')?.open")
+    print('Buscador 3D y lectura OK')
  assert not errors
  print('FIN OK')
  br.close()
