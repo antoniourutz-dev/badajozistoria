@@ -42,3 +42,58 @@
  #panel8 .row{margin-bottom:3px}
  #panel8 .ruta8{gap:3px}
 }
+#menu10{position:absolute;z-index:10;left:154px;background:var(--g,#16443d);color:white;box-shadow:0 2px 8px #0002;border:1px solid #fff9;border-radius:20px;padding:8px 13px;font-weight:bold}
+#explora10{width:min(670px,96vw);max-height:88dvh;overflow:auto;background:#fcfaf2;color:#163b35;padding:20px 24px;border:1px solid #eee9dd;border-radius:18px;box-shadow:0 20px 75px #001d1a42}
+#explora10::backdrop{background:#0b241f93}
+#explora10 h2{margin:0 0 15px;font:normal 32px Georgia;letter-spacing:-.04em}
+#explora10 h3{margin:18px 0 7px;font:normal 23px Georgia}
+#explora10 p{font-size:14px;line-height:1.55}
+#explora10 button{color:inherit;white-space:normal}
+#explora10 .x10{float:right;border:0;background:transparent;font-size:22px;padding:4px 9px}
+#pestanias10{display:flex;gap:4px;border-bottom:1px solid #c8d3c8;margin-bottom:12px;padding-bottom:10px}
+#pestanias10 button[aria-pressed="true"],#vistas10 .grid10 button:hover{background:#19423d;color:white}
+.grid10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.grid10 button{background:#f4efe4;text-align:left;border:1px solid #dfdacd;border-radius:10px;padding:12px;line-height:1.25}
+.grid10 button strong,.grid10 button span{display:block}
+.grid10 button strong{font:normal 20px Georgia;letter-spacing:-.026em}
+.grid10 button span{font-size:12px;font-weight:400;margin-top:5px;opacity:.85}
+#mandos10{position:absolute;z-index:9;left:50%;bottom:96px;transform:translateX(-50%);background:#143c38ed;padding:5px 8px;color:white;border-radius:12px;white-space:nowrap;box-shadow:0 4px 18px #0002}
+#mandos10 button{font-size:12px;padding:6px 9px}#vehiculo10{font-size:12px;margin:0 7px 0 2px}
+#stage [hidden]{display:none!important}
+#panel8:not([hidden])~#menu10{display:none}
+@media(max-width:780px){
+ #explora10{padding:15px 12px}#explora10 h2{font-size:27px}.grid10 button{padding:10px}.grid10 button strong{font-size:17px}
+ #pestanias10 button{font-size:12px;padding:7px}#menu10{left:135px;font-size:12px;padding:6px 10px}
+ #mandos10{bottom:100px;padding:4px}#vehiculo10{font-size:11px;margin:0 4px}
+ #mandos10 button{padding:6px 7px;font-size:11px}
+}
+@media(max-width:580px){#paseo7{top:auto;bottom:98px}#stage.enVisita #paseo7{display:none}}
+#mandos10 button{color:#133d34;background:#fffcf4;border:1px solid #fff}
+#mandos10 button:hover,#mandos10 button:focus-visible{background:#ffdf9a;color:#17302b}
+#stage.enVisita #paseo7{display:none}
+#luz8[aria-expanded=true]~#menu10{visibility:hidden}
+#mandos10{bottom:12px}
+#pestanias10 button[aria-pressed=true],#vistas10 .grid10 button:is(:hover,:focus-visible){background:#19423d;color:white}
+@media(min-width:871px) and (max-width:1070px), (max-width:675px){
+ #mandos10{bottom:84px;left:10px;transform:none;padding:4px 5px}
+ #vehiculo10{display:block;color:white;text-align:left;margin:1px 0 4px 3px}
+ #mandos10 button{padding:7px;min-width:30px}
+ #mandos10:has(#aire10[hidden]){bottom:64px}
+ #stage.enVisita #small{font-size:10px;max-width:154px;padding:5px}
+ #stage.enVisita #estado{display:none}
+}
+@media(max-width:470px){
+ #mandos10,#mandos10:has(#aire10[hidden]){bottom:9px}
+ #stage.enVisita #small{max-width:174px;bottom:75px}
+ #stage.enVisita #pos,#stage.enVisita #estado{display:none}
+ #stage.enVisita #cross{right:7px;bottom:8px;grid-template-columns:repeat(3,29px);gap:2px}
+ #mandos10 button{padding:6px;min-width:26px}
+ .grid10{grid-template-columns:1fr}
+}
+button.on,button.solid{transition:none}
+#stage.enVisita #small{position:absolute;bottom:15px;left:12px}
+@media(max-width:580px){
+ #tools7{top:auto;bottom:8px;left:8px;right:auto}
+ #stage:has(#tools7:not([hidden])) #small{margin-bottom:40px}
+ #stage.enVisita #small{bottom:76px;left:9px}
+}

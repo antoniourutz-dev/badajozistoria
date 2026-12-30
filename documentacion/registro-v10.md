@@ -1,0 +1,33 @@
+# Badajozistoria · Ciudad, vuelo y tiempo
+
+Ediciones 9 y 10 · 30 de diciembre de 2026. Se conservan el [registro anterior](registro-v8.md) y el [historial de fuentes y discrepancias](historial.md). La cobertura sigue abierta.
+
+## Qué se puede comprobar en el visor
+
+Los enlaces de esta sección apuntan a la edición web. En el [plano del casco](https://badajozistoria.vercel.app/casco.html) las 6.028 partes de 1.879 edificios del rectángulo central tienen ficha de cálculo. El recuento incluye 1.419 alturas nuevas de la malla IGN, 382 consultas previas aplicadas, cinco cuerpos singulares y 4.222 alturas estimadas por plantas. Hay alguna altura apoyada en LiDAR en 1.322 edificios. Las marcas rojas desglosan casos ya incluidos en esos recuentos. La ventana se define en ETRS89 / UTM 29 N, entre 675332 y 676632 E y entre 4304856 y 4305871 N. La asignación depende de la media de vértices exteriores. Quedan zonas del casco fuera de la ventana.
+
+Se cruzaron 53.005 partes con el recorte de superficie y se aplicó una nueva altura a 10.817 en el total de la ciudad, incluidas las 1.419 centrales. En 80 se ajusta un plano inclinado, diez dentro de la ventana. Son interpretaciones geométricas. Se desconoce la posición de cada chimenea, quiebro del tejado, alero y cumbrera. Se conserva la huella simplificada con sus patios.
+
+La [página de método](https://badajozistoria.vercel.app/metodo.html) contiene los criterios, enlaces al [producto IGN/CNIG](https://pnoa.ign.es/web/portal/pnoa-lidar/productos-a-descarga), el recorte y las dos lecturas de cada discrepancia C9-01 a C9-12. Una diferencia superior a 3 m se mantiene visible. Las muestras pueden proceder del mismo vuelo. No hay control vertical independiente.
+
+La preparación de la web solo utiliza la biblioteca estándar de Python. Para repetir el cruce, genera primero la ciudad, descarga el GeoTIFF indicado por la constante FUENTE de [cruzar.py](../analisis/cruzar.py) y usa NumPy, rasterio, pyproj y Shapely 2. El script comprueba la huella SHA-256 del recorte antes de comparar los centros interiores de las celdas. La compresión puede variar según la versión de Python, de modo que conviene comparar los JSON descomprimidos. [frentes.py](../analisis/frentes.py) genera el índice de segmentos orientados hacia los ejes de calle. [edicion9.py](../edicion9.py) conserva el original, aplica los filtros de discrepancias y regenera geometría, metadatos y cajas envolventes. [Prueba de integridad](../pruebas/alturas9.py).
+
+Los 7.968 frentes candidatos de 4.714 edificios proceden de una selección espacial. El visor recrea elementos en las zonas cercanas y permite desactivarlos. Sus vanos, cerrajerías, escaparates, bordillos, ondas, sombras y reflejos son ambientación. Las simulaciones de vuelo y de paseo no representan itinerarios reales. Datos transformados de la Dirección General del Catastro, IGN/CNIG CC BY 4.0 scne.es y colaboradores de OpenStreetMap ODbL 1.0. [Créditos](creditos.md).
+
+## Edición histórica
+
+El [explorador](https://badajozistoria.vercel.app/?visita=historias) reúne trece fichas nuevas y trece paradas heredadas. Cada ficha nueva incluye texto, grado de evidencia, límite geográfico y enlace a publicación. Los puntos de lectura se relacionan por distancia plana con la referencia del cuerpo seleccionado, hasta 225 m. La asociación indica proximidad y no atribuye una biografía al inmueble.
+
+Las ocho eras enlazan cada escena con una lectura. Las tres primeras usan áreas sobre el relieve moderno. A partir de la cuarta se estudian, sucesivamente, el fuste de Espantaperros, la Puerta de Palmas, las trazas defensivas, el mercado y la ciudad contemporánea. Las curvas de nivel son actuales y se trazan cada 5 m en la vertical. Quedan sin restituir las plantas urbanas completas y los cambios históricos del cauce. Se mantiene la discontinuidad de 930 a 1022. El episodio de agosto de 1936 sigue sin desarrollar.
+
+| Código | Fuente, archivo o referencia | Estado y límite |
+|---|---|---|
+| H5 | Archivo Municipal de Badajoz, actas del callejero, signaturas pendientes. [M. Cuerpo Rocha, noviembre de 2023](https://manuelcuerporochacallesdebadajoz.blogspot.com/2023/11/). | Se consultó la publicación. Falta cotejar la cadena de Vasco Núñez con los acuerdos del Ayuntamiento. |
+| H7 | Lamare y Jones, edición de Fernando Valdés, Diputación de Badajoz, 2012. Archivo Diocesano, relación atribuida a Bances, signatura sin confirmar. | La ficha de 1812 se limita al plan y a la vanguardia del asalto. Quedan pendientes el cotejo del saqueo y la distinción de muertos, heridos y población presente. |
+| H57 | IGN/CNIG, PNOA, hoja 0775, [serie LIDA3](https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura). Ficheros LAZ por identificar. | Se leyó la descripción del producto y se obtuvo la malla MDSnE2,5 por WCS. El catálogo de descarga de la nube devolvió HTTP 503 en los nuevos intentos. Faltan teselas con fecha, clasificación y referencia vertical comprobadas. |
+| H73 | IGN/CNIG y Dirección General del Catastro, BU 06900, [tabla de partes](https://badajozistoria.vercel.app/data/casco.csv). | Faltan contraste de pendientes sobre el terreno, cobertura fuera de la ventana y resolución de las 12 discrepancias C9. |
+| H74 | Fachadas y pavimentos de San Juan, Moreno Zancudo, Menacho, Montesinos y Vasco Núñez. Ejes OSM identificados en el visor. | Faltan levantamientos a escala y series fotográficas con derechos de reproducción y fecha. No se asigna un negocio a una puerta recreada. |
+| H75 · D10-01 | [Ficha municipal de la Coraxa](https://www.aytobadajoz.es/es/ayto/monumentos/puerta-de-la-coraxa-o-de-la-traicion) y [Recorriendo la Alcazaba](https://turismo.aytobadajoz.es/wp-content/uploads/2020/05/Recorriendo-Alcazaba.pdf), pp. 22 y 30. Fernão Lopes, Crónica de D. João I, p. 345 según la guía. | Las dos fuentes municipales se consultaron. Diferencia entre lugar de la herida y captura en 1169. Se mantienen aparte 1396 y la tradición de 1652 en el Alpendiz. Pendiente cotejo directo de la edición de Lopes. |
+| H76 · D10-02 | Museo de la Ciudad, El viernes de Zallaqa. Diputación, Partido judicial de Badajoz. B. F. Reilly, Reconquista y repoblación de la Península, 2007, p. 172 según la bibliografía secundaria. | Fecha y resultado con apoyo institucional. Se separan las cifras de 60.000 y unos 2.500 efectivos. Falta cotejar la crónica, la edición de Reilly y la localización del campo de batalla. |
+
+Las referencias completas de las fichas y los enlaces de consulta se mantienen junto a los textos en [historias10.js](../web/historias10.js). No se han incorporado reproducciones de las fuentes históricas de acceso restringido ni datos personales de propietarios.

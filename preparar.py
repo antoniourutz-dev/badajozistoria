@@ -57,6 +57,8 @@ def preparar():
         if f.is_file():shutil.copyfile(f,out/f.name)
     shutil.copyfile(ROOT/'editorial'/'fases.json',out/'data'/'fases.json')
     adaptar_edicion_web(out)
+    from edicion9 import generar
+    generar(out)
     print(f'{len(rutas)} recursos comprobados y visor preparado en {out}',flush=True)
     return out
 if __name__=='__main__':

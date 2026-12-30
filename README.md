@@ -1,8 +1,16 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v8, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v10, en castellano.
 
-## Abrir la ciudad
+## Entrar en el visor
+
+[San Juan en tercera persona](https://badajozistoria.vercel.app/?calle=san-juan&persona=3) · [Avioneta](https://badajozistoria.vercel.app/?vuelo=avioneta) · [Globo](https://badajozistoria.vercel.app/?vuelo=globo) · [Cigüeña](https://badajozistoria.vercel.app/?vuelo=ciguena) · [Ocho eras](https://badajozistoria.vercel.app/?era=1) · [Historias](https://badajozistoria.vercel.app/?visita=historias)
+
+En **Explorar** puedes cambiar de modo de visita y elegir entre cinco calles. A pie, arrastra para orientar la cámara y usa las flechas o W A S D para moverte. En vuelo, gira con A y D, acelera con W y reduce con S. Usa E y Q para subir o bajar y la barra espaciadora para pausar. Los controles en pantalla también permiten pilotar. Las alturas indicadas durante el vuelo son distancias simuladas sobre la superficie de referencia.
+
+**8 eras** abre el selector de escenas y el acceso al libro. Prueba los parámetros `?era=1` a `?era=8`. En las siete primeras, el relieve y la referencia del río son actuales. Los puntos en las primeras tres señalan zonas de estudio. Las siguientes aíslan formas interpretadas. Los modelos de los visitantes son recursos de navegación contemporáneos.
+
+## Abrir la ciudad en local
 
 Con Python 3.9 o posterior, ejecuta desde la raíz del proyecto
 
@@ -27,10 +35,13 @@ El menú **Luz y visitas** incluye enlaces a tres visores de estudio.
 | / | Ciudad 3D, lector de ocho eras, historias y fuentes |
 | /atlas.html | Trece vistas y referencias de las tres hojas de reproducción restringida |
 | /casco.html | Estado de las alturas de 6.028 partes de edificios en el sector central |
+| /metodo.html | Criterios de alturas, 12 discrepancias y enlaces a la malla |
+| /data/casco.csv | 6.028 fichas de cálculo del sector central |
 | /paseo.html | Doce paradas ilustradas y comparación del Guadiana entre 1956–57 y PNOA MA |
 
 ## Datos y fuentes
 
+- [Registro de las ediciones 9 y 10](documentacion/registro-v10.md). Las 1.801 partes centrales con apoyo LiDAR incluyen sondeos y alturas derivadas. El recorte deja fuera zonas del casco.
 - [Registro de la v8](documentacion/registro-v8.md) y [antecedentes](documentacion/historial.md). Las discrepancias permanecen abiertas.
 - [Censo por edificio](documentacion/censo-por-edificio.csv), [consultas de edificios](documentacion/alturas-IGN.csv) y [consultas de muralla](documentacion/sondeos-muralla.csv). Para las tablas se utiliza UTF-8 y separador de punto y coma.
 - [Fases de estudio](editorial/fases.json). El esquema privado para seguimiento editorial es independiente del visor. La aplicación no incorpora secretos y no necesita conectarse a una base de datos. El script de carga genera ficheros SQL a partir de las tablas con `python3 editorial/exportar.py documentacion privado/importacion`. No ejecuta SQL ni modifica la base.
@@ -45,10 +56,13 @@ Para repetir los ensayos, utiliza un entorno con NumPy y Playwright para Python 
 ```sh
 python3 preparar.py
 python3 pruebas/geometria.py
+python3 pruebas/alturas9.py
 python3 pruebas/atlas.py
 python3 pruebas/recorrido.py
+python3 pruebas/casco9.py
+python3 pruebas/viajes10.py
 ```
 
 `fotogrametria/triangular.py` permite contrastar puntos con observaciones ya calibradas. [Protocolo y alcance](fotogrametria/README.md).
 
-El proyecto se distribuye para estudio. La publicación del repositorio no activa alojamiento web. La sección de 1936 permanece sin desarrollar.
+El proyecto se distribuye para estudio. Vercel genera la edición web desde la rama principal con `python3 preparar.py` y sirve `dist/`. La sección de 1936 permanece sin desarrollar.

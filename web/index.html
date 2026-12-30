@@ -342,12 +342,14 @@ dialog .x{float:right}#modalImg p{font-size:13px}
 @media(max-width:900px){#paseo7{bottom:auto;top:97px;left:10px;transform:none;padding:6px;font-size:12px}#atHere{max-width:190px;font-size:11px}}
 @media(max-width:580px){#tools7{top:68px}#caption{font-size:10px;padding:7px;max-width:calc(100% - 52px)}#rack{gap:3px}#rack button{width:30px;height:29px;font-size:16px}#n{font-size:14px}#small{font-size:10px}#osma{font-size:9px}#paseo7{top:88px}#sub{max-width:225px}}
 @media(max-width:370px){#tools7{gap:1px}#tools7 button{font-size:10px;padding:5px 6px}}
-</style><link rel="stylesheet" href="visita.css"><body><header><div class="brand"><svg viewBox="0 0 50 54" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="M16 19V5h4v3h4V5h3v3h4V5h4v14M7 39V19h5v4h5v-4h5v4h6v-4h5v4h5v-4h5v20M22 18v-4a3.5 3.5 0 0 1 7 0v4M20 39v-7a5 5 0 0 1 10 0v7M2 42q6-4 12 0t12 0 12 0 11 0M2 48q6-4 12 0t12 0 12 0 11 0"/></svg>Badajozistoria<i>El Guadiana en 3D</i></div><div class="finder"><input type="search" id="query" placeholder="Busca entre vías, puentes y lugares…" aria-label="Buscar una vía o un lugar" autocomplete="off"><div id="answers" hidden></div></div>
+</style><link rel="stylesheet" href="visita.css"><body><header><div class="brand"><svg viewBox="0 0 50 54" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="M16 19V5h4v3h4V5h3v3h4V5h4v14M7 39V19h5v4h5v-4h5v4h6v-4h5v4h5v-4h5v20M22 18v-4a3.5 3.5 0 0 1 7 0v4M20 39v-7a5 5 0 0 1 10 0v7M2 42q6-4 12 0t12 0 12 0 11 0M2 48q6-4 12 0t12 0 12 0 11 0"/></svg>Badajozistoria<i>El Guadiana en 3D</i></div><div class="finder"><input type="search" id="query" placeholder="Busca calles, personajes, batallas y lugares…" aria-label="Buscar una vía o un lugar" autocomplete="off"><div id="answers" hidden></div></div>
 <div class="row"><select id="jump" aria-label="Volar a otra zona"></select><button id="book">8 eras</button><button id="guide">Guía</button></div></header>
 <main><div class="land"><nav><div class="btns"><button id="orbit">Girar</button><button id="pan">Mover</button><button id="foot">A pie</button><button id="fly">Volar</button></div><div class="btns"><button id="ruta">Recorrido</button><button id="proof">Evidencia</button><button id="ortho">Ortofoto</button></div></nav>
 <section id="stage"><canvas id="v" tabindex="0" aria-label="Badajoz. Arrastra para girar, usa la rueda para acercar, y W, A, S, D para moverte."></canvas><div id="pins"></div>
 <div id="hud"><div id="caption"><strong id="era"></strong><span id="sub"></span><span id="atHere"></span></div><div id="small"><span id="estado"></span><span id="pos"></span><a id="osma" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a></div></div>
-<div id="tools7"><button onclick="estuario()">Río</button><button onclick="landing7()">Puerta</button><button onclick="go(5)">Plaza</button><button id="ldata" onclick="epoch(mode==='lidar'?'today':'lidar')">LiDAR</button><button id="ondas" title="Animar el agua en WebGL" onclick="liveRipples=!liveRipples;state();msg(liveRipples?'Ondas activas en vistas cercanas con WebGL 2':'Ondas en pausa')">Ondas</button></div><button id="luz8" type="button" aria-controls="panel8" aria-expanded="false">☼ Luz y visitas</button>
+<div id="tools7"><button onclick="estuario()">Río</button><button onclick="landing7()">Puerta</button><button onclick="go(5)">Plaza</button><button id="ldata" onclick="epoch(mode==='lidar'?'today':'lidar')">LiDAR</button><button id="ondas" title="Animar el agua" onclick="liveRipples=!liveRipples;state();msg(liveRipples?'Ondas activas en vistas cercanas':'Ondas en pausa')">Ondas</button></div><button id="luz8" type="button" aria-controls="panel8" aria-expanded="false">☼ Luz y visitas</button>
+<button type="button" id="menu10" onclick="menu10(0)">Explorar</button>
+<div id="mandos10" hidden><span id="vehiculo10"></span><span id="aire10"><button aria-label="Descender" data-altura="-20">−</button> <button aria-label="Ascender" data-altura="20">+</button> <button onclick="pausar10()" id="pausa10">Pausa</button></span><button id="persona10" hidden>Paseo automático</button> <button aria-label="Terminar visita" onclick="salir10()">Salir</button></div>
 <span id="pieza8" hidden></span>
 <div id="panel8" hidden>
 <div class="row"><b>Badajoz a las <span id="hora8">16:30</span></b><button class="cerrar8" aria-label="Cerrar controles" id="fin8">×</button></div>
@@ -356,7 +358,7 @@ dialog .x{float:right}#modalImg p{font-size:13px}
 <select id="dia8" aria-label="Estación"><option value="110">Primavera</option><option value="172">Verano</option><option value="288">Otoño</option><option value="355">Invierno</option></select>
 <div class="row"><button id="play8" aria-pressed="false">Ciclo</button><button id="vida8" aria-pressed="false">Tráfico y brisa</button><button onclick="puente(3,1);$('fin8').click()">Puente Real</button></div>
 <p>Luz orientativa y tráfico recreado en tres puentes modernos. Sin datos en directo. Usa «Ondas» para animar el agua.</p>
-<div class="ruta8"><button class="principal8" data-tema="0">Espantaperros</button><button data-tema="1">La Galera</button><button data-tema="2">Puerta de Palmas</button><button data-tema="3">Casas Coloradas</button></div>
+<div class="row"><button class="principal8" onclick="ir9(0)">Pasear por el casco</button><button id="ambiente9" onclick="alternar9()">Ocultar recreación</button></div><div class="ruta8"><button class="principal8" data-tema="0">Espantaperros</button><button data-tema="1">La Galera</button><button data-tema="2">Puerta de Palmas</button><button data-tema="3">Casas Coloradas</button></div>
 <p><button onclick="$('fin8').click();seccion8()">Corte de la torre</button> <button onclick="$('fin8').click();reveal();captura8()">Fotogrametría</button></p>
 </div>
 <div hidden id="seccion8"><div class="row"><b>Sección</b><button id="salir8">Volver</button></div><label>Girar el corte<input id="girar8" type="range" min="-1.1" max="1.1" step=".01" value=".26"></label><p>Interior interpretado · ATARAL D313_34, 44 y 46</p></div>
@@ -366,12 +368,13 @@ dialog .x{float:right}#modalImg p{font-size:13px}
 <footer><div class="row"><span class="k">Viajar en el tiempo</span><button id="compare">1956–57 ↔ Hoy</button><button id="legacy" hidden>Huellas compatibles</button><button id="atlas">Fuentes</button></div><div id="strip"></div></footer></div>
 <aside><div id="tabs"><button id="walks">Historias</button><button id="landmarks">Lugares</button><button id="data">Ficha 3D</button></div><div id="paper"></div></aside></main>
 <dialog id="readbook"><div class="row">Badajozistoria · Ocho eras<button onclick="this.closest('dialog').close()">Volver a la ciudad ×</button></div><iframe title="Badajoz en ocho eras"></iframe></dialog>
-<dialog id="guidebox"><button class="x" onclick="this.closest('dialog').close()">Cerrar ×</button><small>Versión de investigación · v8</small><h2>Una ciudad para recorrer</h2><p><label><input id="stone7" type="checkbox" checked onchange="animate()"> Murallas interpretativas</label> · Las trazas seleccionadas siguen la cartografía de OpenStreetMap. Las alturas de los lienzos son una hipótesis de paisaje. Quedan por medir puertas, coronaciones y cambios de rasante. <button onclick="this.closest('dialog').close();wallNotes()">Ver controles</button></p><p>Elige «Río» para volar a los cuatro puentes. «Recorrido» los enlaza con la puerta y la plaza. «A pie» se sitúa en el tablero cuando el centro de la vista cae sobre un puente. Las alturas de paso, anchos de vías sin medida, árboles y bancos son aproximados. En el tablero puedes iniciar un paseo automático hacia la ciudad. Gira la vista con el ratón o el dedo. Al usar las flechas recuperas el control. La detección del borde del agua es orientativa. Los reflejos y las ondas en WebGL 2 son efectos visuales, sin simulación hidráulica. En WebGPU se usa una superficie sencilla.</p><div class="row"><button onclick="this.closest('dialog').close();startRoute()">Vuelo del casco</button><button onclick="this.closest('dialog').close();rutaRio()">Ruta del río</button></div>
+<dialog id="explora10" aria-labelledby="nombre10"><button class="x10" aria-label="Cerrar explorador" onclick="cerrarMenu10()">×</button><h2 id="nombre10">Recorrer Badajoz</h2><div id="pestanias10"><button onclick="tema10(0)">Volar y andar</button><button onclick="tema10(1)">8 eras en 3D</button><button onclick="tema10(2)">Historias</button></div><div id="vistas10"></div></dialog>
+<dialog id="guidebox"><button class="x" onclick="this.closest('dialog').close()">Cerrar ×</button><small>Versión de investigación · v10</small><h2>Una ciudad para recorrer</h2><p><label><input id="stone7" type="checkbox" checked onchange="animate()"> Murallas interpretativas</label> · Las trazas seleccionadas siguen la cartografía de OpenStreetMap. Las alturas de los lienzos son una hipótesis de paisaje. Quedan por medir puertas, coronaciones y cambios de rasante. <button onclick="this.closest('dialog').close();wallNotes()">Ver controles</button></p><p>Elige «Río» para volar a los cuatro puentes. «Recorrido» los enlaza con la puerta y la plaza. «A pie» se sitúa en el tablero cuando el centro de la vista cae sobre un puente. Las alturas de paso, anchos de vías sin medida, árboles y bancos son aproximados. En el tablero puedes iniciar un paseo automático hacia la ciudad. Gira la vista con el ratón o el dedo. Al usar las flechas recuperas el control. La detección del borde del agua es orientativa. Los reflejos y las ondas en WebGL 2 son efectos visuales, sin simulación hidráulica. En WebGPU se usa una superficie sencilla.</p><div class="row"><button onclick="this.closest('dialog').close();startRoute()">Vuelo del casco</button><button onclick="this.closest('dialog').close();rutaRio()">Ruta del río</button></div>
 <p>«Volar» abre la panorámica. Arrastra para orbitar y usa «Mover», Mayús o el botón derecho para desplazarte. La rueda, la pinza y los botones + y − varían la distancia. «A pie» sitúa los ojos a unos 1,74 m del terreno. Usa W, A, S, D, las flechas o los botones de pantalla. El visor intenta situarte en suelo libre y evita atravesar las paredes cargadas. Puede haber pasos bloqueados u obstáculos ausentes. Evita usarlo para planificar un trayecto real.</p><label><input id="walls" type="checkbox" checked> Evitar muros durante el paseo</label><p><label><input id="roofs" type="checkbox" checked onchange="animate()"> Proyectar la ortofoto del PNOA sobre las cubiertas actuales disponibles</label></p><p>La imagen se proyecta en vertical sobre superficies planas. Puede arrastrar sombras, vegetación o desplazamientos del tejado. En «Evidencia» se oculta la fotografía de las cubiertas.</p>
-<p>Pulsa una cubierta para ver sus datos. El modo de evidencia distingue medidas publicadas, muestras puntuales del IGN y alturas por número de plantas. En el sector de la plaza se han dibujado soportales, vanos, decoración, pavimento, cubiertas y detalles interpretativos. No hay un levantamiento exacto de cada hueco.</p>
+<p>Pulsa una cubierta para ver sus datos. El modo de evidencia distingue casos singulares, malla de edificación, sondeos del IGN y alturas por plantas. En el sector de la plaza se han dibujado soportales, vanos, decoración, pavimento, cubiertas y detalles interpretativos. No hay un levantamiento exacto de cada hueco.</p>
 <p>Los botones del tiempo conservan la cámara. Desde el suelo se ve mejor el cambio de época al elevarse. La cobertura de cada plano o vuelo está limitada. Fuera de la imagen se muestra únicamente el terreno actual. La opción de huellas usa cuerpos actuales cuyo edificio tiene año catastral entre 1901 y el último año de la campaña. Puede haber cambios de forma, reformas o errores de fecha. Quedan fuera las construcciones desaparecidas, salvo el mercado modelado aparte en los vuelos de 1945–46 y 1956–57.</p>
 <p>En 875 y siglo XI verás el relieve de hoy con referencias de lectura. El trazado antiguo del río y el perímetro de cada asentamiento siguen sin verificarse. En 1824 y 1873 el error de los controles es de decenas de metros. Consulta «Fuentes» en cada vista.</p>
-<p>El terreno se apoya en los modelos digitales del IGN. La altura de una cubierta se aproxima con una muestra LiDAR seleccionada o con 3,10 m por planta. Las ventanas repetidas, los colores y los tejados del caserío genérico son esquemáticos. No acreditan la distribución de una fachada. Cotas en metros, ETRS89 / UTM 29 N. Fechas y nombres de las vías actuales son orientativos.</p>
+<p>El terreno se apoya en los modelos digitales del IGN. Las alturas ordinarias usan el modelo de edificación del IGN, un sondeo puntual o 3,10 m por planta. <a href="metodo.html" target="_blank" rel="noopener">Consultar criterios y discrepancias</a>. Las ventanas repetidas, los colores y los tejados del caserío genérico son esquemáticos. No acreditan la distribución de una fachada. Cotas en metros, ETRS89 / UTM 29 N. Fechas y nombres de las vías actuales son orientativos.</p>
 <p>© <a class="link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap y colaboradores · ODbL 1.0 ↗</a> · Cauces, vías y mobiliario. Base derivada en ribera.json. Los anchos de calle sin medida y los árboles adicionales se interpretan. <a class="link" target="_blank" rel="noopener" href="https://pnoa.ign.es/pnoa-lidar/mapa-lidar">PNOA · Mapa LiDAR ↗</a> · IGN, CC BY 4.0 scne.es.</p><details><summary>Procedencias y derechos</summary><p>Datos derivados de la Dirección General del Catastro, INSPIRE, Badajoz 06900. IGN / CNIG · PNOA MA, series históricas indicadas en sus fichas, MDT05, MDT25 y Mapa LiDAR de la primera cobertura, CC BY 4.0 scne.es. Reproyección, recorte, muestreo y modelado propios. Vuelo 1945–46, CICTEX, Junta de Extremadura, CC BY 4.0. Las fichas de cada época identifican las fuentes originales.</p><a class="link" target="_blank" rel="noopener" href="https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/06/06900-BADAJOZ/A.ES.SDGC.BU.06900.zip">Catastro · Cuerpos y edificios ↗</a><a class="link" target="_blank" rel="noopener" href="https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/06/06900-BADAJOZ/A.ES.SDGC.AD.06900.zip">Catastro · Direcciones ↗</a><a class="link" target="_blank" rel="noopener" href="https://wmts-mapa-lidar.idee.es/lidar?REQUEST=GetCapabilities&amp;SERVICE=WMTS">Modelo de superficies LiDAR · IGN ↗</a><a class="link" target="_blank" rel="noopener" href="https://servicios.idee.es/wcs-inspire/mdt?SERVICE=WCS&amp;VERSION=2.0.1&amp;REQUEST=GetCoverage&amp;COVERAGEID=Elevacion25830_5&amp;SUBSET=x(146755,164035)&amp;SUBSET=y(4304040,4317500)&amp;FORMAT=image/tiff">Relieve urbano · MDT05 ↗</a><a class="link" target="_blank" rel="noopener" href="https://servicios.idee.es/wcs-inspire/mdt?SERVICE=WCS&amp;VERSION=2.0.1&amp;REQUEST=GetCoverage&amp;COVERAGEID=Elevacion25830_25&amp;SUBSET=x(134400,196650)&amp;SUBSET=y(4269800,4347350)&amp;FORMAT=image/tiff">Relieve general · MDT25 ↗</a><a class="link" target="_blank" rel="noopener" href="https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=OI.OrthoimageCoverage&amp;STYLES=&amp;CRS=EPSG:25829&amp;BBOX=657468,4266820,714812,4340548&amp;WIDTH=3136&amp;HEIGHT=4032&amp;FORMAT=image/jpeg">PNOA · Ámbito general ↗</a><a class="link" target="_blank" rel="noopener" href="https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=OI.OrthoimageCoverage&amp;STYLES=&amp;CRS=EPSG:25829&amp;BBOX=667708,4299076,684092,4311364&amp;WIDTH=4096&amp;HEIGHT=3072&amp;FORMAT=image/jpeg">PNOA · Ciudad ↗</a><a class="link" target="_blank" rel="noopener" href="https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=OI.OrthoimageCoverage&amp;STYLES=&amp;CRS=EPSG:25829&amp;BBOX=676084,4305404,676468,4305724&amp;WIDTH=1536&amp;HEIGHT=1280&amp;FORMAT=image/jpeg">PNOA · Sector piloto ↗</a><a class="link" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">Licencia CC BY 4.0 ↗</a><a class="link" target="_blank" rel="noopener" href="https://www.ataral.es/inventario.php?id=torre-albarrana-de-espantaperros">ATARAL · Torre de Espantaperros ↗</a><a class="link" target="_blank" rel="noopener" href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-875">Mercado · BOE ↗</a><p>Modelado propio de Espantaperros. Levantamientos de A. Martínez Rubio. A. Almagro (dir.), ATARAL, Real Academia de Bellas Artes de San Fernando. En la ficha se conservan las divergencias. Fotos DD 49 y DD 50 de Diego Delso, delso.photo, CC BY-SA 4.0. Fachada exterior de Zarateman, CC0. El capítulo de leyendas conserva sus variantes.</p></details><details><summary>Programa y licencia</summary><pre style="font:12px monospace;white-space:pre-wrap">The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -418,7 +421,7 @@ let scene=new T.Scene(),camera,viewer,ray=new T.Raycaster(),basebg,frame=0,camW=
 let cv=document.getElementById('v');const $=i=>document.getElementById(i),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),stageBox=$('stage'),V=(x,y,z)=>new T.Vector3(x,y,z),dec=new TextDecoder(),YY=new Map();
 const pageParams=new URLSearchParams(location.search),standalone=!!$('paquete'),boot=performance.now();
 let X=2403,Z=1215,Y=4.4,yaw=-1.38,pitch=.29,dist=83,mode='today',turn='girar',walk=false,ev=false,legacy=false,labels=true,ped=0,story=5,deck='paseo',panels=true,hi=false,specialSel=null,facing='',aim=null;
-const now=()=>mode==='today',early=()=>mode==='875'||mode==='XI',marketOn=()=>mode==='mercado'||mode==='b'||mode==='a',curEra=()=>L[mode]||{},allowedEra=()=>['mtn','a','b','nac','inter','olive','past','p22'].includes(mode);
+const now=()=>mode==='today',early=()=>mode==='875'||mode==='XI'||/^e[0-6]$/.test(mode),marketOn=()=>mode==='mercado'||mode==='b'||mode==='a',curEra=()=>L[mode]||{},allowedEra=()=>['mtn','a','b','nac','inter','olive','past','p22'].includes(mode);
 const modes=['875','XI','da','ed','mtn','a','b','nac','olive','past','p22','today'];
 const yrs={mtn:1941,a:1946,b:1957,nac:1986,inter:1986,olive:1998,past:2005,p22:2022};
 const years=()=>now()?9999:allowedEra()&&legacy?yrs[mode]:0;
@@ -500,7 +503,7 @@ function switchFloor(){
  let inside=X>=0&&X<=4096&&Z>=0&&Z<=3072;
  $('lift').hidden=today||(!walk&&dist>=550&&(!early()||Math.hypot(X-2370,Z-1100)<1750)&&inside);
  if(m==='lidar')$('sub').textContent='Edificación y vegetación · primera cobertura';else if(!today&&!early()&&!inside&&!(L[m]?.wide&&X>=-6144&&X<=10240&&Z>=-4608&&Z<=7680)){$('sub').textContent='Fuera del documento · relieve actual'}
- else $('sub').textContent=(early()?'Relieve contemporáneo · sectores de lectura':!today?(legacy&&allowedEra()?'Hipótesis por antigüedad catastral':'Documento sobre el relieve de hoy'):ev?'Azul · cotas    Verde · muestra LiDAR    Ocre · estimación':mode==='foto'?'PNOA MA · sin edificios':'Alturas mixtas · maqueta interpretativa');
+ else $('sub').textContent=(early()?'Relieve contemporáneo · sectores de lectura':!today?(legacy&&allowedEra()?'Hipótesis por antigüedad catastral':'Documento sobre el relieve de hoy'):ev?'Azul · singular   Verde · malla   Cian · sondeo   Ocre · plantas':mode==='foto'?'PNOA MA · sin edificios':'Alturas mixtas · maqueta interpretativa');
  for(let [k,obj] of YY){if(YY.size>5&&obj.map&&performance.now()-obj.last>1000&&!terrain.concat(Object.values(extraSheets)).some(t=>t.visible&&t.material.map===obj.map)){obj.map.dispose();YY.delete(k)}}
 }
 let wintex;
@@ -528,7 +531,7 @@ function parseGlb(bytes,node){
  const p=arr(0,Float32Array),color=arr(1,Uint8Array),fid=arr(2,Float32Array),ind=arr(3,Uint32Array),tab=a.extensions.EXT_structural_metadata.propertyTables[0];
  let fields=Object.fromEntries(Object.entries(tab.properties).map(([k,v])=>[k,arr(v.values,Int32Array)]));
  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(p,3));geo.setAttribute('color',new T.BufferAttribute(color.slice(),4,true));geo.setIndex(new T.BufferAttribute(ind,1));
- windowsUV(geo,p,ind,fid,fields);let mat=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,map:wintex});let obj=new T.Mesh(geo,mat);
+ geo.computeVertexNormals();windowsUV(geo,p,ind,fid,fields);let mat=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,map:wintex});let obj=new T.Mesh(geo,mat);
  obj.userData={node,fields,fid,color,ind,wall:mat};obj.frustumCulled=true;scene.add(obj);return obj
 }
 function mapRoofs(o,slab){
@@ -539,7 +542,7 @@ function mapRoofs(o,slab){
  let ii=new Uint32Array(index.length),left=0,right=index.length;
  for(let j=0;j<index.length;j+=3){
  let i0=index[j]*3,i1=index[j+1]*3,i2=index[j+2]*3;
- if(p[i0+1]===p[i1+1]&&p[i0+1]===p[i2+1]&&p[i0]>=a&&p[i0]<a+w&&p[i0+2]>=b&&p[i0+2]<b+h&&p[i1]>=a&&p[i1]<a+w&&p[i1+2]>=b&&p[i1+2]<b+h&&p[i2]>=a&&p[i2]<a+w&&p[i2+2]>=b&&p[i2+2]<b+h){
+ if(Math.abs((p[i1]-p[i0])*(p[i2+2]-p[i0+2])-(p[i1+2]-p[i0+2])*(p[i2]-p[i0]))>.00001&&p[i0]>=a&&p[i0]<a+w&&p[i0+2]>=b&&p[i0+2]<b+h&&p[i1]>=a&&p[i1]<a+w&&p[i1+2]>=b&&p[i1+2]<b+h&&p[i2]>=a&&p[i2]<a+w&&p[i2+2]>=b&&p[i2+2]<b+h){
  right-=3;
  for(let k=0;k<3;k++){
  const v=index[j+k];ii[right+k]=v;uv[2*v]=(p[3*v]-a)/w;uv[2*v+1]=1-(p[3*v+2]-b)/h}
@@ -568,7 +571,7 @@ function updatePiece(o){
  if(ev||!now()){
  for(let j=0;j<t.fid.length;j++){
  let q=t.fid[j],a=f.metodo[q],i=j*4,k=.36+t.color[i]*.00265;
- let rgb=!now()?[101,151,165]:a===1?[45,188,144]:a===2||a===4?[69,145,213]:[221,159,93];
+ let rgb=!now()?[101,151,165]:a===6?[45,188,144]:a===1?[54,200,222]:a>1?[69,145,213]:[221,159,93];
  for(let l=0;l<3;l++)vv[i+l]=rgb[l]*k}
   }else {
  for(let j=0;j<t.fid.length;j++){
@@ -610,11 +613,11 @@ function flash(o,f){
  clearFlash();const d=o.userData,a=d.ind,p=o.geometry.attributes.position.array;let v=[];
  for(let j=0;j<a.length;j+=3){if(d.fid[a[j]]!=f)continue;for(let i=0;i<3;i++){let k=a[j+i]*3;v.push(p[k],p[k+1]+.06,p[k+2])}}
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));
- markSel=new T.Mesh(g,new T.MeshBasicMaterial({color:'#ffbb46',transparent:true,opacity:.73,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));scene.add(markSel);animate()
+ g.computeVertexNormals();markSel=new T.Mesh(g,new T.MeshBasicMaterial({color:'#ffbb46',transparent:true,opacity:.73,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));scene.add(markSel);animate()
 }
 let lightHour=.52,lastDraw=0,slowFrames=0,lastPaint=0,lastPx=0,lastShadow='',glowTimer=0,fastMove=false;
 function speedControl(t){
- const moving=ride||autoKeys.size||pointers.size||passage;
+ const moving=ride||bz9.auto||visita10.tipo&&!visita10.pausa&&visita10.tipo!=='persona'||autoKeys.size||pointers.size||passage;
  if(moving&&lastPaint&&t-lastPaint>47)slowFrames=Math.min(5,slowFrames+1);
  if(!moving)slowFrames=0;
  fastMove=!!(moving&&slowFrames>1);
@@ -624,13 +627,13 @@ function speedControl(t){
  lastPaint=t
 }
 function draw(t){
- frame=0;if(!readyView)return;if(v8.corte){perfil8();return}speedControl(t);let h=ground7(X,Z);
+ frame=0;if(!readyView)return;if(v8.corte){perfil8();return}avanzar10(t);speedControl(t);let h=ground7(X,Z);
  const co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  let td=Math.hypot(2400-X,1204-Z);hi=dist<1550&&td<2150;
  let eye=walk?(onSquare(X,Z)?197.58:h+1.74):h+Y+dist*sp;
  if(walk){camera.position.set(X,eye,Z);camera.lookAt(X-si*cp,eye-sp,Z-co*cp)}
  else{camera.position.set(X+dist*cp*si,eye,Z+dist*cp*co);camera.lookAt(X,h+Y,Z)}
- camera.near=walk?.07:Math.max(.16,dist*.0025);camera.far=Math.max(4600,dist*5.2);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+ camara10(h,eye,t);camera.near=visita10.tipo?.06:walk?.07:Math.max(.16,dist*.0025);camera.far=Math.max(4600,dist*5.2);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  scene.fog.density=1.10/(dist*3.52+(walk?740:610));let w=now()&&hi;
  MON.visible=GAL.visible=PLA.visible=w;MER.visible=hi&&marketOn();if(air)air.visible=hi&&now();
  let sx=Math.round(X/68)*68,sz=Math.round(Z/68)*68;let sh=H(sx,sz)+3;
@@ -640,14 +643,14 @@ function draw(t){
  if(lastShadow!==k){sun.shadow.needsUpdate=true;lastShadow=k}}
  
  sun.castShadow=!fastMove&&dist<395&&(now()||marketOn());if(!sun.castShadow)lastShadow='';switchFloor();selectTiles();
- update7();mundo8(t);try{mirror7(t);viewer.render(scene,camera)}catch(e){if(api==='WebGPU'){restoreGL();return}throw e}rendered++;lastDraw=performance.now();
+ update7();mundo8(t);escena9(t);mostrarEra10();try{mirror7(t);viewer.render(scene,camera)}catch(e){if(api==='WebGPU'){restoreGL();return}throw e}rendered++;lastDraw=performance.now();
  if(!once&&active.some(n=>n.o.visible)){once=true;window.arranque=lastDraw-boot}
  $('estado').textContent=failed.length?'Fallos de lectura · '+failed.length:(inflight+queue.length+loadnum>0?'Cargando…':'')+' '+(years()?active.filter(n=>n.o.visible).length+' teselas · ':'')+api;
  $('pos').textContent=Math.round(673852+X)+' E  '+Math.round(4306756-Z)+' N · '+(walk?'A pie':(dist>=1000?(dist/1000).toFixed(1)+' km':Math.round(dist)+' m')+' de cámara');
  $('n').style.transform='rotate('+yaw+'rad)';drawPins();if(typeof tourStep==='function')tourStep(t);wayfinding(t)
  let top=$('caption').offsetTop+$('caption').offsetHeight+10;
  if($('caption').offsetParent!==stageBox)top=$('caption').getBoundingClientRect().bottom-stageBox.getBoundingClientRect().top+8;
- $('luz8').style.top=top+'px';$('pieza8').style.top=(top+40)+'px';
+ $('menu10').style.top=top+'px';$('menu10').style.left=($('luz8').offsetLeft+$('luz8').offsetWidth+5)+'px'; $('luz8').style.top=top+'px';$('pieza8').style.top=(top+40)+'px';
 }
 function resize(){camW=stageBox.clientWidth;camH=stageBox.clientHeight;if(!viewer||!camera)return;viewer.setSize(camW,camH,false);camera.aspect=camW/camH;camera.updateProjectionMatrix();animate()}
 let fallbackUsed=false;
@@ -681,7 +684,7 @@ async function init(){
  terrain=[drape(-16384,-33792,57344,73728,224,288,-1.7),drape(-6144,-4608,16384,12288,384,288,-.65),drape(0,0,4096,3072,512,384,-.12),drape(2232,1032,384,320,96,80,.035)];
  for(let [tile,n,x,z] of closer)terrain.push(drape(x-640,z-640,1280,1280,96,96,.046,tile));
  MON=compact(towerModel());MER=compact(marketModel());PLA=compact(plaza());GAL=compact(galera());air=compact(patio());
- await setupRiver();await preparar8();readyView=true;resize();new ResizeObserver(resize).observe(stageBox);$('carga').hidden=true;animate();
+ await Promise.all([setupRiver(),datos9(),json('destinos.json').then(d=>bz9.destinos=d)]);await preparar8();readyView=true;resize();new ResizeObserver(resize).observe(stageBox);$('carga').hidden=true;animate();
 }
 const pi=Math.PI,group=p=>{const a=new T.Group();p.add(a);return a},mat=(color,opts={})=>new T.MeshStandardMaterial({color,roughness:.93,...opts});
 function mesh(p,geo,m,x=0,y=0,z=0){const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=a.receiveShadow=true;p.add(a);return a}
@@ -703,7 +706,7 @@ function arch(p,m,x,y,z,w,h,d,ow,oh,solid=false){
  const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:12});
  const o=mesh(p,g,m,x,y,z-d/2);return o
 }
-function towerModel(){
+function towerModel(soloFuste=false){
  const root=group(scene);root.position.set(2455.5,H(2455.5,1212),1212);root.rotation.y=.112;
  let lime=surf('#d8ad77',64,true);lime.repeat.set(5,3);
  let adobe=mat(0xffffff,{map:lime}),sand=mat('#d7af7e'),edge=mat('#eac897'),dark=mat('#4b382b'),iron=mat('#353d38'),brick=mat('#c57c52'),bricktx=surf('#b26341',16,false);bricktx.repeat.set(.3,.3);
@@ -727,6 +730,7 @@ function towerModel(){
  for(let j of [-1,1]){
  block(root,sand,j*1.16,14.95,-17,.45,.9,24.1);
  for(let i=0;i<14;i++)block(root,sand,j*1.16,15.76,-5.7-i*1.73,.46,.74,.98)}
+ if(soloFuste)return root;
  block(root,brick,0,22.56,0,3.54,2.64,3.54);
  for(let i=0;i<4;i++){let g=group(root);g.rotation.y=i*pi/2;
  for(let x of [-.65,.65]){
@@ -1047,7 +1051,7 @@ function bridge7(br){
  let r=(i+1)/16,f=side>0?116:132;
  linkBar(p,[x+side*2.04,y+58+r*11,0],[x+side*(14+r*(f-14)),y+.34,0],chalk7,.11,6)}
  }}
- return projectBlocks(p)
+ puente9(p,br,beam);return projectBlocks(p)
 }
 
 
@@ -1110,7 +1114,7 @@ function makeSky7(){
 }
 let mirrorTex,mirrorCam,riverUniform,restWater,riverTick=0,riverCheck='',liveRipples=false,waterFaces;
 function flowMat(){
- if(api==='WebGPU'||typeof T.ShaderMaterial==='undefined')return new T.MeshStandardMaterial({color:'#3c8279',roughness:.36,metalness:.09,side:T.DoubleSide});
+ if(api==='WebGPU'||typeof T.ShaderMaterial==='undefined')return agua9();
  if(!mirrorTex){mirrorTex=new T.WebGLRenderTarget(602,352,{type:T.UnsignedByteType});mirrorCam=camera.clone()}
  riverUniform={mirror:{value:mirrorTex.texture},clock:{value:0},screen:{value:new T.Vector2(100,100)},amt:{value:0},tint:{value:0}};
  return new T.ShaderMaterial({side:T.DoubleSide,uniforms:riverUniform,vertexShader:
@@ -1240,23 +1244,29 @@ function pave7(model){
  for(let j=1;j<points.length;j++){
  let [x,z]=points[j-1],[x1,z1]=points[j],len=Math.hypot(x1-x,z1-z);
  if(len<.2)continue;
- let count=Math.ceil(len/5.5),vx=(x1-x)/len,vz=(z1-z)/len,wx=-vz,wz=vx;
+ let count=Math.ceil(len/2.5),vx=(x1-x)/len,vz=(z1-z)/len,wx=-vz,wz=vx;
  for(let i=0;i<count;i++){
  let a=len*i/count,b=len*(i+1)/count,px=x+vx*(a+b)*.5,pz=z+vz*(a+b)*.5;
  if(isWater(px,pz)||onSquare(px,pz,4)||atCross(px,pz,.5))continue;
  let key=Math.floor(px/300)+'_'+Math.floor(pz/300);
  let sec=sectors.get(key);if(!sec){sec={p:[],c:[],uv:[],x:px,z:pz};sectors.set(key,sec)}
  function strip(l,r,color,level,aa,bb){
- let y=baseColors[color],way=kind===2?.8:.27;
+ let y=baseColors[color],way=kind===2?.25:.145;
  for(let [s,t] of [[aa,l],[aa,r],[bb,l],[bb,l],[aa,r],[bb,r]]){
  let u=x+vx*s+wx*t,w=z+vz*s+wz*t;
- sec.p.push(u,H(u,w)+level,w);sec.c.push(y.r,y.g,y.b);sec.uv.push(t*way,s*way)}
+ sec.p.push(u,H(u,w)+level,w);sec.c.push(y.r*1.11,y.g*1.16,y.b*1.2);sec.uv.push(t*way,s*way)}
  }
  let half=width*.5;
- strip(-half,half,kind,.035+kind*.009,a-.19,b+.19);
+ strip(-half,half,kind,.128+kind*.009,a-.19,b+.19);
+ if(kind==2||kind==1){
+ for(let side of [-1,1]){
+ let t=side*(half-.19);
+ strip(t-.12,t+.12,1,.177,a-.1,b+.1);
+ strip(t-.028,t+.028,0,.195,a-.11,b+.11)}
+ }
  if(kind<2&&width>3.9){
- strip(-half-.71,-half,5,.13,a-.08,b+.08);strip(half,half+.71,5,.13,a-.08,b+.08);
- if(kind===0&&width>=6&&i%2===0)strip(-.075,.075,6,.067,a,a+(b-a)*.69)}
+ strip(-half-.83,-half,5,.228,a-.08,b+.08);strip(half,half+.83,5,.228,a-.08,b+.08);
+ if(kind===0&&width>=6&&i%2===0)strip(-.075,.075,6,.169,a,a+(b-a)*.69)}
  km+=b-a;drawn++
  }}}
  let mt=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
@@ -1268,6 +1278,7 @@ function pave7(model){
 }
 let placeTarget=-1,extraSheets={},fort7;
 function buildCerco(fo){
+ visita10.segmentos=fo.segs;
  let p=group(scene);const ocre=mat('#b29978'),top=mat('#c5a77e');
  for(let row of fo.segs){
  let [x,z,x1,z1,y,y1,width,kind]=row;
@@ -1291,7 +1302,7 @@ function buildCerco(fo){
 async function setupRiver(){
  const [model,patches,fo]=await Promise.all([json('ribera.json'),json('verde.json'),json('cerco.json')]);
  stone7=mat('#faf5ec',{map:roadTex(1)});road7=mat('#aeadac',{map:roadTex(0)});tile7=mat('#fffef6',{map:roadTex(2)});grit7=mat('#afa598',{map:roadTex(2)});
- makeSky7();makeWater7(model);planks=crossDefs.map(bridge7);castillito=gate7();plant7(model,patches);pave7(model);buildCerco(fo);indexWays(model)
+ makeSky7();makeWater7(model);planks=crossDefs.map(bridge7);castillito=gate7();plant7(model,patches);pave7(model);buildCerco(fo);indexWays(model);arrancar9(model);sombra9()
 }
 function update7(){
  let on=now(),seen=on&&dist<10800;
@@ -1335,7 +1346,7 @@ function ribNav(id){
 }
 function bridgePanel(id){
  let br=crossDefs[id],[title,a,b,c,n,src7,web,short]=cruces7[id];
- read('<small>El Guadiana · '+br.name+'</small><h1>'+title+'</h1>'+ribNav(id)+'<div class="row"><button class="solid" onclick="puente('+id+',1)">'+(id===0?'Cruzar a pie':'En el tablero')+'</button><button onclick="puente('+id+',2)">De perfil</button><button onclick="puente('+id+',3)">Cenital</button></div>'+(id===0?'<div class="row"><button onclick="go(10)">Puerta de Palmas</button><button onclick="go(7)">La Dama Blanca</button></div>':'')+'<p class="note">'+short+'. Recreación actual. Las texturas, la vegetación y el mobiliario son orientativos.</p><div class="story"><p>'+a+'</p><p>'+b+'</p><p>'+c+'</p></div><div class="fact"><small>Ficha de evidencia</small><p>'+n+'</p><p>El tablero permite explorar el modelo. No indica el itinerario autorizado en la vía pública.</p>'+href('Ayuntamiento · '+br.name,ciudadAyto+web)+href('Cruz Sagredo y López García · IPEX, 2018, '+src7,ipex7)+(id===0?href('A. González Rodríguez · Badajoz cara al Guadiana, pp. 236–247',monografia):'')+href('IGN · Ortofoto',"https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:25829&BBOX=673852,4303684,677948,4306756&WIDTH=4096&HEIGHT=3072&FORMAT=image/jpeg")+href('Cartografía de OpenStreetMap · ODbL','https://www.openstreetmap.org/copyright')+'</div>','walks')
+ read('<small>El Guadiana · '+br.name+'</small><h1>'+title+'</h1>'+ribNav(id)+'<div class="row"><button class="solid" onclick="puente('+id+',1)">'+(id===0?'Cruzar a pie':'En el tablero')+'</button><button onclick="puente('+id+',2)">De perfil</button><button onclick="puente('+id+',3)">Cenital</button></div>'+(id===0?'<div class="row"><button class="solid" onclick="ir9(0)">Pasear por el casco</button><button onclick="go(10)">Puerta de Palmas</button><button onclick="go(7)">La Dama Blanca</button><button onclick="relato10(5)">La Sirena Negra</button></div>':'')+'<p class="note">'+short+'. Recreación actual. Las texturas, la vegetación y el mobiliario son orientativos.</p><div class="story"><p>'+a+'</p><p>'+b+'</p><p>'+c+'</p></div><div class="fact"><small>Ficha de evidencia</small><p>'+n+'</p><p>El tablero permite explorar el modelo. No indica el itinerario autorizado en la vía pública.</p>'+href('Ayuntamiento · '+br.name,ciudadAyto+web)+href('Cruz Sagredo y López García · IPEX, 2018, '+src7,ipex7)+(id===0?href('A. González Rodríguez · Badajoz cara al Guadiana, pp. 236–247',monografia):'')+href('IGN · Ortofoto',"https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:25829&BBOX=673852,4303684,677948,4306756&WIDTH=4096&HEIGHT=3072&FORMAT=image/jpeg")+href('Cartografía de OpenStreetMap · ODbL','https://www.openstreetmap.org/copyright')+'</div>','walks')
 }
 function puente(i,level=0){
  reset();$('jump').selectedIndex=0;$('query').value='';$('answers').hidden=true;placeTarget=i;mode='today';labels=false;let br=crossDefs[i],s=i===0?224:i===3?139:br.len*.5;
@@ -1391,7 +1402,7 @@ function evolution(){
  })()
 }
 function infoLidar(){
- read('<small>IGN · PNOA LiDAR</small><h2>La superficie desde el aire</h2><p>El mapa del IGN combina el relieve sombreado con capas de edificación, vegetación e hidrografía de la primera cobertura. La malla de partida tiene un paso de 2,5 m. La visualización cambia de resolución según la escala.</p><p class="note">El color orienta. Se han reunido 248 teselas a tres escalas. Consulta el registro para distinguir ámbitos y zonas sin información. Las alturas numéricas del modelo solo cambian donde existe una consulta compatible. Sin cobertura útil pueden quedar zonas uniformes.</p><button onclick="epoch(\'today\')">Volver a la maqueta</button>'+href('IGN · Mapa LiDAR','https://pnoa.ign.es/pnoa-lidar/mapa-lidar')+href('WMTS · Ficha de servicio',src.lidar),'data')
+ read('<small>IGN · PNOA LiDAR</small><h2>La superficie desde el aire</h2><p>El mapa del IGN combina el relieve sombreado con capas de edificación, vegetación e hidrografía de la primera cobertura. La malla de partida tiene un paso de 2,5 m. La visualización cambia de resolución según la escala.</p><p class="note">El color orienta. Se han reunido 248 teselas a tres escalas. Consulta el registro para distinguir ámbitos y zonas sin información. Además del mosaico, se ha cruzado la malla de edificación con las 6.028 huellas del plano central. Se han incorporado 1.419 alturas. <a href="metodo.html" target="_blank" rel="noopener">Fuentes y método</a>. Sin cobertura útil pueden quedar zonas uniformes.</p><button onclick="epoch(\'today\')">Volver a la maqueta</button>'+href('IGN · Mapa LiDAR','https://pnoa.ign.es/pnoa-lidar/mapa-lidar')+href('WMTS · Ficha de servicio',src.lidar),'data')
 }
 
 
@@ -1446,7 +1457,7 @@ function article(i){
  let h='<div class="h"><button onclick="go('+((i+12)%13)+')">‹</button><select id="toc" aria-label="Elegir una parada" onchange="go(+this.value)">'+cards.map((v,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+String(j+1).padStart(2,'0')+' · '+v.name+'</option>').join('')+'</select><button onclick="go('+n+')">›</button></div><small>'+c.tag+'</small><h1>'+c.title+'</h1>';
  if(i===10)h+='<div class="row"><button class="solid" onclick="toGate()">A pie ante la puerta</button><button onclick="puente(0)">Puente</button><button onclick="liGate()">15 consultas LiDAR</button></div><p class="note">González Rodríguez describe dos torreones de 16 metros con 16 almenas cada uno. Sus centros se han situado sobre los cuerpos del Catastro. El portal, la ornamentación y el color se interpretan. '+href('Monografía · pp. 47–48 y 78–79',monografia)+'</p>';
  if(i===5)h+='<div class="row"><button class="solid"  onclick="squareWalk()">Dentro de la plaza</button><button onclick="go(0)">Torre →</button></div><p>Dos fotografías de 2020 permiten comparar los soportales y la decoración del modelo con el lugar.</p><div class="row"><button onclick="picture(7)">Fotografía 1</button><button onclick="picture(6)">Fotografía 2</button></div>';
- if([0,5,6,10].includes(i))h+='<div class="row"><button class="solid" onclick="tema8('+({0:0,5:3,6:1,10:2}[i])+')">Visita de detalle · v8</button></div>';
+ if([0,5,6,10].includes(i))h+='<div class="row"><button class="solid" onclick="tema8('+({0:0,5:3,6:1,10:2}[i])+')">Visita de detalle</button></div>';
  if(i===0||i===6)h+='<div class="row"><button onclick="showReadings('+ (i===0?61969:61970)+')">7 consultas LiDAR</button><button onclick="go('+(i===0?6:5)+')">'+(i===0?'La Galera':'Plaza Alta')+' →</button></div>';
  if(i===4)h+='<button onclick="$(\'compare\').click()">Ver el cambio de época</button>';
  if(i===5)h+='<div class="note">Reconstrucción interpretativa. La posición sigue la parcela y los soportales se inspiran en las fotografías. La composición de los vanos, la cubierta y el pavimento son aproximados.</div>';
@@ -1469,15 +1480,15 @@ function centerLi(i,j){
 function wideEra(){
  const k=mode;reset();mode=k;X=2240;Z=1250;Y=0;pitch=1.28;yaw=0;dist=early()?1490:2470;labels=true;state();mobile()
 }
-function infoBase(){if(mode==='lidar')return infoLidar();
+function infoBase(){if(visita10.era>=0)return panelEra10(visita10.era);if(mode==='lidar')return infoLidar();
  let u=curEra();
  if(early())return read('<small>Reconstrucción interpretativa</small><h2>'+u.title+'</h2><p>La superficie procede del relieve actual. Los rótulos indican áreas de interés. No existe aquí un plano contemporáneo del trazado de aquella ciudad.</p><div class="row"><button class="solid" onclick="wideEra()">Vista de conjunto</button></div>'+ (mode==='875'?'<button onclick="go(8)">La fundación</button> <button onclick="go(11)">Baxarnal</button>':'<button onclick="go(9)">La mezquita</button> <button onclick="go(12)">Los alfares</button>')+href('IGN · Modelo del terreno',src.terrain),'data');
  let q=now()?L.foto:u;
- read('<small>'+ (now()?'Versión de investigación':'Documento y límites')+'</small><h2>'+(now()?'Badajoz en 3D':q.title)+'</h2>'+(now()?table([['Cuerpos modelados','86.629'],['Edificios asociados','23.369'],['Rótulos de vía','1.592'],['Consultas en edificios','569'],['Con valor numérico','511'],['Alturas por muestra','423'],['Teselas 3D','344']])+'<p>Selecciona una cubierta. Su ficha distingue altura estimada y observación. En la plaza se da prioridad a los modelos de detalle. En el resto, se proyecta la ortofoto sobre cubiertas planas cuando hay imagen. Puedes desactivarla en la guía.</p><div class="row"><button onclick="showReadings(61969)">Torre · LiDAR</button><button onclick="showReadings(61970)">Galera · LiDAR</button></div>':'<button onclick="wideEra()">Vista de conjunto</button>')+'<p>'+q.loc+'</p><p>'+q.info+'</p><p class="note"><b>'+q.err+'</b>. '+q.why+'</p><p>'+q.credit+'</p>'+Object.entries(q.links).map(([k,v])=>href(k,v)).join('')+href('IGN · Servicio LiDAR',src.lidar)+href('Catastro · Edificios',src.bu)+'<p>Motor activo · '+api+'</p><button onclick="$(\'guidebox\').showModal()">Método y créditos</button>','data')
+ read('<small>'+ (now()?'Versión de investigación':'Documento y límites')+'</small><h2>'+(now()?'Badajoz en 3D':q.title)+'</h2>'+(now()?table([['Cuerpos modelados','86.629'],['Edificios asociados','23.369'],['Rótulos de vía','1.592'],['Consultas en edificios','569'],['Con valor numérico','511'],['Sondeos aplicados','423'],['Malla de edificación','10.817'],['Planos inclinados interpretados','80'],['Teselas 3D','344']])+'<p>Selecciona una cubierta. Su ficha distingue altura estimada y observación. En la plaza se da prioridad a los modelos de detalle. La ortofoto se proyecta sobre las cubiertas disponibles. Se han contrastado 53.005 huellas con la malla de edificación. <a href="metodo.html" target="_blank" rel="noopener">Método y límites</a>. Puedes desactivarla en la guía.</p><div class="row"><button onclick="showReadings(61969)">Torre · LiDAR</button><button onclick="showReadings(61970)">Galera · LiDAR</button></div>':'<button onclick="wideEra()">Vista de conjunto</button>')+'<p>'+q.loc+'</p><p>'+q.info+'</p><p class="note"><b>'+q.err+'</b>. '+q.why+'</p><p>'+q.credit+'</p>'+Object.entries(q.links).map(([k,v])=>href(k,v)).join('')+href('IGN · Servicio LiDAR',src.lidar)+href('Catastro · Edificios',src.bu)+'<p>Motor activo · '+api+'</p><button onclick="$(\'guidebox\').showModal()">Método y créditos</button>','data')
 }
 function selectInfo(q){
  let r=ST[q.via],t=(q.altoDm/10).toFixed(1).replace('.',',');choice=q;reveal();
- read('<small>Cuerpo construido · '+q.clave+'</small><h2>'+textEsc(r?r[0]:'Vía sin asociar')+'</h2>'+table([['Plantas sobre rasante',q.plantas],['Año del edificio',q.fecha||'Sin dato'],['Altura del modelo',t+' m'],['Cota interpolada',(q.cotaDm/10).toFixed(1).replace('.',',')+' m'],['Cuerpo',q.clave],['Edificio interno',q.edificio]])+'<p class="note">'+(['Estimación de 3,10 m por planta. Sin control independiente.','Altura derivada de una consulta puntual al modelo de superficies IGN. No representa necesariamente la cumbrera.','Torre simplificada a distancia. En detalle se emplean las cotas de ATARAL.','Volumen de contexto. La vista cercana interpreta el encuentro con el adarve.','Torreón según las dimensiones de González Rodríguez, p. 47.','Cuerpo de unión provisional de la Puerta de Palmas.'][q.metodo])+'</p><div class="row"><button onclick="focusChoice()">Centrar</button><button class="solid" onclick="evolution()">Comparar vuelos</button><button onclick="epoch(\'foto\')">Ortofoto</button></div><p>Las cubiertas genéricas son planas. La proyección de la ortofoto es orientativa. La fecha pertenece al edificio de la ficha catastral. No acredita la forma de este cuerpo en aquel año. La vía es la de una dirección asociada a la parcela.</p>'+(readouts[q.clave]||[]).map(r=>href('Muestra de contraste · '+(r[3]===null?'sin lectura':r[3]+' m'),r[4])).join('')+href('Dirección General del Catastro · BU 06900',src.bu)+href('IGN · MDT',src.terrain)+'<p>ETRS89 / UTM 29 N · referencia interna para esta versión. Identificadores de trabajo sin datos de titulares.</p>','data');animate()
+ read('<small>Cuerpo construido · '+q.clave+'</small><h2>'+textEsc(r?r[0]:'Vía sin asociar')+'</h2>'+table([['Plantas sobre rasante',q.plantas],['Año del edificio',q.fecha||'Sin dato'],['Altura del modelo',t+' m'],['Cota interpolada',(q.cotaDm/10).toFixed(1).replace('.',',')+' m'],['Cuerpo',q.clave],['Edificio interno',q.edificio]])+'<p class="note">'+(['Estimación de 3,10 m por planta. Sin control independiente.','Altura derivada de una consulta puntual al modelo de superficies IGN. No representa necesariamente la cumbrera.','Torre simplificada a distancia. En detalle se emplean las cotas de ATARAL.','Volumen de contexto. La vista cercana interpreta el encuentro con el adarve.','Torreón según las dimensiones de González Rodríguez, p. 47.','Cuerpo de unión provisional de la Puerta de Palmas.','Altura derivada de la malla normalizada de edificación del IGN.'][q.metodo])+'</p>'+ficha9(q)+cerca10(q.esteDm/10,q.surDm/10)+'<div class="row"><button onclick="focusChoice()">Centrar</button><button class="solid" onclick="evolution()">Comparar vuelos</button><button onclick="epoch(\'foto\')">Ortofoto</button></div><p>Los perfiles genéricos son simplificaciones. Los huecos, balcones y comercios son interpretativos. La proyección de la ortofoto es orientativa. La fecha pertenece al edificio de la ficha catastral. No acredita la forma de este cuerpo en aquel año. La vía es la de una dirección asociada a la parcela.</p>'+(readouts[q.clave]||[]).map(r=>href('Muestra de contraste · '+(r[3]===null?'sin lectura':r[3]+' m'),r[4])).join('')+href('Dirección General del Catastro · BU 06900',src.bu)+href('IGN · MDT',src.terrain)+'<p>ETRS89 / UTM 29 N · referencia interna para esta versión. Identificadores de trabajo sin datos de titulares.</p>','data');animate()
 }
 function focusChoice(){if(!choice)return;let q=choice;reset();X=q.esteDm/10;Z=q.surDm/10;Y=q.altoDm/20;dist=104;pitch=.88;mode='today';state();mobile()}
 function places(){
@@ -1485,7 +1496,7 @@ function places(){
  a+=ribNav(-1)+'<div class="row"><button onclick="estuario()">Los cuatro puentes</button><button onclick="wallNotes()">Murallas</button></div>';a+=targets.map(([n,x,z,d],i)=>'<button class="linker" onclick="jumpTo('+i+')">'+textEsc(n)+' ↗<span>'+Math.round(673852+x)+' E · '+Math.round(4306756-z)+' N</span></button>').join('');
  read(a,'landmarks')
 }
-function reset(){if(v8.corte)cerrar8();v8.antigua=false;$('pieza8').hidden=true;passage=null;ride=false;clearFlash();flyMode=false;walk=false;aim=null;turn='girar';legacy=false;ev=false;autoKeys.clear()}
+function reset(){parar10();visita10.era=-1;parar9();bz9.tramo=null;bz9.pendiente=null;if(v8.corte)cerrar8();v8.antigua=false;$('pieza8').hidden=true;passage=null;ride=false;clearFlash();flyMode=false;walk=false;aim=null;turn='girar';legacy=false;ev=false;autoKeys.clear()}
 function go(i){if(i===10)return landing7();
  reset();labels=true;[X,Z,Y,yaw,pitch,dist]=viewData[i];mode=({4:'b',7:'foto',8:'875',9:'XI',10:'foto',11:'875',12:'XI'})[i]||'today';$('query').value='';$('jump').selectedIndex=0;
  article(i);state();mobile()
@@ -1498,13 +1509,14 @@ function squareWalk(){
  reset();mode='today';walk=true;dist=37;let [x,z]=loc(-34,10.5);X=x;Z=z;Y=0;yaw=-2.24;pitch=-.177;labels=false;state();mobile()
 }
 function searchPlace(a){
+ if(a[4]===-10)return relato10(a[6]);if(a[4]===-11)return ir9(a[6]);
  if(a[4]>=100){if(a[4]===104)estuario();else puente(a[4]-100);return}if(a[4]>=0){go(a[4]);return}
  reset();let [name,x,z]=a;aim=[name,x,z,12];mode='today';X=x;Z=z;dist=220;Y=4;pitch=.88;yaw=.19;labels=true;
  let r=ST[a[6]];
  read('<small>Callejero · D. G. del Catastro</small><h2>'+textEsc(name)+'</h2><p>Hay '+r[3]+' registros de dirección en esta entrada. El destino es una dirección próxima al centro de ese conjunto.</p><p class="note">Nombre en la fuente · '+textEsc(r[4])+'</p><p>Pulsa un tejado para consultar su ficha. El callejero moderno no demuestra la antigüedad de este nombre.</p><button onclick="epoch(\'foto\')">Ver ortofoto</button>'+href('Catastro · Direcciones',src.ad),'data');state();mobile()
 }
 function epoch(k){
- if(!L[k])return;if(v8.corte)cerrar8();$('pieza8').hidden=true;v8.antigua=false;
+ if(!L[k])return;parar10();visita10.era=-1;parar9();if(v8.corte)cerrar8();$('pieza8').hidden=true;v8.antigua=false;
  if(k!=='today'){v8.ciclo=false;v8.vida=false;reloj8()}
  if(!standalone&&['da','ed'].includes(k)){
    read('<small>Fondo documental</small><h2>'+textEsc(L[k].title||L[k].t)+'</h2><p>El original se conserva en la copia de consulta privada. Su permiso de reproducción pública sigue pendiente. La cámara mantiene la vista anterior.</p>'+(k==='da'?href('Ficha de origen · 1824','https://publicaciones.4gatos.es/dautheville/'):href('Instituto Geológico y Minero de España','https://www.igme.es/')),'data');return
@@ -1515,11 +1527,11 @@ function epoch(k){
  
  if(!now()||deck==='data')infoBase();state()
 }
-function state(){if(v8.corte)cerrar8();
+function state(){stageBox.classList.toggle('enVisita',!!visita10.tipo);if(v8.corte)cerrar8();
  if(!now()){v8.antigua=false;$('pieza8').hidden=true;v8.ciclo=false;v8.vida=false;reloj8()}
  if(!now()||ev)$('pieza8').hidden=true;
 
- $('osma').hidden=!now();$('tools7').hidden=walk||ride;$('ldata').classList.toggle('on',mode==='lidar');$('ondas').classList.toggle('on',liveRipples);
+ $('osma').hidden=!now();$('tools7').hidden=walk||ride||!!visita10.tipo;$('ldata').classList.toggle('on',mode==='lidar');$('ondas').classList.toggle('on',liveRipples);
  $('era').textContent=curEra().s+' · '+curEra().t;
  for(let [k,yes] of Object.entries({foot:walk,pan:turn==='mover',orbit:turn==='girar'&&!walk&&!flyMode,fly:flyMode,marks:labels,proof:ev,legacy,ortho:mode==='foto',ruta:ride})){
  $(k).classList.toggle('on',yes);$(k).setAttribute('aria-pressed',yes)}
@@ -1531,7 +1543,7 @@ function state(){if(v8.corte)cerrar8();
 }
 function drawPins(){
  let p=$('pins');if(!labels||walk||ride){p.replaceChildren();return}
- let candidates=early()?(mode==='875'?[8,11]:[9,12]):now()||mode==='foto'?[0,5,6,2,1,7,10,3]:marketOn()?[4]:[];
+ let candidates=visita10.era>=0?[[8],[8,11],[9,12],[0],[10],[],[4],[10,5,0]][visita10.era]:early()?(mode==='875'?[8,11]:[9,12]):now()||mode==='foto'?[0,5,6,2,1,7,10,3]:marketOn()?[4]:[];
  if(candidates.includes(story))candidates=[story,...candidates.filter(q=>q!==story)];
  let coords=[];
  function put(txt,x,z,up,fn,sel){
@@ -1539,8 +1551,8 @@ function drawPins(){
  if(a.z>1||a.z< -1||px<w*.5+3||px>camW-w*.5-22||py<8||py>camH-65||py<68&&px<300)return;
  if(coords.some(([a,b,c])=>Math.abs(a-px)<(c+w)/2+5&&Math.abs(py-b)<34))return;
  coords.push([px,py,w]);let e=document.createElement('button');e.textContent=txt;e.classList.toggle('current',sel);e.style.transform='translate('+px+'px,'+py+'px) translateX(-50%)';e.onclick=fn;p.append(e)}
- p.replaceChildren();if(aim)put(...aim,()=>{},true);
- if(dist>57)for(let j of candidates){let c=cards[j];let x=j===5?2418:c.x,z=j===5?1229:c.z;if(Math.hypot(x-X,z-Z)>dist*1.24)continue;put(pinNames[j],x,z,mode==='foto'?0:c.b,()=>go(j),j===story)}
+ p.replaceChildren();if(aim&&![1,2,3,4,6].includes(visita10.era))put(...aim,()=>{if(visita10.era>=0)leer10(tiempos10[visita10.era][2]);else{reveal();if(innerWidth<871)$('paper').scrollIntoView()}},true);
+ if(dist>57)for(let j of candidates){let c=cards[j];let x=j===5?2418:c.x,z=j===5?1229:c.z;if(Math.hypot(x-X,z-Z)>dist*1.24)continue;put(pinNames[j],x,z,mode==='foto'?0:c.b,()=>visita10.era>=0?article(j):go(j),j===story)}
  if(dist>420&&now())crossDefs.forEach((v,i)=>{let [x,z]=v.point(v.len/2);put(v.name,x,z,23,()=>puente(i),false)});if(dist>1200&&now())targets.slice(1).forEach(([n,x,z],i)=>{if(Math.hypot(x-X,z-Z)<dist*.89)put(n,x,z,5,()=>jumpTo(i+1),false)})
 }
 function hit(x,z){
@@ -1548,11 +1560,15 @@ function hit(x,z){
  let list=active.filter(n=>n.o.visible).map(n=>n.o),opt=[[MON,0],[MER,4],[PLA,5],[GAL,6]];
  for(let [o] of opt)if(o.visible)list.push(...o.children);
  let it=ray.intersectObjects(list,false)[0];
+ if(visita10.era>=0&&visita10.era<7){
+ const etapa=visita10.erario[visita10.era];
+ if(etapa?.visible&&ray.intersectObject(etapa,true).length){panelEra10(visita10.era);reveal();if(innerWidth<871)$('paper').scrollIntoView();return}
+}
  if(now()){let offers=[...planks,castillito].filter(o=>o.visible).flatMap(o=>o.children),b=ray.intersectObjects(offers,false)[0];if(b&&(!it||b.distance<it.distance)){reveal();if(b.object.parent===castillito)article(10);else bridgePanel(planks.indexOf(b.object.parent));return}}
  if(it){for(let [o,id] of opt)if(it.object.parent===o){article(id);reveal();return}selection(it.object,it);return}
  let g=ray.intersectObjects([...terrain,...Object.values(extraSheets),water].filter(o=>o.visible),false)[0];if(g&&!walk){X=g.point.x;Z=g.point.z;Y=0;bound();animate()}
 }
-function bound(){X=clamp(X,-16330,40880);Z=clamp(Z,-33770,39910)}
+function bound(){if(/^e[0-6]$/.test(mode)){X=clamp(X,125,3650);Z=clamp(Z,110,2800);return}X=clamp(X,-16330,40880);Z=clamp(Z,-33770,39910)}
 const walker=new T.Raycaster();
 function walls(x,z){
  const len=Math.hypot(x,z);if(len<.001)return false;
@@ -1562,13 +1578,13 @@ function walls(x,z){
  if(now()&&Math.hypot(X-1747,Z-1289)<15)near.push(...castillito.children);if(Math.hypot(X-2420,Z-1200)<116)for(let model of [PLA,GAL,MON,MER])if(model.visible)near.push(...model.children);
  return walker.intersectObjects(near,false).length>0
 }
-function move(a,b){passage=null;
+function move(a,b){parar9();passage=null;
  let x=Math.cos(yaw)*a+Math.sin(yaw)*b,z=-Math.sin(yaw)*a+Math.cos(yaw)*b;
  if(walk&&$('walls').checked&&(years()||marketOn())&&walls(x,z)){
  if(Math.abs(x)>.0001&&!walls(x,0))z=0;else if(Math.abs(z)>.0001&&!walls(0,z))x=0;else x=z=0}
  if(protect(X+x,Z+z)){const v=atCross(X,Z);if(v){let dt=x*v.br.co+z*v.br.si;x=dt*v.br.co;z=dt*v.br.si}else{x=0;z=0}} X+=x;Z+=z;bound();animate()
 }
-function zoom(f){if(walk)move(0,f<1?-1.8:1.8);else{dist=clamp(dist*f,12,51000);animate()}}
+function zoom(f){if(visita10.tipo&&visita10.tipo!=='persona'){visita10.altura=clamp(visita10.altura*f,60,650);animate();return}if(walk)move(0,f<1?-1.8:1.8);else{dist=clamp(dist*f,12,51000);animate()}}
 function footView(){passage=null;
  if(walk){walk=false;dist=95;pitch=.5;Y=5;state();return}
  if(now()&&atCross(X,Z)){let v=atCross(X,Z);puente(v.br.i,1);return}if(now()&&Math.hypot(X-2404,Z-1218)<32)return squareWalk();
@@ -1603,7 +1619,7 @@ function tourStep(t){
  if(ride){let f=clamp((t-rideStart)/(route===caminoRio?53600:33500),0,1),phase=f*(route.length-1),j=Math.min(Math.floor(phase),route.length-2),d=phase-j,u=d*d*(3-2*d);
  [X,Z,Y,yaw,pitch,dist]=route[j].map((v,i)=>v+(route[j+1][i]-v)*u);
  if(f>=1){ride=false;state()}animate()}
- if(autoKeys.size){let mult=clamp(t-lastTick,14,100)*.001*(walk?3.7:Math.max(14,dist*.57));move((autoKeys.has('d')-autoKeys.has('a'))*mult,(autoKeys.has('s')-autoKeys.has('w'))*mult)}
+ if(autoKeys.size&&(!visita10.tipo||visita10.tipo==='persona')){let mult=clamp(t-lastTick,14,100)*.001*(walk?1.82:Math.max(14,dist*.57));move((autoKeys.has('d')-autoKeys.has('a'))*mult,(autoKeys.has('s')-autoKeys.has('w'))*mult)}
  lastTick=t
 }
 let route;const cascoRuta=[[2220,1240,7,-.55,.91,1820],[2376,1135,8,-.4,.61,530],[2455,1212,13,.44,.41,105],[2462,1197,8,1.04,.36,78],[2455,1212,14,.6,.35,79],[2407,1214,6,-.77,.6,159],[2411,1221.7,7,-2.115,.155,37],[2408,1222,6,-2.24,.088,30]];
@@ -1613,15 +1629,15 @@ function startRoute(){
 }
 function keyDir(k){return ({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'})[k]||k}
 window.addEventListener('keydown',e=>{if(e.target.closest('input,select,dialog')||document.querySelector('dialog[open]'))return;
- let a=keyDir(e.key.toLowerCase());if(['a','d','w','s'].includes(a)){autoKeys.add(a);animate()}else if(a==='+'||a==='=')zoom(.8);else if(a==='-')zoom(1.25);else if(a==='escape'){passage=null;ride=false;state();reveal()}else return;e.preventDefault()});
-window.addEventListener('keyup',e=>autoKeys.delete(keyDir(e.key.toLowerCase())));window.addEventListener('blur',()=>autoKeys.clear());
+ if(e.repeat&&e.key===' '&&visita10.tipo){e.preventDefault();return}let a=keyDir(e.key.toLowerCase());if(tecla10(a,true)){e.preventDefault();return}if(a==='escape'&&visita10.tipo){salir10();return}if(['a','d','w','s'].includes(a)){autoKeys.add(a);animate()}else if(a==='+'||a==='=')zoom(.8);else if(a==='-')zoom(1.25);else if(a==='escape'){parar9();passage=null;ride=false;state();reveal()}else return;e.preventDefault()});
+window.addEventListener('keyup',e=>{tecla10(e.key.toLowerCase(),false);autoKeys.delete(keyDir(e.key.toLowerCase()))});window.addEventListener('blur',()=>{autoKeys.clear();visita10.tecla=''})
 for(let bt of buttons('[data-d]')){bt.onpointerdown=e=>{bt.setPointerCapture(e.pointerId);autoKeys.add(bt.dataset.d);animate()};bt.onpointerup=bt.onpointercancel=bt.onlostpointercapture=()=>autoKeys.delete(bt.dataset.d)}
 $('guide').onclick=()=>$('guidebox').showModal();
 $('pop').onclick=()=>{document.body.classList.toggle('expand');mobile()};
 $('home').onclick=()=>go(5);$('ruta').onclick=rutaRio;
-$('orbit').onclick=()=>{turn='girar';flyMode=false;if(walk)footView();state()};
-$('pan').onclick=()=>{if(walk)footView();turn='mover';flyMode=false;state()};
-$('foot').onclick=footView;$('fly').onclick=flyView;
+$('orbit').onclick=()=>{parar10();turn='girar';flyMode=false;if(walk)footView();state()};
+$('pan').onclick=()=>{parar10();if(walk)footView();turn='mover';flyMode=false;state()};
+$('foot').onclick=()=>{parar10();footView()};$('fly').onclick=()=>menu10(0);
 $('ortho').onclick=()=>epoch(mode==='foto'?'today':'foto');
 $('proof').onclick=()=>{if(!now())epoch('today');ev=!ev;state()};
 $('marks').onclick=()=>{labels=!labels;state()};$('north').onclick=()=>{yaw=0;animate()};
@@ -1629,10 +1645,10 @@ $('plus').onclick=()=>zoom(.71);$('minus').onclick=()=>zoom(1/.71);
 $('compare').onclick=()=>epoch(now()||mode==='foto'?baseEra:'today');
 $('legacy').onclick=()=>{legacy=!legacy;clearFlash();state();if(legacy)msg('Hipótesis visual. Conserva las formas actuales con antigüedad catastral compatible.')};
 $('atlas').onclick=()=>{reveal();infoBase()};
-$('walks').onclick=()=>article(story);$('data').onclick=infoBase;$('landmarks').onclick=places;
+$('walks').onclick=()=>readyView?menu10(2):article(story);$('data').onclick=infoBase;$('landmarks').onclick=places;
 $('jump').add(new Option('Volar a…',''));targets.forEach(([a],i)=>$('jump').add(new Option(a,i)));
 crossDefs.forEach((v,j)=>$('jump').add(new Option(v.name,j+21)));$('jump').add(new Option('Los cuatro puentes',25));$('jump').onchange=e=>{if(e.target.value)jumpTo(+e.target.value)};
 for(let k of modes){if(!standalone&&['da','ed'].includes(k)){let x=document.createElement('button');x.textContent=L[k].s+' · ficha';x.title='Original de consulta privada';x.onclick=()=>epoch(k);$('strip').append(x);continue;}let b=document.createElement('button');b.textContent=L[k].s;b.dataset.era=k;b.title=L[k].title;b.onclick=()=>epoch(k);$('strip').append(b)}
-$('book').onclick=async()=>{let f=$('readbook').querySelector('iframe');if(!f.src)f.src=URL.createObjectURL(new Blob([await bytes('lecturas.html')],{type:'text/html;charset=utf-8'}));$('readbook').showModal()};
+$('book').onclick=async()=>{if(readyView)return menu10(1);let f=$('readbook').querySelector('iframe');if(!f.src)f.src=URL.createObjectURL(new Blob([await bytes('lecturas.html')],{type:'text/html;charset=utf-8'}));$('readbook').showModal()};
 bindSearch(searchPlace);article(5);
-</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script>init().then(()=>{puente(0);state()}).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>
+</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="viaje.js"></script><script src="historias10.js"></script><script>preparar10();init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>
