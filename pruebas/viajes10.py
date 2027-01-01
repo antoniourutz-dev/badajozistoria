@@ -102,7 +102,7 @@ with sync_playwright() as pw:
     assert ev('DB.filter(a=>a[4]===-16).length')==32
     pg.fill('#query','Felisa')
     assert 'El título de Felisa' in pg.locator('#answers').inner_text()
-    assert ev('Object.values(rutas13).filter(a=>a[1]).length===16')
+    assert ev('Object.values(rutas13).filter(a=>a[1]).length===17')
     ev("verLugar13('espantaperros')")
     assert ev("!!$('paper').querySelector('a[href=\"lugares.html#espantaperros\"]')")
     ev("verLugar13('trinidad')")

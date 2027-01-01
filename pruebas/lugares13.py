@@ -24,7 +24,7 @@ class Documento(HTMLParser):
             assert a['id'] not in self.ids,(self.nombre,a['id'])
             self.ids.add(a['id'])
         if 'href' in a:self.links.append(a['href'])
-docs={p:Documento(p) for p in ['cronica.html','historia.html','lugares.html','subsuelo.html','catedral.html','data/lecturas.html']}
+docs={p:Documento(p) for p in ['calle-a-calle.html','cronica.html','historia.html','lugares.html','subsuelo.html','catedral.html','data/lecturas.html']}
 ids={v['id'] for v in lugares}
 assert ids<=docs['lugares.html'].ids and len(ids)==len(lugares)
 assert set(datos)<=docs['historia.html'].ids

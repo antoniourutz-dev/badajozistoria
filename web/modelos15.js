@@ -142,7 +142,25 @@ const figuras15=(()=>{
     return [s*(r*(.58+.21*f)+ancho*(v-.5)*(1-u**4)),y,-.302+t*.28,.83+.17*sin(pi*v)]
    },(j+f)%3?blanco:perla)
   }
-  cabeza.cerrar();pecho.cerrar('pluma');
+  const cuello=cabeza.cerrar().geometry;
+  pecho.cerrar('pluma');
+  // Cambiar la postura conservando el cráneo y el pico rígidos.
+  const cerv=cuello.attributes.position,nuca=cerv.array.slice();
+  cerv.setUsage(T.DynamicDrawUsage);
+  cuello.boundingSphere=new T.Sphere(V(0,.15,-.2),.73);
+  function levantar(t,u){
+   const angulo=-.12+.05*sin(t*.71),c=cos(angulo),s=sin(angulo);
+   for(let i=0;i<nuca.length;i+=3){
+    const y=nuca[i+1],z=nuca[i+2],a=clamp(-z/.296,0,1);
+    // El primer arco nace en el pecho, el segundo devuelve el pico hacia delante.
+    const dz=z+.296,dy=y-.053;
+    const h=z<-.296?.297+c*dy-s*dz:.297*a+.31*(y-.053*a);
+    const d=z<-.296?-.051+s*dy+c*dz:-.051*a-.043*sin(a*tau)+(y-.053*a)*.95;
+    cerv.array[i+1]=y+(h-y)*u;
+    cerv.array[i+2]=z+(d-z)*u
+   }
+   cerv.needsUpdate=true;cuello.computeVertexNormals()
+  }
   const cola=pieza(p,0,.004,.137);
   for(let i=-6;i<=6;i++){
    const k=i/6;
@@ -160,7 +178,7 @@ const figuras15=(()=>{
     const u=j/14;
     pata.oval('#c05437',-s*(.004+.01*u),-.007-.012*u,.19+.22*u,.0076-.002*u,.0078-.002*u,.002,6)
    }
-   pata.cerrar();
+   const caña=pata.cerrar().geometry;
    const dedos=pieza(pata.g,-s*.014,-.02,.426);
    for(let k=-1;k<=1;k++){
     const z=.101-abs(k)*.025,dx=.016*k;
@@ -168,7 +186,9 @@ const figuras15=(()=>{
     dedos.cinta('#5d382a',[[dx,-.024,z],[dx,-.028,z+.007],[dx,-.029,z+.01]],[.0018,.0012,.0002],5)
    }
    dedos.cinta(rojo,[[0,0,0],[0,-.013,-.012],[0,-.02,-.023]],[.0036,.0028,.0008],6);
-   dedos.cerrar();extremidades.push([s,pata.g,dedos.g])
+   const pie=dedos.cerrar().geometry;
+   caña.boundingSphere=new T.Sphere(V(0,0,0),.48);
+   extremidades.push([s,pata.g,dedos.g,caña,caña.attributes.position.array.slice(),pie,pie.attributes.position.array.slice()])
   }
   const alas=[];
   for(let s of [-1,1]){
@@ -207,23 +227,60 @@ const figuras15=(()=>{
    }
    const a=brazo.cerrar('pluma'),g=a.geometry,q=g.attributes.position;
    a.name=s===1?"Ala derecha":"Ala izquierda";brazo.g.scale.x=s;g.boundingSphere=new T.Sphere(V(.47,0,0),1.42);
-   q.setUsage(T.DynamicDrawUsage);alas.push({s,g,q,base:q.array.slice()})
+   const cerrada=q.array.slice();
+   // Mantener la trama de cada remera al solaparse sobre el flanco.
+   for(let i=0;i<cerrada.length;i+=3){
+    const x=cerrada[i],y=cerrada[i+1],z=cerrada[i+2];
+    const tramo=clamp(x/1.1,0,1),b=clamp((z+.13+.03*tramo)/.39,0,1);
+    const borde=Math.sin(pi*tramo);
+    cerrada[i]=.033+.047*b+.018*borde+.45*y-.064*tramo**3;
+    cerrada[i+1]=.055+.016*borde-.126*b-.051*tramo+.56*y;
+    cerrada[i+2]=-.087+tramo*.51+.118*z+.067*b+.038*sin(tramo*tau)
+   }
+   q.setUsage(T.DynamicDrawUsage);alas.push({s,g,q,base:q.array.slice(),cerrada})
   }
   // El antebrazo se recoge en el retorno y la mano lo sigue con retraso.
   // Los giros de hombro, codo y muñeca se integran por tramos de longitud constante.
-  return (t,f,v,banco=0,suelo=null,ritmo=0,accion='auto')=>{
+  let ultima=-1;
+  return (t,f,v,banco=0,suelo=null,ritmo=0,accion='auto',apoyo=0,recoger=0)=>{
+   if(accion==='posada'){apoyo=recoger=1}
+   const pie=clamp(apoyo,0,1),pliegue=clamp(recoger,0,1);
+   const erguida=pie*(.6+.4*pliegue);
+   if(erguida!==ultima){levantar(t,erguida);ultima=erguida}
    const viraje=accion==='giro'?.36*sin(t*1.25+.81):banco;
    const onda=t*12.35+.10*sin(t*2.7),serie=clamp(2.6*sin(t*.831+.38),0,1);
    const batir=accion==='batido'?1:accion==='auto'?serie*serie*(3-2*serie)*(1-.83*abs(viraje)):0;
-   const aleteo=sin(onda)*batir;
+   const aleteo=sin(onda)*batir*(1-pliegue);
    const retorno=(.5+.5*cos(onda))*batir;
-   cabeza.g.rotation.y=.041*sin(t*1.41)-.29*viraje;
+   cabeza.g.rotation.y=.041*sin(t*1.41)-.29*viraje+.36*erguida*sin(t*.81);
    cabeza.g.rotation.x=.014*cos(t*2.08)-.067*aleteo;
    cabeza.g.rotation.z=-.84*viraje;
    if(accion!=='auto')p.rotation.z=viraje;
-   for(const [s,pata,dedos] of extremidades){
-    pata.rotation.set(-.024-.061*aleteo+.019*sin(2*t+s),-.034*viraje+s*.016*retorno,s*viraje*.07);
-    dedos.rotation.x=.061+.075*retorno+.025*cos(2*t+s)
+   for(const [s,pata,dedos,caña,base,garra,original] of extremidades){
+    const u=pie;
+    const ang=(-.024-.061*aleteo+.019*sin(2*t+s))*(1-u)+1.49*u;
+    pata.rotation.set(ang,(-.034*viraje+s*.016*retorno)*(1-u),s*viraje*.07*(1-u));
+    // El tarso se adelanta respecto al talón. El pie gira a la vez que se abren los dedos.
+    const c=cos(.49*u),sn=sin(.49*u),q=caña.attributes.position;
+    if(pata.userData.u!==u){
+     pata.userData.u=u;
+     for(let i=0;i<base.length;i+=3){
+      const y=base[i+1]+.006,z=base[i+2]-.17;
+      if(z<0)continue;
+      q.array[i]=base[i]+s*.03*u*clamp(z/.256,0,1);
+      q.array[i+1]=-.006+c*y-sn*z;q.array[i+2]=.17+sn*y+c*z
+     }
+     q.needsUpdate=true;caña.computeVertexNormals();
+     dedos.position.set(s*(.03*u-.014),-.006-c*.014-sn*.256,.17-sn*.014+c*.256);
+     const punta=garra.attributes.position;
+     for(let i=0;i<original.length;i+=3){
+      punta.array[i]=original[i]*(1+1.87*u);
+      punta.array[i+1]=original[i+1]*(1-.29*u)
+     }
+     punta.needsUpdate=true;garra.computeVertexNormals()
+    }
+    dedos.rotation.x=(.061+.075*retorno+.025*cos(2*t+s))*(1-u)+(pi-ang)*u;
+    dedos.rotation.z=pi*u
    }
    cola.g.rotation.y=-viraje*.52;cola.g.rotation.x=.046+.082*aleteo;
    for(let i=0;i<colaBase.length;i+=3){
@@ -232,7 +289,7 @@ const figuras15=(()=>{
     rectrices.setXYZ(i/3,x*(1+apertura),y+viraje*x*.52+.006*sin(onda-.56)*batir*z*4,z-apertura*abs(x))
    }
    rectrices.needsUpdate=true;timon.geometry.computeVertexNormals();
-   for(const {s,g,q,base} of alas){
+   for(const {s,g,q,base,cerrada} of alas){
     const h=.092+.68*aleteo+s*viraje*.23;
     const c=h-.30*retorno+.087*batir*sin(onda-.68);
     const m=.044+.88*batir*sin(onda-.77)+s*viraje*.27-.13*retorno;
@@ -250,6 +307,7 @@ const figuras15=(()=>{
      q.array[i+1]=brazo*sh+ante*sc+mano*sm+y*ancho+n*x*(1-x)+caida+flex;
      q.array[i+2]=z+(ante-mano*.46)*sp+.026*viraje*s*x+mano*mano*z*(.39-.68*retorno)
     }
+    if(pliegue)for(let i=0;i<base.length;i++)q.array[i]+=(cerrada[i]-q.array[i])*pliegue;
     q.needsUpdate=true;g.computeVertexNormals()
    }
   }

@@ -1,0 +1,118 @@
+:root{--papel:#f8f5ed;--verde:#153e37;--oxido:#8d3c25;--hilo:#d8d1c1;--tinta:#212f2b;--mar:#50645b;--libro:F,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tinta);background:var(--papel);font:16px/1.53 D,system-ui,sans-serif}
+[hidden],.js,.activa .js.movil{display:none!important}
+.activa .js:not([hidden]):not(.movil){display:revert!important}
+.activa .pasar.js:not([hidden]){display:flex!important}
+a{color:var(--verde);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,button:hover,summary:hover{color:var(--oxido)}
+button,input,select{cursor:pointer;background:#fffcf6;color:var(--verde);font:inherit;border:1px solid #b5baad;border-radius:6px;min-height:43px;padding:8px 13px}
+button{font-weight:600}
+input,select{display:block;width:100%;font-size:16px;font-weight:400;margin-top:5px}
+input{cursor:text}
+label{color:var(--mar);font-weight:600;min-width:0;font-size:13px}
+summary{cursor:pointer;color:var(--verde);font-weight:600}
+:focus-visible{outline:3px solid #b46721;outline-offset:3px}
+.ancho{width:min(1210px,91%);margin:0 auto}
+.saltar{position:absolute;top:-120px;background:white;padding:13px;z-index:2}
+.saltar:focus{top:0}
+header{border-bottom:1px solid var(--hilo)}
+header nav,.atajos,footer,.caminos,form{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600}
+header nav{min-height:70px}
+header a,.verde,.atajos a{text-decoration:none}
+.marca{display:inline-flex;align-items:center;gap:9px;margin-right:auto;font:400 25px var(--libro);letter-spacing:-.04em}
+.marca svg{width:34px;height:40px}
+.verde,.temas button[aria-pressed=true]{background:var(--verde);color:#fffaf0;border-color:var(--verde)}
+.verde{border-radius:6px;padding:10px 16px}
+.verde:hover,.temas button[aria-pressed=true]:hover{background:var(--oxido);border-color:var(--oxido);color:white}
+.portada{display:grid;grid-template-columns:1.04fr 1fr;gap:5%;margin:34px 0;align-items:center}
+.rotulo{font:650 12px/1.4 D,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--oxido);display:flex;justify-content:space-between;gap:14px}
+.rotulo b{color:var(--mar);white-space:nowrap;font-variant-numeric:tabular-nums}
+.titulo>.rotulo:before{content:"";height:1px;width:42px;background:#a25942;margin:auto 14px auto 0}
+.titulo>.rotulo{justify-content:flex-start;gap:0}
+h1,h2,h3{font:400 52px/1.03 var(--libro);letter-spacing:-.04em;color:var(--verde);margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,7vw,98px);margin:10px 0}
+h1 i{color:var(--oxido)}
+.titulo p{font:400 clamp(18px,1.73vw,23px)/1.44 var(--libro);max-width:34em;margin:12px 0 23px;text-wrap:pretty}
+.atajos,.caminos,footer{flex-wrap:wrap;gap:12px 18px}
+.atajos a:not(.verde){text-decoration:underline}
+figure{margin:0;min-width:0}
+.ampliar{display:block;position:relative}
+.ampliar span{position:absolute;right:10px;bottom:10px;border-radius:4px;background:#11332fd6;color:white;font:18px/30px system-ui;text-align:center;width:30px}
+figure img{display:block;width:100%;height:clamp(220px,19.5vw,283px);object-fit:cover;object-position:50% 40%;border-radius:8px}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;font-size:11px;color:var(--mar);padding-top:7px}
+#buscar{scroll-margin:10px}
+.selector{border-top:1px solid var(--hilo);padding:17px 0 19px}
+.filtros{display:grid;grid-template-columns:1.6fr 1fr auto;align-items:end;gap:14px}
+#limpiar{height:44px;background:transparent;font-size:14px}
+.temas{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.temas button{font-size:14px;padding:6px 15px;border-radius:60px;background:transparent;border-color:var(--hilo);min-height:36px}
+.temas button:hover{border-color:var(--oxido)}
+.columnas{display:grid;grid-template-columns:31% minmax(0,1fr);gap:4%;border-top:1px solid var(--hilo);padding:28px 0 42px;scroll-margin:0}
+aside{min-width:0}
+.fijo{position:sticky;top:15px}
+.cuenta{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--mar);margin:0 6px 12px}
+.indice{border-top:1px solid var(--hilo);padding-right:7px;max-height:min(80vh,860px);overflow:auto;scrollbar-color:#b1bbaf transparent;scrollbar-width:thin}
+.indice a{display:flex;gap:16px;text-decoration:none;padding:14px;border-bottom:1px solid var(--hilo);font-weight:600;line-height:1.35}
+.indice a b{font-size:13px;letter-spacing:.05em;color:var(--oxido);padding-top:2px}
+.indice small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--mar)}
+.indice a[aria-current]{background:var(--verde);color:white;border-radius:4px}
+.indice a[aria-current] b{color:#f8c892}
+.indice a[aria-current] small{color:#d7e5df}
+.indice a:focus-visible{outline-offset:-3px}
+.hojas{min-width:0;max-width:800px}
+.hoja{background:#fffcf6;box-shadow:0 3px 20px #39310a07;border:1px solid #e3ddcf;border-top:3px solid var(--verde);padding:clamp(24px,3.8vw,54px);border-radius:3px}
+article{scroll-margin:28px;outline:none}
+article+article{margin-top:42px;border-top:1px solid var(--hilo);padding-top:42px}
+.activa article+article{margin:0;padding:0;border:0}
+h2{font-size:clamp(38px,3.45vw,52px);margin:12px 0}
+.sitio{font-weight:600;color:var(--oxido);font-size:16px}
+.texto{margin:22px 0 30px}
+.texto p,.prueba p{font:400 clamp(20px,1.62vw,23px)/1.64 var(--libro);margin:0 0 .99em;overflow-wrap:break-word}
+.texto p:first-child:first-letter{float:left;font-size:3.18em;line-height:.96;color:var(--oxido);margin:.04em .105em 0 0}
+.texto a{display:inline-block;font:600 12px/1.6 D,system-ui;white-space:nowrap;color:var(--oxido);border-bottom:1px solid #c2917b;text-decoration:none;vertical-align:.12em}
+.texto a:hover{background:#f2dfc9}
+.caminos{margin-bottom:20px}
+details{border-top:1px solid var(--hilo);padding:18px 0;font-size:14px}
+details a{display:block;padding:7px 0}
+.pasar{border-top:1px solid var(--hilo);gap:16px;padding-top:20px;font-size:14px;font-weight:600}
+.pasar a{display:flex;flex:1;flex-direction:column;text-decoration:none}
+.pasar span{color:var(--oxido);font-size:12px;margin-bottom:3px;letter-spacing:.05em;text-transform:uppercase}
+#siguiente{text-align:right}
+.limite{font-size:13px;color:var(--mar);margin:17px 0 0}
+footer{padding:24px 0 40px;border-top:1px solid var(--hilo)}
+dialog{background:var(--papel);color:inherit;border:0;border-radius:10px;width:min(92vw,641px);max-height:86dvh;overscroll-behavior:contain;padding:0}
+dialog::backdrop{background:#0b241cca}
+form{justify-content:space-between;position:sticky;top:0;background:var(--verde);color:white;padding:10px 6%}
+.prueba{padding:6%;overflow-wrap:anywhere}
+.prueba>small{color:var(--oxido);font-weight:600}
+h3{font-size:34px;margin:12px 0}
+.prueba ol{padding-left:22px}
+.prueba li,.prueba p{margin-bottom:16px}
+.prueba li small{display:block;color:var(--mar);margin-top:7px}
+.en-fichero{display:inline-block;font-weight:600;font-size:14px}
+@media(max-width:900px){
+ .ancho{width:94%}.portada{gap:3%;margin:24px 0}.atajos{font-size:13px;gap:12px}
+ .indice a{padding:11px 8px;gap:8px;font-size:15px}.columnas{gap:2%}.hoja{padding:25px}
+ .temas button{font-size:13px;padding:7px 12px}
+}
+@media(max-width:720px){
+ .ancho{width:91%}.marca{font-size:21px;gap:6px}.marca svg{width:26px;height:32px}
+ header nav{min-height:60px;font-size:13px}header .verde{padding:9px 11px}
+ header a:not(.marca,.verde){display:none}
+ .portada{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ .titulo p{margin:8px 0 17px;font-size:19px}
+ h1{font-size:clamp(46px,12vw,66px)}.rotulo{font-size:11px}
+ figure img{height:clamp(155px,40vw,235px)}
+ .filtros{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .filtros label:first-child{grid-column:1/-1}.temas{gap:6px}
+ .columnas{display:block;padding:15px 0 24px}.fijo{position:static}
+ .cuenta{margin:0 0 8px}.activa .indice{display:none}
+ .activa .js.movil:not([hidden]){display:block!important;font-size:0;margin:0 0 15px}
+ .hoja{padding:21px 5%}.sitio{font-size:15px}
+ h2{font-size:clamp(31px,8.5vw,42px)}.texto p,.prueba p{font-size:19px;line-height:1.56}
+ .texto{margin:17px 0}.pasar{font-size:13px}.limite{font-size:12px}.caminos{gap:14px}
+ .temas button{font-size:13px;padding:6px 10px}.atajos .verde{padding:10px}
+}
+@media(max-width:360px){header nav{gap:6px}.marca{font-size:18px}header .verde{font-size:12px}.hoja{padding:17px 12px}}
+@media print{.activa .js,.activa .pasar.js,aside,.saltar,header,.atajos,.caminos,footer,details{display:none!important}.hoja{padding:0;border:0}.columnas{display:block}}

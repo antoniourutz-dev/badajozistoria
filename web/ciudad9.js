@@ -39,6 +39,8 @@ async function entrada9(){
  if(pageParams.has('lugar')&&verLugar13(pageParams.get('lugar')))return;
  const era=Number(pageParams.get('era')),vehiculo=pageParams.get('vuelo');
  if(Number.isInteger(era)&&era>=1&&era<=8)return abrirEra10(era-1);
+ const calle19=ruta9.findIndex(a=>a[1]===pageParams.get('calle'));
+ if(vehiculo==='ciguena'&&calle19>=0)return vuelo19.calle(calle19,pageParams.get('posada')==='1');
  if(['avioneta','globo','ciguena'].includes(vehiculo)){puente(0);yaw=-2.52;elegir10(vehiculo);return}
  if(pageParams.get('visita')==='historias'){puente(0);menu10(2);return}
  const id=Number(pageParams.get('cuerpo')),r=ruta9.findIndex(a=>a[1]===pageParams.get('calle'));
@@ -83,11 +85,15 @@ function ir9(j){
  reset();$('fin8').click();mode='today';labels=false;walk=true;dist=48;pitch=-.085;Y=0;
  const r=bz9.tramo=tramo9(j);situar9(r,Math.min(11,r.L*.16));
  $('query').value='';$('answers').hidden=true;$('jump').selectedIndex=0;
- read('<small>Casco histórico · A pie</small><h1>'+(j>=5?'':'Calle ')+r.name+'</h1><div class="row"><button id="andar9" class="solid" onclick="andar9()">Iniciar paseo</button><button onclick="ir9('+j+')">Al inicio</button><button onclick="vista9()">Desde arriba</button></div>'+
+ read('<small>Casco histórico · <span class="andar19">A pie</span><span class="volar19">Cigüeña</span></small><h1>'+(j>=5?'':'Calle ')+r.name+'</h1><div class="andar19"><div class="row"><button id="andar9" class="solid" onclick="andar9()">Iniciar paseo</button><button onclick="ir9('+j+')">Al inicio</button><button onclick="vista9()">Desde arriba</button></div>'+
  '<p>Arrastra para mirar. Para salir del paseo automático y seguir por tu cuenta, usa las flechas o W, A, S, D.</p>'+
- '<div class="row"><button onclick="elegir10(\'persona\')">Tercera persona</button>'+enlaceCalle10(j)+'</div>'+
+ '<div class="row"><button onclick="elegir10(\'persona\')">Tercera persona</button><button onclick="vuelo19.calle('+j+')">Volar con la cigüeña</button>'+enlaceCalle10(j)+'</div></div>'+
+ '<div class="volar19"><div class="row"><button class="solid" onclick="vuelo19.calle('+j+')">Repetir vuelo</button><button onclick="ir9('+j+');elegir10(\'persona\')">A pie</button></div>'+
+ '<p>La cigüeña sigue el eje de la calle. Gira para dejar la ruta. Pulsa <b>Posarse</b> sobre suelo firme o una cubierta despejada. Arrastra para mirarla de cerca.</p>'+
+ '<p class="note">P para posarte o despegar. Q baja y E sube. W acelera, S frena. Las flechas permiten girar. Las alturas y los apoyos son aproximados.</p></div>'+
+ '<a class="enlace11" href="calle-a-calle.html#'+r.slug+'">Calle a calle · '+textEsc(relatos19[r.slug][1])+' →</a>'+
  (j>=5?plaza14(j):boton17(j))+
- '<div class="ribnav">'+ruta9.map(([n],k)=>'<button class="'+(k===j?'on':'')+'" onclick="ir9('+k+')">'+n+'</button>').join('')+'</div>'+
+ '<div class="ribnav">'+ruta9.map(([n],k)=>'<button class="'+(k===j?'on':'')+'" onclick="vuelo19.activo()?vuelo19.calle('+k+'):ir9('+k+')">'+n+'</button>').join('')+'</div>'+
  '<div class="row"><button onclick="puente(0,1)">Puente de Palmas</button><button onclick="squareWalk();article(5)">Plaza Alta</button><button onclick="alternar9()" id="realce9"></button></div>'+
  '<p class="note">Recorrido virtual de unos '+Math.round(r.L)+' m sobre ejes de OpenStreetMap. Las fachadas, el mobiliario y el pavimento se recrean para dar escala. No representan un inventario de puertas, comercios ni itinerarios accesibles.</p>'+
  '<div class="fact"><small>Origen y límites</small><p>Contornos transformados del Catastro. Alturas de la malla IGN, sondeos y estimaciones. Pulsa una cubierta para ver su ficha.</p>'+

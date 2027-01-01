@@ -3,7 +3,7 @@ from html import escape as e,unescape
 from pathlib import Path
 import base64,json,re
 from .fuentes11 import nuevas
-from . import subsuelo,lugares,fuentes18,cronica18
+from . import subsuelo,lugares,fuentes18,cronica18,fuentes19,calles19
 from .capitulos11 import capitulos
 
 def limpio(t):
@@ -65,7 +65,8 @@ def generar(out):
     marca=re.search('<div class="brand">(<svg.*?</svg>)',visor)[1]
     cronica,citados=cronica18.generar(out,datos,fotos,marca)
     subsuelo.generar(out,datos,marca)
-    lugares.generar(out,datos,marca,citados)
+    calles,por_zona=calles19.generar(out,datos,fotos,marca,rutas)
+    lugares.generar(out,datos,marca,citados,por_zona)
     for pagina,testigo,valor in [('catedral14.js','/*cotas14*/{}',(out/'cotas14.json').read_text('utf-8').strip()),('catedral.html','{{marca}}',marca)]:
         p=out/pagina
         t=p.read_text('utf-8')
@@ -128,6 +129,8 @@ def generar(out):
             numero=int(k[1:])
             punto='capa'+str(max(1,numero)) if numero<=8 else ('capa5' if numero<=10 else 'capa2' if numero==11 else 'fragmento' if numero==12 else 'hueco' if numero==13 else 'bateria' if numero<=15 else 'polen')
             volver=f'<a href="subsuelo.html#{punto}">Abrir en el subsuelo ↗</a>'
+        if k in calles:
+            volver=f'<a href="calle-a-calle.html#{calles[k]}">Leer en Calle a calle ↗</a>'+volver
         if k in citados:
             volver=f'<a href="cronica.html#{citados[k]}">Leer la escena de la crónica ↗</a>'+volver
         lista.append(f'''<details class="prueba" id="{k}" data-era="{j}" data-grado="{e(r['grado'])}">

@@ -80,7 +80,7 @@ with sync_playwright() as pw:
     assert pg.locator('#foco').get_attribute('aria-pressed')=='true'
     if k=='ciguena':
         assert pg.locator('#vuelo17').is_visible()
-        for modo in ('planeo','batido','giro','auto'):
+        for modo in ('planeo','batido','giro','posada','auto'):
             pg.locator('#patron17').select_option(modo)
             pg.evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))')
     else:

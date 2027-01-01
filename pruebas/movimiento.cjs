@@ -110,3 +110,21 @@ for(const ritmo of [0,.5,1]){
  for(const d of [planeo,giro,batido])for(const a of d)assert(a.every(Number.isFinite));
  console.log('Planeo sostenido, maniobra de viraje y batido independientes')
 }
+{
+ const [p,volar,piezas]=montar('ciguena');
+ const caja=()=>new T.Box3().setFromObject(p,true);
+ volar(0,0,0,0,null,0,'planeo');
+ const enVuelo=caja();assert(enVuelo.max.x-enVuelo.min.x>2.1);
+ for(let i=0;i<=24;i++){
+   volar(i*.05,0,0,0,null,0,'batido',Math.min(1,i*.08),i/24);
+   for(const a of piezas)assert(a.geometry.attributes.position.array.every(Number.isFinite));
+ }
+ volar(1.3,0,0,0,null,0,'posada');p.updateMatrixWorld(true);
+ const b=caja(),pies=piezas.map(m=>new T.Box3().setFromObject(m,true)).filter(q=>q.min.y<-.46).sort((a,b)=>a.min.x-b.min.x);
+ assert(b.max.x-b.min.x<.34&&b.max.y>.32);
+ assert.equal(pies.length,2);
+ assert(pies[0].max.x<0&&pies[1].min.x>0);
+ for(const pie of pies)assert(Math.abs(.466+pie.min.y)<.003);
+ volar(0,0,0,0,null,0,'planeo');assert(caja().equals(enVuelo));
+ console.log('Pliegue, ambos apoyos separados y retorno al planeo comprobados')
+}

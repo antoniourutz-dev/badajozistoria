@@ -105,7 +105,7 @@ with sync_playwright() as pw:
         pg.goto(url.removesuffix('cronica.html')+'?motor=gl',wait_until='domcontentloaded')
         pg.wait_for_function("DB.filter(r=>r[4]===-12).length>=178")
         assert ev("DB.filter(r=>r[4]===-16).length")==32
-        assert ev("DB.filter(r=>r[4]===-14).length")==39
+        assert ev("DB.filter(r=>r[4]===-14).length")==len(json.loads((base/"data/lugares.json").read_text("utf-8")))
         assert ev("cronica18.every(k=>escenas18[k])")
         assert ev("Object.keys(escenas18).every(k=>DB.some(a=>a[4]===-16 && a[6]===k))")
         assert pg.locator('header a[href="cronica.html"]').count()==1

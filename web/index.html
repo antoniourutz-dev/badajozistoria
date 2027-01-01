@@ -350,7 +350,7 @@ dialog .x{float:right}#modalImg p{font-size:13px}
 <div id="tools7"><button onclick="estuario()">Río</button><button onclick="landing7()">Puerta</button><button onclick="go(5)">Plaza</button><button id="ldata" onclick="epoch(mode==='lidar'?'today':'lidar')">LiDAR</button><button id="ondas" title="Animar el agua" onclick="liveRipples=!liveRipples;state();msg(liveRipples?'Ondas activas en vistas cercanas':'Ondas en pausa')">Ondas</button></div><button id="luz8" type="button" aria-controls="panel8" aria-expanded="false">☼ Luz y visitas</button>
 <button type="button" id="menu10" onclick="menu10(0)">Explorar</button>
 <button id="camara15" hidden onclick="camara15()">Seguimiento ↻</button>
-<div id="mandos10" hidden><span id="vehiculo10"></span><span id="aire10"><button aria-label="Descender" data-altura="-20">−</button> <button aria-label="Ascender" data-altura="20">+</button> <button onclick="pausar10()" id="pausa10">Pausa</button></span><button id="persona10" hidden>Paseo automático</button> <button aria-label="Terminar visita" onclick="salir10()">Salir</button></div>
+<div id="mandos10" hidden><span id="vehiculo10"></span><span id="aire10"><button aria-label="Descender" data-altura="-20">−</button> <button aria-label="Ascender" data-altura="20">+</button> <button onclick="pausar10()" id="pausa10">Pausa</button></span><span id="vuelo19" hidden><button type="button" id="posar19" title="Posarse o despegar (P)" onclick="vuelo19.posar()">Posarse</button> <button type="button" id="ruta19" onclick="vuelo19.rutas()">Calles</button></span><button id="persona10" hidden>Paseo automático</button> <button aria-label="Terminar visita" onclick="salir10()">Salir</button></div>
 <span id="pieza8" hidden></span>
 <div id="panel8" hidden>
 <div class="row"><b>Badajoz a las <span id="hora8">16:30</span></b><button class="cerrar8" aria-label="Cerrar controles" id="fin8">×</button></div>
@@ -370,7 +370,7 @@ dialog .x{float:right}#modalImg p{font-size:13px}
 <aside><div id="tabs"><button id="walks">Historias</button><button id="landmarks">Lugares</button><button id="data">Ficha 3D</button></div><div id="paper"></div></aside></main>
 <dialog id="readbook"><div class="row">Badajozistoria · Ocho eras<button onclick="this.closest('dialog').close()">Volver a la ciudad ×</button></div><iframe title="Badajoz en ocho eras"></iframe></dialog>
 <dialog id="explora10" aria-labelledby="nombre10"><button class="x10" aria-label="Cerrar explorador" onclick="cerrarMenu10()">×</button><h2 id="nombre10">Recorrer Badajoz</h2><div id="pestanias10"><button onclick="tema10(0)">Volar y andar</button><button onclick="tema10(1)">8 eras en 3D</button><button onclick="tema10(2)">Historias</button></div><div id="vistas10"></div></dialog>
-<dialog id="guidebox"><button class="x" onclick="this.closest('dialog').close()">Cerrar ×</button><small>Versión de investigación · v18</small><h2>Una ciudad para recorrer</h2><a class="enlace11" href="cronica.html">Badajoz, de puerta en puerta · Leer la crónica ↗</a><a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="historia.html">Badajoz en 10 minutos · {{totalFichas}} fichas ↗</a><p><label><input id="stone7" type="checkbox" checked onchange="animate()"> Murallas interpretativas</label> · Las trazas seleccionadas siguen la cartografía de OpenStreetMap. Las alturas de los lienzos son una hipótesis de paisaje. Quedan por medir puertas, coronaciones y cambios de rasante. <button onclick="this.closest('dialog').close();wallNotes()">Ver controles</button></p><p>Elige «Río» para volar a los cuatro puentes. «Recorrido» los enlaza con la puerta y la plaza. «A pie» se sitúa en el tablero cuando el centro de la vista cae sobre un puente. Las alturas de paso, anchos de vías sin medida, árboles y bancos son aproximados. En el tablero puedes iniciar un paseo automático hacia la ciudad. Gira la vista con el ratón o el dedo. Al usar las flechas recuperas el control. La detección del borde del agua es orientativa. Los reflejos y las ondas en WebGL 2 son efectos visuales, sin simulación hidráulica. En WebGPU se usa una superficie sencilla.</p><div class="row"><button onclick="this.closest('dialog').close();startRoute()">Vuelo del casco</button><button onclick="this.closest('dialog').close();rutaRio()">Ruta del río</button></div>
+<dialog id="guidebox"><button class="x" onclick="this.closest('dialog').close()">Cerrar ×</button><small>Versión de investigación · v19</small><h2>Una ciudad para recorrer</h2><a class="enlace11" href="cronica.html">Badajoz, de puerta en puerta · Leer la crónica ↗</a><a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="historia.html">Badajoz en 10 minutos · {{totalFichas}} fichas ↗</a><p><label><input id="stone7" type="checkbox" checked onchange="animate()"> Murallas interpretativas</label> · Las trazas seleccionadas siguen la cartografía de OpenStreetMap. Las alturas de los lienzos son una hipótesis de paisaje. Quedan por medir puertas, coronaciones y cambios de rasante. <button onclick="this.closest('dialog').close();wallNotes()">Ver controles</button></p><p>Elige «Río» para volar a los cuatro puentes. «Recorrido» los enlaza con la puerta y la plaza. «A pie» se sitúa en el tablero cuando el centro de la vista cae sobre un puente. Las alturas de paso, anchos de vías sin medida, árboles y bancos son aproximados. En el tablero puedes iniciar un paseo automático hacia la ciudad. Gira la vista con el ratón o el dedo. Al usar las flechas recuperas el control. La detección del borde del agua es orientativa. Los reflejos y las ondas en WebGL 2 son efectos visuales, sin simulación hidráulica. En WebGPU se usa una superficie sencilla.</p><div class="row"><button onclick="this.closest('dialog').close();startRoute()">Vuelo del casco</button><button onclick="this.closest('dialog').close();rutaRio()">Ruta del río</button></div>
 <p>«Volar» abre la panorámica. Arrastra para orbitar y usa «Mover», Mayús o el botón derecho para desplazarte. La rueda, la pinza y los botones + y − varían la distancia. «A pie» sitúa los ojos a unos 1,74 m del terreno. Usa W, A, S, D, las flechas o los botones de pantalla. El visor intenta situarte en suelo libre y evita atravesar las paredes cargadas. Puede haber pasos bloqueados u obstáculos ausentes. Evita usarlo para planificar un trayecto real.</p><label><input id="walls" type="checkbox" checked> Evitar muros durante el paseo</label><p><label><input id="roofs" type="checkbox" checked onchange="animate()"> Proyectar la ortofoto del PNOA sobre las cubiertas actuales disponibles</label></p><p>La imagen se proyecta en vertical sobre superficies planas. Puede arrastrar sombras, vegetación o desplazamientos del tejado. En «Evidencia» se oculta la fotografía de las cubiertas.</p>
 <p>Pulsa una cubierta para ver sus datos. El modo de evidencia distingue casos singulares, malla de edificación, sondeos del IGN y alturas por plantas. En el sector de la plaza se han dibujado soportales, vanos, decoración, pavimento, cubiertas y detalles interpretativos. No hay un levantamiento exacto de cada hueco.</p>
 <p>Los botones del tiempo conservan la cámara. Desde el suelo se ve mejor el cambio de época al elevarse. La cobertura de cada plano o vuelo está limitada. Fuera de la imagen se muestra únicamente el terreno actual. La opción de huellas usa cuerpos actuales cuyo edificio tiene año catastral entre 1901 y el último año de la campaña. Puede haber cambios de forma, reformas o errores de fecha. Quedan fuera las construcciones desaparecidas, salvo el mercado modelado aparte en los vuelos de 1945–46 y 1956–57.</p>
@@ -623,11 +623,11 @@ function flash(o,f){
 }
 let lightHour=.52,lastDraw=0,slowFrames=0,lastPaint=0,lastPx=0,lastShadow='',glowTimer=0,fastMove=false;
 function speedControl(t){
- const moving=ride||bz9.auto||visita10.tipo&&!visita10.pausa&&visita10.tipo!=='persona'||autoKeys.size||pointers.size||passage;
+ const moving=ride||bz9.auto||visita10.tipo&&!visita10.pausa&&visita10.tipo!=='persona'&&vuelo19.estado?.fase!=='posada'||autoKeys.size||pointers.size||passage;
  if(moving&&lastPaint&&t-lastPaint>47)slowFrames=Math.min(5,slowFrames+1);
  if(!moving)slowFrames=0;
  fastMove=!!(moving&&slowFrames>1);
- const ratio=fastMove?Math.min(.74,740/Math.max(1,camW)):Math.min(devicePixelRatio,1.55);
+ const ratio=fastMove?vuelo19.activo()&&visita10.altura<16?Math.min(1,980/Math.max(1,camW)) :Math.min(.74,740/Math.max(1,camW)):Math.min(devicePixelRatio,1.55);
  if(lastPx!==ratio){viewer.setPixelRatio(ratio);lastPx=ratio}
  if(moving){clearTimeout(glowTimer);glowTimer=setTimeout(animate,215)}
  lastPaint=t
@@ -650,6 +650,7 @@ function draw(t){
  if(lastShadow!==k){sun.shadow.needsUpdate=true;lastShadow=k}}
  
  sun.castShadow=!fastMove&&dist<395&&(now()||marketOn());if(!sun.castShadow)lastShadow='';switchFloor();selectTiles();
+ if(vuelo19.estado?.espera&&vuelo19.activo()&&!vuelo19.pendiente(X,Z))animate();
  update7();mundo8(t);escena9(t);escena14();mostrarEra10();try{mirror7(t);viewer.render(scene,camera)}catch(e){if(api==='WebGPU'){restoreGL();return}throw e}rendered++;lastDraw=performance.now();
  if(!once&&active.some(n=>n.o.visible)){once=true;window.arranque=lastDraw-boot}
  $('estado').textContent=failed.length?'Fallos de lectura · '+failed.length:(inflight+queue.length+loadnum>0?'Cargando…':'')+' '+(years()?active.filter(n=>n.o.visible).length+' teselas · ':'')+api;
@@ -1550,6 +1551,7 @@ function squareWalk(){
  reset();mode='today';walk=true;dist=37;let [x,z]=loc(-34,10.5);X=x;Z=z;Y=0;yaw=-2.24;pitch=-.177;labels=false;state();mobile()
 }
 function searchPlace(a){
+ if(a[4]===-17){location.href='calle-a-calle.html#'+a[6];return}
  if(a[4]===-16){location.href='cronica.html#'+a[6];return}
  if(a[4]===-15)return ir14();
  if(a[4]===-14){location.href='lugares.html#'+a[6];return}
@@ -1635,7 +1637,7 @@ function move(a,b){parar9();passage=null;
  if(Math.abs(x)>.0001&&!walls(x,0))z=0;else if(Math.abs(z)>.0001&&!walls(0,z))x=0;else x=z=0}
  if(protect(X+x,Z+z)){const v=atCross(X,Z);if(v){let dt=x*v.br.co+z*v.br.si;x=dt*v.br.co;z=dt*v.br.si}else{x=0;z=0}} X+=x;Z+=z;bound();animate()
 }
-function zoom(f){if(visita10.tipo&&visita10.tipo!=='persona'){visita10.altura=clamp(visita10.altura*f,60,650);animate();return}if(walk)move(0,f<1?-1.8:1.8);else{dist=clamp(dist*f,12,51000);animate()}}
+function zoom(f){if(vuelo19.activo()){vuelo19.regular((f-1)*Math.max(4,visita10.altura));return}if(visita10.tipo&&visita10.tipo!=='persona'){visita10.altura=clamp(visita10.altura*f,60,650);animate();return}if(walk)move(0,f<1?-1.8:1.8);else{dist=clamp(dist*f,12,51000);animate()}}
 function footView(){passage=null;
  if(walk){walk=false;dist=95;pitch=.5;Y=5;state();return}
  if(now()&&atCross(X,Z)){let v=atCross(X,Z);puente(v.br.i,1);return}if(now()&&Math.hypot(X-2404,Z-1218)<32)return squareWalk();
@@ -1660,6 +1662,7 @@ cv.onpointerdown=e=>{if(ride){ride=false;state()}cv.setPointerCapture(e.pointerI
 cv.onpointermove=e=>{if(!pointers.has(e.pointerId))return;let p=pointers.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];
  if(Math.hypot(e.clientX-first[0],e.clientY-first[1])>4)shifted=true;
  if(pointers.size===2){let o=[...pointers].find(([id])=>id!==e.pointerId)[1],d=(x,y)=>Math.hypot(x-o[0],y-o[1])||1;zoom(clamp(d(...p)/d(e.clientX,e.clientY),.82,1.21))}
+ else if(vuelo19.activo()){vuelo19.girar(-dx*.006);pitch=clamp(pitch+dy*.005,-.23,1.1);animate()}
  else if(turn==='mover'||e.shiftKey||e.buttons===2)move(-dx*dist/camH,-dy*dist/camH);
  else{yaw-=dx*.006;pitch=clamp(pitch+dy*.005,walk?-1.45:.042,1.56);animate()}
  pointers.set(e.pointerId,[e.clientX,e.clientY])};
@@ -1681,7 +1684,7 @@ function startRoute(){
 }
 function keyDir(k){return ({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'})[k]||k}
 window.addEventListener('keydown',e=>{if(e.target.closest('input,select,dialog')||document.querySelector('dialog[open]'))return;
- if(e.repeat&&e.key===' '&&visita10.tipo){e.preventDefault();return}let a=keyDir(e.key.toLowerCase());if(tecla10(a,true)){e.preventDefault();return}if(a==='escape'&&visita10.tipo){salir10();return}if(['a','d','w','s'].includes(a)){autoKeys.add(a);animate()}else if(a==='+'||a==='=')zoom(.8);else if(a==='-')zoom(1.25);else if(a==='escape'){parar9();passage=null;ride=false;state();reveal()}else return;e.preventDefault()});
+ if(e.repeat&&(e.key===' '||e.key.toLowerCase()==='p')&&visita10.tipo){e.preventDefault();return}let a=keyDir(e.key.toLowerCase());if(tecla10(a,true)){e.preventDefault();return}if(a==='escape'&&visita10.tipo){salir10();return}if(['a','d','w','s'].includes(a)){autoKeys.add(a);animate()}else if(a==='+'||a==='=')zoom(.8);else if(a==='-')zoom(1.25);else if(a==='escape'){parar9();passage=null;ride=false;state();reveal()}else return;e.preventDefault()});
 window.addEventListener('keyup',e=>{tecla10(e.key.toLowerCase(),false);autoKeys.delete(keyDir(e.key.toLowerCase()))});window.addEventListener('blur',()=>{autoKeys.clear();visita10.tecla=''})
 for(let bt of buttons('[data-d]')){bt.onpointerdown=e=>{bt.setPointerCapture(e.pointerId);autoKeys.add(bt.dataset.d);animate()};bt.onpointerup=bt.onpointercancel=bt.onlostpointercapture=()=>autoKeys.delete(bt.dataset.d)}
 $('guide').onclick=()=>$('guidebox').showModal();
@@ -1703,4 +1706,4 @@ crossDefs.forEach((v,j)=>$('jump').add(new Option(v.name,j+21)));$('jump').add(n
 for(let k of modes){if(!standalone&&['da','ed'].includes(k)){let x=document.createElement('button');x.textContent=L[k].s+' · ficha';x.title='Original de consulta privada';x.onclick=()=>epoch(k);$('strip').append(x);continue;}let b=document.createElement('button');b.textContent=L[k].s;b.dataset.era=k;b.title=L[k].title;b.onclick=()=>epoch(k);$('strip').append(b)}
 $('book').onclick=async()=>{if(readyView)return menu10(1);let f=$('readbook').querySelector('iframe');if(!f.src)f.src=URL.createObjectURL(new Blob([await bytes('lecturas.html')],{type:'text/html;charset=utf-8'}));$('readbook').showModal()};
 bindSearch(searchPlace);
-</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="acabados16.js"></script><script src="plaza17.js"></script><script src="viaje.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>
+</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="acabados16.js"></script><script src="plaza17.js"></script><script src="viaje.js"></script><script src="vuelo19.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>

@@ -1,26 +1,36 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v18, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v19, en castellano.
+
+## Calle a calle
+
+[Leer las 42 historias](https://badajozistoria.vercel.app/calle-a-calle.html) · [El mercado de la Plaza Alta](https://badajozistoria.vercel.app/calle-a-calle.html#plaza-alta) · [San Agustín y el cólera](https://badajozistoria.vercel.app/calle-a-calle.html#san-agustin) · [La juguetería de la Soledad](https://badajozistoria.vercel.app/calle-a-calle.html#soledad)
+
+Cada párrafo remite a sus fichas. Se puede seguir un tema a lo largo del tiempo o limitar el paseo a una era. El selector mantiene los filtros en el enlace de lectura. [Fuentes y cuestiones pendientes](documentacion/investigacion-v19.md).
+
+[Volar entre las fachadas](https://badajozistoria.vercel.app/?vuelo=ciguena&calle=san-juan) o [ver el aterrizaje](https://badajozistoria.vercel.app/?vuelo=ciguena&calle=san-juan&posada=1). La cigüeña sigue el eje hasta que giras, pulsas **Libre** o acaba el tramo. Con **Calles** puedes elegir otro recorrido. A y D giran, W acelera, S frena. Q baja y E sube. Usa P para posarte o despegar, o el botón amarillo. Una vez en tierra puedes arrastrar para observarla. La barra espaciadora pausa el vuelo y Escape permite salir.
+
+El vuelo bajo se limita a la maqueta de hoy. Si un edificio se cruza en tu camino en vuelo libre, gana altura o gira. La comprobación de apoyo tiene en cuenta el suelo, el agua y las cubiertas visibles y omite parte de los adornos y del mobiliario.
 
 ## Badajoz, de puerta en puerta
 
 [Empieza la crónica](https://badajozistoria.vercel.app/cronica.html) o abre directamente [la negociación desde una barca](https://badajozistoria.vercel.app/cronica.html#la-barca), [el trigo de Menacho](https://badajozistoria.vercel.app/cronica.html#trigo), [el título de Felisa](https://badajozistoria.vercel.app/cronica.html#felisa) o [el regreso a la plaza](https://badajozistoria.vercel.app/cronica.html#regreso).
 
-Ocho capítulos, 32 escenas, 130 párrafos con referencias y 143 fichas distintas en la crónica. El índice busca por nombre o frase y el enlace de lectura permite volver al mismo párrafo. Las 39 entradas de lugar y las ocho eras del visor enlazan al relato. [Fuentes, método y cuestiones abiertas](documentacion/investigacion-v18.md).
+Ocho capítulos, 32 escenas, 130 párrafos con referencias y 143 fichas distintas en la crónica. El índice busca por nombre o frase y el enlace de lectura permite volver al mismo párrafo. Las 52 entradas de lugar y las ocho eras del visor enlazan al relato. [Fuentes, método y cuestiones abiertas](documentacion/investigacion-v18.md).
 
 ## La Plaza Alta y las calles
 
 [Entra en la Plaza Alta](https://badajozistoria.vercel.app/?plaza=0) y compara los cuatro puntos de vista. El [taller de fotogrametría](https://badajozistoria.vercel.app/plaza.html) muestra los alzados y la nube dispersa en escala relativa. [Observaciones, límites, derechos y huecos](documentacion/registro-v17.md).
 
-En [San Juan](https://badajozistoria.vercel.app/?calle=san-juan&edificio=13709), recorre las fachadas con las flechas del panel. También hay paradas en Moreno Zancudo, Menacho, Montesinos y Vasco Núñez. En el [visor de la cigüeña](https://badajozistoria.vercel.app/figuras.html#ciguena) se pueden comparar batido, planeo y viraje.
+En [San Juan](https://badajozistoria.vercel.app/?calle=san-juan&edificio=13709), recorre las fachadas con las flechas del panel. También hay paradas en Moreno Zancudo, Menacho, Montesinos y Vasco Núñez. En el [visor de la cigüeña](https://badajozistoria.vercel.app/figuras.html#ciguena) se pueden comparar batido, planeo, viraje y postura en reposo.
 
 ## Leer la ciudad
 
-[Badajoz en 10 minutos](https://badajozistoria.vercel.app/historia.html) recorre las ocho eras desde la Muela. Cada párrafo permite abrir sus evidencias sin perder el hilo. El [índice de 178 fichas](https://badajozistoria.vercel.app/historia.html#fuentes) permite buscar por lugar, época y grado de evidencia. Los enlaces a cada ficha son estables, por ejemplo [M18](https://badajozistoria.vercel.app/historia.html#M18). La lectura funciona sin WebGL.
+[Badajoz en 10 minutos](https://badajozistoria.vercel.app/historia.html) recorre las ocho eras desde la Muela. Cada párrafo permite abrir sus evidencias sin perder el hilo. El [índice de 211 fichas](https://badajozistoria.vercel.app/historia.html#fuentes) permite buscar por lugar, época y grado de evidencia. Los enlaces a cada ficha son estables, por ejemplo [M18](https://badajozistoria.vercel.app/historia.html#M18). La lectura funciona sin WebGL.
 
 [Ocho capas bajo los pies](https://badajozistoria.vercel.app/subsuelo.html) sigue el sondeo de 1996 en la Puerta de Carros. Gira los dos perfiles, aísla los estratos y abre las publicaciones desde cada nivel. Las formas son esquemáticas y no se pueden medir sobre el dibujo. [Capa 5](https://badajozistoria.vercel.app/subsuelo.html#capa5) · [El sitio de 1811](https://badajozistoria.vercel.app/subsuelo.html#bateria) · [El polen del Baluarte de Santiago](https://badajozistoria.vercel.app/subsuelo.html#polen)
 
-[Badajoz, lugar a lugar](https://badajozistoria.vercel.app/lugares.html) reúne 39 lugares y recorridos. Puedes escribir «Puerta de Palmas», filtrar por zonas, pasar de una ficha a otra y copiar las referencias. Dieciséis entradas abren una escena en el visor. La [ficha de Espantaperros](https://badajozistoria.vercel.app/lugares.html#espantaperros) permite pasar de los debates sobre la torre a la historia de la campana.
+[Badajoz, lugar a lugar](https://badajozistoria.vercel.app/lugares.html) reúne 52 lugares y recorridos. Puedes escribir «Puerta de Palmas», filtrar por zonas, pasar de una ficha a otra y copiar las referencias. Diecisiete entradas abren una escena en el visor. La [ficha de Espantaperros](https://badajozistoria.vercel.app/lugares.html#espantaperros) permite pasar de los debates sobre la torre a la historia de la campana.
 
 [San Juan, de las campanas al crucero](https://badajozistoria.vercel.app/catedral.html) enlaza las fases del edificio con las puertas, el reloj, la lámpara del Congreso y la [mudanza de las Descalzas](https://badajozistoria.vercel.app/catedral.html#mudanza). Puedes consultar las medidas de la [torre de San Juan](https://badajozistoria.vercel.app/?lugar=catedral) y entrar en las plazas de [López de Ayala](https://badajozistoria.vercel.app/?lugar=descalzas) y [Minayo](https://badajozistoria.vercel.app/?lugar=minayo).
 
@@ -66,6 +76,7 @@ El menú **Luz y visitas** incluye enlaces a tres visores de estudio.
 | /figuras.html | Visor interactivo de las cuatro figuras y acceso a sus recorridos |
 | /catedral.html | Historia de San Juan, plano de mediciones y mudanza de las Descalzas |
 | /historia.html | Las ocho eras y las evidencias de la lectura |
+| /calle-a-calle.html | Recorridos por ocho eras, oficios, familias, epidemias y batallas |
 | /lugares.html | Explorador de lugares, zonas y recorridos |
 | /subsuelo.html | Puerta de Carros, perfiles y hallazgos de otras excavaciones |
 | /atlas.html | Trece vistas y referencias de las tres hojas de reproducción restringida |
@@ -98,6 +109,9 @@ python3 pruebas/casco9.py
 python3 pruebas/viajes10.py
 python3 pruebas/lectura11.py
 python3 pruebas/cronica18.py
+python3 pruebas/calles19.py
+python3 pruebas/vuelo19.py
+node pruebas/ave19.cjs
 python3 pruebas/lugares13.py
 python3 pruebas/catedral14.py
 python3 pruebas/figuras15.py

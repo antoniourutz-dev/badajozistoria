@@ -1,0 +1,211 @@
+# muela|1|muela|La Muela|Antes de la ciudad|El viaje de un trozo de barro|Casas|dos-aguas
+A3|Empieza en lo alto. Mucho antes de que alguien escribiera Batalyaws, ya había aquí un poblado. Si intentas poner fecha a su primera casa, los números empiezan a escurrirse. Entre el 3000 y el 1700 antes de nuestra era caben también otros lugares, El Lobo y Las Crispitas. Cada yacimiento tiene su propio reloj.
+A4 U12|Baja ahora la ladera siguiendo una sola pieza. En 1978 apareció un fragmento de cerámica griega de figuras rojas. Fernando Valdés pensó que podía ser el pie de una crátera y que había rodado hasta allí.
+U12|El detalle cambia la historia de la casa. Si el fragmento llegó rodando, ¿cómo vamos a fechar por él las paredes que encontró al detenerse? Sabemos más de la edad de ese trocito de barro que de los muros que tenía al lado.
+
+# carros|1|carros|Puerta de Carros|350–150 a. C. y fase romana|¿Dónde dejarías la olla?|Casas Oficios|la-muela
+U05 U10|A ras de la pared hay un saliente. Puedes poner el pie encima para subir un peldaño. O puedes dejar allí una vasija. En la habitación de la Edad del Hierro que asomó en Puerta de Carros, los arqueólogos tuvieron que elegir entre esas dos lecturas.
+U10 U04|La concentración de recipientes cerca de la pared les hizo pensar en un vasar, una especie de estante. Lo que contenían se nos escapa. Sí quedaron carbones, ceniza y adobes quemados. El equipo vio señales de un incendio repentino. De quién estaba allí en ese momento, ni rastro.
+U11|Para encontrar una olla con sitio para encajar la tapa hay que cambiar de tiempo. En el mismo sector, ya en época romana, algunas conservan el borde negro de humo. Ni una receta escrita y, sin embargo, hay una huella de la cocina que todavía se puede ver.
+
+# banos|2|batalyaws|La primera cerca de Batalyaws|Siglos IX y X|Los albañiles que faltan en la fecha|Oficios Mercados|hacer-ciudad
+B1 B5|Si te preguntan quién fundó Badajoz, tienes un nombre, el emeritense Ibn Marwan, y una fecha de referencia, 875. Prueba ahora con otra pregunta. ¿Quién levantó los baños?
+B7|En la narración de al-Himyari aparecen los albañiles. Hay una cerca de tierra, un alminar de piedra y unos baños cerca de una puerta. Pero el emir que figura en ese pasaje es Abd Allah. Al-Bakri separa el primer permiso, el de Muhammad I, de otras peticiones posteriores.
+M08 B7|Sobre el papel es tentador dibujar la calle que unía las entradas y poner el mercado junto al camino. Existe una propuesta de ese recorrido. Lo que falta es poder andar por él y señalar con la mano dónde se entraba a los baños. Para eso, el relato de los constructores se queda corto.
+
+# herencias|2|batalyaws|Batalyaws|Entre los siglos IX y X|Qué hacer con una herencia|Familias Oficios|camino-cordoba
+V03|¿Cómo se reparte lo que deja una persona al morir? Entre las primeras noticias de quienes estudiaban en Badajoz hay gente que dedicó su saber precisamente a resolver ese problema. Una herencia podía necesitar a un especialista.
+V02|Un nombre permite seguir el viaje de uno de los hombres de leyes. Sulaymán ibn Qurayd vino de Mérida. Ibn Marwan lo hizo cadí, juez de la ciudad. Su formación lo llevó también a Córdoba.
+V03|Entre los libros que poseía uno de aquellos estudiosos había textos sobre los prisioneros. La frontera entra así en la historia de una biblioteca. Sabemos de qué trataban algunos de los libros. En qué casa se guardaban sigue siendo un misterio.
+
+# ismail|3|batalyaws|Badajoz y Córdoba|Siglo X · intervalo 930–1022|El juez que empezó con su padre|Familias Oficios|camino-cordoba
+V04|Un padre, un hijo y otro maestro. Para entrar en el Badajoz del siglo X tenemos esos tres nombres. Ismaíl aprendió aquí con Abu Suhula, su padre, y con Mundir ibn Hazm. Después siguió estudiando en Córdoba. Con el tiempo fue juez en Badajoz.
+V04 M09|El año que sí podemos anotar al lado de esta familia es 935, cuando murió el padre en la ciudad. Al año siguiente las noticias hablan de una expedición que salió de Badajoz contra los leoneses. De Ismaíl se ha perdido la pista entre un viaje y otro.
+V04 M10|En 973 vuelve a aparecer un nombre ligado al mando militar de Badajoz, el de Rā’iq ibn al-Ḥakam. Entre 930 y 1022 hay vidas que podemos seguir a trechos. La historia de estos años, anteriores a la taifa, sigue abierta.
+
+# montesinos|3|montesinos|Calle Montesinos|Badajoz andalusí · siglo XI|La espiral blanca de una jarra|Oficios Casas|taifa|montesinos
+K01|Para ver de cerca el trabajo de un alfarero conviene mirar el borde de una olla y la pared de una jarra. En una, un baño rojizo cubre el barro. En la otra, un trazo blanco sube en vertical o se enrosca en espiral.
+K01|A ese repertorio se llegó por dos caminos. Uno se abrió al excavar un aparcamiento en la calle Montesinos. El otro apareció por casualidad cerca de la Puerta del Pilar, en un testar, el lugar donde se tiraban desechos de alfarería. El estudio los reúne al hablar del Badajoz anterior a la entrada de los almorávides.
+K01 M12|En el Alpéndiz conocemos también los restos de una casa de la taifa. Tenemos hasta la vajilla para imaginar la mesa. Para ponerle aquella jarra en particular tendríamos que conocer un viaje que la excavación no cuenta.
+
+# silves|3|batalyaws|La ciudad de Ibn al-Sid|Siglo XI|Palabras de familia|Familias Oficios|los-hijos
+V05|Silves o Badajoz. ¿Qué ciudad habría que escribir junto al nombre de Ibn al-Sid? Las dos dicen algo distinto de él. De Silves procedía su familia. Él era pacense y en Badajoz sitúa Juan Antonio Pacheco el comienzo de sus estudios.
+V05|Entre las materias que aprendió aquí estaban la gramática, la poesía y el léxico. Prueba a escoger una palabra, averiguar qué significa y decidir luego dónde colocarla para que funcione en un verso. Las tres tareas caben en esa lista.
+V05|De la actividad intelectual en tiempos de al-Muzaffar queda también el recuerdo de una enciclopedia perdida. De un niño conocemos lo que estudiaba. De toda una enciclopedia nos falta el texto.
+
+# sagrajas|3|batalyaws|Badajoz y Sagrajas|23 de octubre de 1086|El rey que cambió de destinatario|Batallas|sagrajas
+V07|Un desafío de Alfonso VI pasó por manos del rey de Badajoz. Según las memorias del rey de Granada, al-Mutawakkil se lo transmitió al emir almorávide. Había recibido a las tropas cerca de la ciudad. El viernes 23, Alfonso fue derrotado en Sagrajas, la Zallaqa de los relatos árabes.
+V08|¿Cuántos hombres había llevado Alfonso? Circulan dos cifras difíciles de conciliar. Una síntesis recoge 60.000 y atribuye a Bernard Reilly unos 2.500 para el ejército cristiano. Falta cotejar la crónica de la primera y la edición de la segunda. Contar a los muertos con esos números sería otro error.
+V09|Años después, el rey de Badajoz necesitó ayuda frente a los propios almorávides. ¿A quién se la pidió? A Alfonso VI. El adversario del viernes de Sagrajas.
+
+# arrabal|4|asedio|La ladera oriental|Siglo XII|El barrio que faltaba a la salida|Casas Familias|el-asedio
+M14|Un muro te obliga a torcer. Otro paso conduce hacia un espacio cubierto por una bóveda. En el Metido, entre los patios y la ladera oriental, el ladrillo y la tierra apisonada sirven para seguir ese cambio de dirección.
+V11|Si miramos ahora hacia el este con los ojos de al-Idrisi, la sorpresa está fuera. El geógrafo habla de un arrabal tan grande que lo compara con la propia ciudad. Y lo describe despoblado a raíz de las revueltas.
+V11 M14|Es una comparación que cuesta olvidar al salir. El tamaño de una ciudad entera, sin sus vecinos. De la puerta se puede estudiar hasta la curva del paso. En cambio, con la descripción del barrio apenas podemos empezar a dibujar su contorno.
+
+# cerco|4|asedio|La ciudad y el recinto alto|1169|El asedio dentro de la ciudad|Batallas|el-rey
+E1|Entrar en Badajoz en 1169 fue solo la primera parte del asalto. Geraldo entró por sorpresa. Arriba seguían las fuerzas almohades, refugiadas en la Alcazaba. El rey de Portugal, Afonso Henriques, tuvo que ponerles cerco dentro de la ciudad.
+E2|En la versión de Ibn Sahib al-Sala, los defensores abrieron un paso en secreto. Salieron hombres por la abertura y entraron otros. El ejército que acudía en auxilio de los almohades era el de Fernando II de León. El rey portugués acabó prisionero.
+E3|En el momento de la lesión del rey los narradores se separan. Para Lucas de Tuy estaba huyendo. En la Crónica de los Veinte Reyes salía a combatir y aparece hasta un campo de centeno. Saber qué puerta señalar hoy sería mucho pedirles a dos relatos que discrepan incluso sobre hacia dónde iba el rey.
+
+# molino|5|consejo|El mercado y el molino|Siglos XIII a XVI|Si el molinero te deja esperando|Mercados Oficios|la-raya
+V13|Un molinero da hora y luego incumple la cita. ¿Le cuesta dinero dejar al cliente esperando? Una de las normas atribuidas al antiguo Badajoz prevé una pena. Lo difícil es explicar cómo ha llegado hasta nosotros.
+V13|Fray Antonio de Guevara decía que había comprado un pergamino a un librero que lo estaba deshaciendo. Y que el secretario del obispo de Badajoz se lo había robado. En su explicación aparecen tanto el molinero como las medidas del mercado. Domingo Domené discute el origen de las normas y pone en duda la aventura del pergamino.
+V12 V13|Una noticia de 1258 sí recuerda un fuero otorgado al concejo. Eso nos da un fuero. Para cobrarle al molinero la multa de esta historia aún nos falta probar que esa regla se aplicaba aquí.
+
+# pajaritos|5|pajaritos|Ermita de los Pajaritos|Siglo XVI|¿Dónde pintaba Morales?|Oficios Leyendas|el-caya
+M23|Hay un modo de seguir al pintor pacense Luis de Morales sin saber dónde guardaba sus pinceles. En la catedral, las tablas del retablo del Sagrario nos llevan a los años 1553 y 1554. Entre ellas destaca una Piedad.
+V30|En los Pajaritos la pista es otra pintura, la Virgen del Pajarito. A partir de ahí empiezan las versiones populares. Una coloca el taller de Morales en la ermita. Otra la convierte en su casa. En el relato de la visita, hasta Felipe II se acerca a verlo.
+M23 V30|Vuelve a mirar la pregunta del principio. Podemos seguir la obra de un pintor de un edificio a otro y seguir sin saber desde qué ventana veía él la calle. La visita del rey pertenece a la leyenda.
+
+# aprendiz|5|boticas|Badajoz · botica sin dirección conocida|5 de noviembre de 1631|¿Quién paga los zapatos?|Familias Oficios|la-raya
+K02|Un padre que teje paños está a punto de colocar a su hijo en casa de un boticario. El acuerdo dura cuatro años. El muchacho servirá en la botica y en la casa. Luis Méndez tendrá que enseñarle el oficio y, entre otras cosas, a destilar.
+K02|Luego vienen las cuentas pequeñas, las que en una familia importan mucho. Quién da de comer al aprendiz. Quién pone el calzado. Quién lo viste. Precisamente al llegar a esas condiciones, en la transcripción del contrato empiezan a abrirse agujeros.
+K02|Y queda una dificultad más. El texto llama al joven Blas, hijo de Simón Albarez. El pie de la imagen lo llama Manuel Gómez. La próxima vez que veas una escritura antigua, fíjate también en la línea que alguien puso debajo, siglos después.
+
+# diego|6|boticas|Badajoz · casa y botica|11 de julio de 1649|Seis años para aprender un oficio|Familias Oficios|plaza-fuerte
+K03|A Diego Palos, de unos quince años, le esperaban tres años de gramática. Había entrado a aprender el oficio de boticario. Juan Mejías se comprometió a formarlo durante seis años y la gramática ocuparía parte de la primera mitad.
+K03|El padre, Pedro Palos, se hacía cargo del vestido y el calzado. Al maestro le tocaba alimentar al muchacho. Y si al final de tanto tiempo Diego seguía sin saber lo bastante para presentarse a examen, su padre podría ponerlo en casa de otro boticario para que terminara de aprender.
+K02 K03|En casa del tejedor de 1631 se habían pactado cuatro años. En la de Diego, seis. Dos padres de la misma ciudad, dos contratos distintos y una pregunta que ninguno de los papeles contesta. ¿Qué fue de los muchachos después?
+
+# san-roque|6|san-roque|San Roque y San Lázaro|1646–1665|La guerra se sienta a comer|Casas Familias Batallas|la-linea
+V14|¿A quién tocaba dar de comer a un soldado? A la familia que lo alojaba. María Cruz Villalón relaciona aquella carga con el empobrecimiento y la marcha de vecinos. En 1646 ya se pedía que se construyeran cuarteles.
+V15|Durante el asedio portugués de 1658 los civiles trabajaron junto a los militares, en las defensas y en el aprovisionamiento. En las afueras, una ermita podía servir de posición al contrario. La investigadora explica así la destrucción de las de San Roque y San Lázaro.
+V15 V14|Cuando se acercó el socorro, las tropas portuguesas levantaron el cerco. Había terminado el asedio, pero seguía en pie la pregunta de la comida y la cama. En 1665 el duque de San Germán todavía tenía que ocuparse del alojamiento de los soldados.
+
+# descalzas|6|descalzas|Plaza de López de Ayala|11 de mayo de 1674|Cuatro coches con las cortinas echadas|Casas Oficios|plaza-fuerte|descalzas
+N22|A las dos de la tarde salieron cuatro coches cerrados con cortinas. Aquella mañana, después de los laudes, veintidós religiosas, una de ellas novicia, habían dado su conformidad al traslado de las Descalzas. El Santísimo viajó después, en procesión.
+N20|El lugar de destino había estado reservado para un hospital. Y el hospital de San Sebastián acabaría levantándose en el terreno que dejaban las religiosas, en el Campo de San Francisco. Para seguir el viaje de los coches, busca en el plano antiguo la casa del gobernador de las armas. Allí estaba el solar de destino.
+N24|En julio del año siguiente se convocó a quienes quisieran pujar por la obra de la iglesia. Alguien que solo conociera aquel proyecto tendría que imaginarla sin dos de sus piezas. La capilla mayor y la torre se dejaban para más adelante.
+
+# minayo|6|minayo|Campo de San Francisco · Minayo|1 de junio de 1674|La casa de las veintiuna alacenas|Casas Oficios|plaza-fuerte|minayo
+N23|Dos tornos, doce celdas, veintiuna alacenas y seis escaleras. Para volver a entrar en el convento que dejaron las Descalzas tenemos una llave singular, el inventario que se encargó cuando los patronos se hicieron cargo de la casa.
+N22 N23|En mayo habían salido los coches. En junio Jacinto Roque de Guzmán fue dejando por escrito lo que quedaba. Las veintiuna alacenas pertenecen a la casa que se vaciaba. Es fácil ponerlas por error en aquella a la que acababan de mudarse.
+N19 N20|En el callejero de Tirso Lozano el Campo de San Francisco se corresponde con la plaza de Minayo. Ese es el entorno en el que hay que buscar el terreno del antiguo convento. El edificio que ocuparía su lugar lleva otro nombre, San Sebastián.
+
+# sandoval|6|sandoval|Esquina de Sandoval · Bravo Murillo|1679|Una plaza, dos esquinas y un pregón|Oficios|la-linea
+K05|Para enterarse de lo que iba a hacerse en el fuerte de Pardaleras el 13 de mayo de 1679, bastaba con estar a tiempo en la plaza de San Juan. Había otras dos ocasiones de oír el anuncio, en la esquina de las Carnicerías y en la de la botica de Sandoval.
+K05 K04|Se pregonaban las condiciones de la reparación. Piedra y cal para los cimientos, hormigón para las tapias. El encargo acabó en manos de Francisco González Rabanales. La tasación ascendía a siete mil reales. ¿Por qué anunciar una obra militar al lado de una botica?
+K04|Porque por allí pasaba gente camino del Rastro, del mercado, de la Plaza Alta. Venegas propone buscar la esquina donde Bravo Murillo se encuentra con la prolongación de San Juan. En aquella ciudad, una buena dirección también servía para que corriera la voz.
+
+# carnicerias|6|carnicerias|Carnicerías y Ollerías|1672–1700|El pastelero de enfrente|Oficios Casas|la-linea
+K06|Para encontrar unas casas en 1672 había que echar a andar cuesta abajo desde la esquina de Sandoval hacia las Ollerías. La noticia sobre unas casas de Gonzalo de León toma como referencia la pendiente y el nombre de la botica.
+K06|En 1700 las casas que nos interesan caen en las Carnicerías. Hay de por medio veinticuatro ducados, una operación de crédito sobre los inmuebles y un hombre llamado Francisco Mejías. Al lado de su nombre figura el oficio de pastelero. Enfrente está, de nuevo, la botica.
+K04 K06|Así podemos asomarnos a la misma esquina desde dos calles distintas. ¿Dónde tenía el horno Francisco Mejías? Eso se lo guardó el papel.
+
+# santiago|6|santiago|Baluarte de Santiago|Febrero y marzo de 1811|Una orden al margen de la carta|Batallas Oficios|trigo
+V32|El 19 de febrero amaneció con niebla. En la batalla del Gévora, o de Santa Engracia, las tropas españolas acabaron dispersándose. Badajoz seguía sitiada. Para saber lo que eso significaba dentro de las murallas basta con seguir una partida de trigo.
+V18|El mayordomo Juan José Hiarte había comunicado al gobernador que se podía disponer de unas treinta fanegas de las rentas municipales. Rafael Menacho, el gaditano encargado de defender Badajoz, contestó en el margen del mismo escrito. Había que hacer con ellas lo mismo que con el trigo del pósito.
+V18 V19|La anotación lleva fecha de 3 de marzo. Al día siguiente Menacho murió en el baluarte de Santiago. Aquel mismo mes la plaza capituló ante Soult. En el margen queda una de las preguntas que el gobernador tuvo que resolver mientras aún había tiempo.
+
+# trinidad|6|trinidad|La Trinidad|Siglo XVII y abril de 1812|Las casas del otro lado de la línea|Casas Batallas|san-juan
+V16|Mira la curva del baluarte pensando en las casas. En uno de los trazados estudiados por María Cruz Villalón, el convento de la Trinidad y unas noventa viviendas quedaban fuera de la defensa. Otra solución, la de Francisco Domingo, ajustaba el baluarte al convento. Son casas que un proyecto dejaba fuera. Cuántas se demolieron es otra pregunta.
+M26 V19|El 6 de abril de 1812 la cuestión era cómo entrar. Al frente de quienes atacaban la brecha de la Trinidad iban granaderos portugueses. Mientras las bajas se acumulaban en las brechas, llegaron noticias de avances por la Alcazaba y San Vicente.
+V19 V21|El repliegue francés hacia San Cristóbal acabó en rendición. Dentro de la ciudad las tropas británicas saquearon y agredieron a la población. Para seguir lo que ocurrió hay que cambiar de documento. En lugar de líneas de defensa, la relación que firmó Bances da nombres y números de casa.
+
+# calle-rio|6|calle-rio|Calle del Río|6–8 de abril de 1812|Nueve heridos en una sola línea|Batallas Familias|san-juan
+K07|En el 27 de la calle del Río, José Campos. Casado, de Valencia de Alcántara, sesenta y tres años, muerto. En el 8, Jerónimo Sánchez. De Badajoz, sesenta y ocho años, herido grave. Son los números que figuran en la relación de entonces.
+K07 V21|Y de pronto el detalle se acaba. A continuación de Jerónimo, el autor despacha en una línea a otros nueve heridos de la misma calle. Hay nueve personas más en la cuenta y ni un solo nombre nuevo al que poder seguir.
+V21|El listado cubre desde las once de la noche del día 6 hasta las diez de la mañana del 8. Para toda la ciudad circulan desde 200–300 muertos o heridos hasta 4.000 muertos. La primera horquilla sigue sin obra original identificada y la segunda carece de relación que la sostenga. La cuenta de Ortiz separa 102 muertos, 23 heridos graves y otros 83 heridos. Su suma, 208, incluye a quienes seguían vivos.
+
+# vasco-nunez|6|vasco-nunez|Calle de los Cavios · Vasco Núñez|Abril de 1812|Los dos hombres del número 12|Batallas Casas|san-juan|vasco-nunez
+K08|En la relación de la calle de los Cavios hay un número que se repite. El 12 aparece junto a Vicente Sosa, soltero, de 36 años, muerto. Vuelve a aparecer junto a Abelino Morales, casado, de 30, herido grave. Los dos eran de Badajoz.
+K08 V21|A poca distancia en la página, el número 27. Antonio Botello, de 33 años, también de Badajoz, había muerto. La relación permite reunir a dos hombres bajo el mismo número. Ninguna palabra nos dice si se conocían.
+K32|Para ir a buscar la calle nos sirve la pista de Manuel Cuerpo Rocha. Entre los tramos que identifica con la actual Vasco Núñez figura Cabios, escrito con be. El paseo de hoy puede seguir esa pista. El número 12 de hoy no basta para encontrar a Vicente y a Abelino.
+
+# puerta-nueva|6|puerta-nueva|Calle de Puerta Nueva|Abril de 1812|De Astorga al número 18|Batallas Familias|san-juan
+K09|Del hombre que figura en el 40 podemos decir que se llamaba Isidoro Méndez, que era de Badajoz, que estaba casado y que murió con veinte años. Del siguiente muerto en la lista de Puerta Nueva, apenas que le calcularon unos cuarenta. Quien hizo la relación no pudo darle nombre.
+K09|Dos números seguidos, el 17 y el 18, acercan a Francisco Gragera y a Manuel Jorge. Francisco, de Badajoz, tenía 63 años. Manuel había nacido en Astorga, tenía 49 y estaba lejos de su lugar de origen. Ambos figuran como heridos graves.
+V20 K09|En la calle de San Juan aparece otro hombre natural de Astorga, Manuel Amás. Tenía 24 años y murió. Hasta ahí llega el parecido que nos permite establecer el documento. Compartir nombre y procedencia no demuestra que llegaran juntos a Badajoz.
+
+# sal|6|arias-montano|Calle de la Sal · Arias Montano|1812–1915|La calle que cambió de nombre|Batallas Oficios Casas|san-juan
+K10|En abril de 1812 murió Teresa Osuvia, pacense de 64 años. La relación la sitúa en el 13 de la calle de la Sal. En el 50 murió Antonio Medina, de 40, bajo los escombros de su propia casa. El recuento añade otra persona muerta sin identificar y seis heridos.
+K22|Ochenta años más tarde el nombre de la calle sobrevive entre paréntesis. En las ordenanzas municipales hay que buscarla por Arias Montano. Al lado, la indicación del nombre anterior permite reconocerla. Algo parecido les ocurre a las Comedias, que hay que buscar en Donoso Cortés.
+K27|En octubre de 1915 es ya en Arias Montano donde Francisco de Asís Villanueva pide abrir su botica. El 7 de octubre a mediodía llegan el alcalde y los tres subdelegados sanitarios. El permiso se firma ese día. El número que figura en el expediente es el 7.
+
+# san-agustin|7|san-agustin|Barrio de San Agustín|1833–1854|La tapia que estorbaba al barrio|Epidemias Familias Casas|la-estacion
+K14|En mayo de 1835 alguien quiso tirar la tapia del atrio de San Agustín. Imaginaba una plazoleta más ancha y más aire para el convento y las casas de al lado. Para convencer al lector, la petición impresa en el Boletín le pedía que recordase lo que había hecho allí el cólera.
+K11|Dos años antes habían faltado médicos hasta para contar a los enfermos. Se habilitó el Hospital Militar y se pidió que acudieran facultativos de la provincia. Los muertos sí se contaban. En tres días, 119 en la capital.
+K12 K14|¿Dónde golpeó más? Depende de la pregunta. El Boletín destacaba la enfermedad en San Agustín. Al estudiar las muertes de 1833, Rodríguez Flores encontró la mayor incidencia en San Juan. En 1854 fue San Agustín el que encabezó la mortalidad. Una cosa es cuántos enferman y otra cuántos mueren. Y la queja de la tapia, por sí sola, no demuestra que se llegara a tirar.
+
+# faroles|7|ayuntamiento|Paseo de la plaza principal|30 de mayo de 1835|Qué buenos eran aquellos malos faroles|Casas|la-estacion
+K15|En las noches oscuras se encendían los faroles del paseo de la plaza principal. Duraban unas dos horas. A los redactores del Boletín les parecía poca luz durante muy poco tiempo y lo habían criticado. Hasta que los faroles desaparecieron.
+K15|Entonces, con la plaza a oscuras, cambiaron de opinión. El sábado 30 de mayo de 1835 dejaron impresa una pequeña retractación. Ahora que faltaban, hasta aquella luz escasa les parecía un bien que habría valido la pena conservar.
+K14 K15|Entra en la página 204 y baja apenas unas líneas. Los mismos que echan de menos algo que se ha quitado de una plaza piden quitar una tapia para abrir otra en San Agustín. Pocas veces se ve discutir a una ciudad consigo misma en tan poco papel.
+
+# plaza-alta|7|plaza-alta|Plaza Alta|1836–1899|Antes del hierro, noventa cajones|Mercados Oficios Comercios|una-campana
+K17|Cacharros, queso, fruta, pan, pescado, aves. Al leer la lista de lo que se podía vender en la Plaza Alta, desconcierta la palabra que usaban para hablar de los puestos. Los llamaban cajones.
+K16 K17|Seis ya eran del Ayuntamiento. En 1836 se había pedido un mercado semanal y se pierde la pista de aquella petición. La escritura de julio de 1850 lleva los nombres de Antonio Castro y Benito Rincón, que se hicieron con la contrata en el segundo remate. Las obras empezaron en el último trimestre. Los seis puestos se convirtieron en noventa y hubo además dos galerías de venta.
+K17 M38|Cada día un celador debía revisar los puestos. Cuando imaginemos su ronda, quitemos de en medio el famoso mercado de hierro. Ese tardaría aún décadas en abrir. La inauguración fue el 17 de diciembre de 1899.
+M39 M40|El edificio dejó tan poco espacio que las protestas por la limpieza también acabaron en los papeles. Hoy, para ver la estructura que llenó esta plaza, hay que cruzar el Guadiana hasta el campus universitario.
+
+# montijo|7|hospitales|Hospitales extramuros y Montijo|1854|La familia que salió de Badajoz|Familias Epidemias Oficios|la-estacion
+K13|Ignacio Ordóñez de Adrián se quedó en Badajoz. Su mujer y sus hijos se fueron a Montijo. En plena epidemia de cólera, él había querido ponerlos a salvo y quedar libre para atender a quienes le pedían ayuda.
+K13|Así lo cuenta un escrito que acompaña a su solicitud de 1865. El papel lo sitúa en los hospitales provisionales de fuera de las murallas. También en el cementerio, de noche, pendiente de los entierros. Habían pasado once años y el objeto del documento era hacer valer sus servicios.
+K13 K12|En mitad de esa relación de méritos llega la noticia de Montijo. Allí murió su mujer. El escrito cuenta por qué se había separado la familia. Sobre la causa de aquella muerte guarda silencio.
+
+# penas|7|penas|Peñas, Morales y Trinidad|Diciembre de 1876|Cuando el correo tardó ocho días|Familias Casas|la-barquilla
+R1 R4|El agua entró en las calles de las Peñas, Morales y Trinidad. En la noche del 6 al 7 de diciembre Pimentel anotó que el nivel había empezado a bajar bruscamente poco después de las dos. De las familias rescatadas en las Peñas sabemos por lo que copió al día siguiente del periódico La Crónica.
+R1 R3|La pregunta era si habría aguantado el puente. El día 7, a las doce y media, salieron dos pescadores a la otra orilla. Para las cinco habían vuelto. Pimentel pudo anotar hasta el dinero con que los gratificó el Ayuntamiento, cincuenta duros. Sus nombres no los sabía.
+R4|El día 13 salió el primer tren con correspondencia hacia el interior. En Badajoz se recibió entonces el correo del día 5. Por una vez, podemos medir la espera de una ciudad por el retraso de una carta.
+
+# comedor|7|calle-rio|Calle del Río · Santa Ana|1890–1904|Una ración, varios precios|Comercios Familias Oficios|felisa
+V23|Dos personas podían ir a comer al mismo sitio de la calle del Río y pagar cantidades distintas por su ración. El precio dependía de los recursos de cada una. El comedor abrió cerca de Santa Ana el 8 de septiembre de 1890.
+V23|Para seguir la pista del dinero hay que salir del comedor. La Junta de Damas de la Económica lo apoyaba organizando bazares, bailes y novilladas. A la hora de contar quién contribuía a pagar aquellas comidas, habría que contar también a quienes acudían a divertirse.
+V23 K20|En el reparto municipal de 1892, la calle del Río compartía barrio con la Alameda y Chapín. El comedor siguió abierto hasta septiembre de 1904. De aquella dirección podemos recuperar el modo de pagar y los años de servicio. Todavía nos falta el menú.
+
+# estacion|7|estacion|De la Estación a La Corchuela|1892|El médico y las dos orillas|Epidemias Casas Oficios|el-tren
+K18|Un médico visita una casa. Si reconoce síntomas de una enfermedad contagiosa, ¿a quién tiene que avisar? Las ordenanzas de Badajoz le mandan dar parte a la alcaldía de inmediato. El servicio incluía asistencia a domicilio, inspección de los distritos y vacunación.
+K21 K23|Para saber cómo se organizaba ese trabajo hay que ir al final del texto. El apéndice reparte barrios y calles. En el cuarto distrito se pasa de Minayo a San Francisco. Para pasar de un barrio a otro dentro del sexto hace falta cruzar el Guadiana.
+K23|La Estación y las viviendas de la margen derecha están en el primero. La Corchuela y las casas de la izquierda, en el segundo. Dos orillas, un mismo distrito. El listado permite reconstruir el reparto de la ciudad. Los recorridos que hicieron sus médicos a domicilio quedan por buscar.
+
+# felisa|7|instituto|Instituto y Normal de Maestras|1890–1903|Lo que había detrás del título|Oficios|felisa
+V24|Felisa Juana de Dios Acedo Guerra superó el ingreso en junio de 1890. Estudió por libre. En septiembre de 1895 aprobó las pruebas de grado y el título lleva fecha de 30 de diciembre de aquel año. Fue la primera alumna que obtuvo el título de bachiller en el Instituto de Badajoz.
+V25|¿Qué hizo con él? Para saberlo, Ángel Zamoro siguió el expediente de esta pacense hasta una solicitud de mayo de 1897. Felisa pedía que se le reconocieran asignaturas. En el dorso, una breve anotación confirma que presentó el título de bachiller.
+V25|El siguiente título fue el de maestra superior. Se expidió en 1900. Al pie del recibí está la firma de Felisa, tres años después. Al abrir su expediente encontramos a una aspirante a alumna. Al cerrarlo, a una maestra.
+
+# san-juan|7|san-juan|Calle de San Juan|1907–1917|Una farmacia con dos cumpleaños|Comercios Oficios Epidemias|felisa|san-juan
+K25|En el número 31 de San Juan hubo una farmacia llamada El Globo. Si buscamos el día en que levantó la persiana, aparecen dos eneros separados por diez años. La biografía de su titular, el valenciano Vicente Domingo Sanchís, dice que abrió en 1907.
+K25 K24|El 25 de aquel mes ya consta la dirección en su solicitud de ingreso en la Beneficencia. Entrar en ese servicio significaba atender las recetas de los pobres del distrito a cualquier hora del día o de la noche. Tenían que llegar firmadas, escritas en castellano y sin abreviaturas.
+K25|Pasamos al expediente siguiente. Mismo farmacéutico, mismo número. Solicitud de apertura del 16 de enero de 1917. Inspección el 19, a las seis de la tarde. Consta hasta la hora y, sin embargo, seguimos sin saber si hubo dos trámites distintos o una fecha equivocada.
+K26|En la misma calle, otra pista. En 1908 Bienvenido García Ubierna solicitó abrir en el 51 y el 53. En 1917 Sandalio Huertas declaró el traspaso de la botica del 51. Del otro número, ni rastro en esa solicitud.
+
+# gevora|8|gevora|Gévora|Proyecto de 1954|Un banco o un abrevadero|Casas Familias Oficios|gevora
+I2|Puedes leer el plano fijándote solo en dónde iba a sentarse la gente. En las calles reservadas a los peatones aparecen bancos. En las plazas destinadas también a los animales hay abrevaderos. En el extremo occidental, la iglesia y el ayuntamiento se miran frente a frente.
+I1 I3|Carlos Arniches Moltó proyectó Gévora en 1954 para el Instituto Nacional de Colonización, durante el franquismo. En las viviendas para obreros hay tres dormitorios dobles. Dos miran al exterior y el otro al patio. Las casas se escalonan en dientes de sierra y carecen de las dependencias agrícolas de los colonos.
+I3 I4|¿Cuántas familias entraron? El programa inicial menciona 41 viviendas de obreros. En otras referencias aparecen 34 para braceros y un proyecto de 44 para obreros agrícolas. Antes de contar familias habría que casar las fases de obra con las entregas de llaves.
+
+# moreno-zancudo|8|moreno-zancudo|Moreno Zancudo y Concepción|Siglo XX|Llevarse la compra y pagar después|Comercios Mercados Familias|la-otra-orilla|moreno-zancudo
+V26|En el comercio que describe Roberto Alonso Asensio, la compra podía salir por la puerta antes de que entrara el dinero en la caja. Había una palabra para ese pago aplazado, la dita. Cliente y comerciante solían conocerse.
+V26|Para seguir el desplazamiento de las tiendas, baja desde la Plaza Alta por Moreno Zancudo. Continúa por Concepción y San Juan hasta la plaza de España. En ese recorrido caben años de cambios en la forma de comprar y en los sitios a los que acudía la gente.
+K28 V26|Si sigues hacia la estación aparecen dos calles importantes para el comercio, Virgen de la Soledad y Meléndez Valdés. En el camino, piensa en el contraste entre comprar a cuenta a quien te conoce y entrar en unos almacenes en los que hasta puedes subir de planta en ascensor.
+
+# palmas|8|palmas|Puerta de Palmas y Plaza Chica|Siglo XX|La clientela que venía de Portugal|Comercios Mercados|la-otra-orilla
+K28|En la Plaza Chica se iba sobre todo a por comida. Cerca quedaba el puente viejo. En la entrada de Puerta de Palmas, la geografía de la compra cambiaba. Allí se concentraban pequeños comercios que contaban especialmente con quienes venían de Portugal.
+K28|En el otro extremo del casco, la plaza de San Andrés, también conocida como Cervantes, miraba hacia otra salida. Por la Trinidad se iba hacia San Roque. Las puertas seguían sirviendo para explicar dónde convenía abrir una tienda.
+K28 V26|En ese mapa comercial de Badajoz basta recorrer el trayecto de una plaza a la otra para cambiar de clientela. Qué compró una familia concreta al cruzar la Raya, cuánto gastó, si volvió a la semana siguiente, habría que buscarlo en las cuentas de los propios comercios.
+
+# menacho|8|menacho|Menacho y el paseo de San Francisco|1892–años setenta|Palomitas en el lugar del cuartel|Comercios Mercados|la-otra-orilla|menacho
+K21|Antes de buscar los escaparates, busca la palabra Pozo. Así se llamaba antes la calle que las ordenanzas de 1892 ya registran como Menacho. En la misma lista aparecen la plaza de San Francisco y Vasco Núñez.
+K29|Al paseo de San Francisco daba la puerta principal del cuartel de ingenieros. Donde había estado el cuartel se instaló en 1970 Simago. Entre el bazar, la alimentación y la cafetería, la historia del comercio local conserva un detalle que cabe en la mano. Allí había palomitas.
+K29 V26|Mientras tanto, la apertura de nuevas vías y la llegada de Galerías Preciados estaban cambiando los recorridos de compra. La clientela se repartió también por las calles de alrededor. Menacho fue ganando el lugar que había tenido San Juan.
+
+# rotulos|8|vasco-nunez|Calle Vasco Núñez|Memoria recogida en 2023|La perfumería que se llamaba Lisboa|Comercios Oficios|la-otra-orilla|vasco-nunez
+K33|Hay una forma de volver a recorrer una calle que ha cambiado mucho. Prueba a escribir los nombres que recuerdas de los rótulos. En la lista de Manuel Cuerpo Rocha aparecen juntos la Pastelería Lusitana, Ultramarinos Jiménez y la Perfumería Lisboa.
+K33|Para calzarse, dos nombres más, Alonso y El Barato. Una lista hecha de memoria permite recuperar nombres que faltan en un plano de calles. Tiene también una trampa. Es fácil imaginar todas esas persianas levantadas el mismo sábado por la mañana.
+K33 K32|Faltan los anuncios y las matrículas de comercio que permitan saber cuáles coincidieron en el tiempo. Y en una calle que fue sumando tramos hasta cambiar de nombre, hace falta incluso averiguar qué tramo tenía en mente quien recordaba cada tienda.
+
+# soledad|8|soledad|Plaza de la Soledad, 2|De los almacenes a 2024|La puerta por la que ya no salen juguetes|Comercios Familias Oficios|la-otra-orilla
+K31 V26|Si de niño subiste en el ascensor de Las Tres Campanas, quizá tu recuerdo termine delante de los juguetes. Prueba a hacer el viaje al revés. Baja por la historia de los almacenes y te encontrarás con muebles, una sastrería, una carpintería y hasta una imprenta.
+K30|Al llegar al principio hay dos fechas. La Diputación sitúa en 1889 el almacén de telas de Luis Ramallo. El Colegio de Arquitectos fecha en 1899 la construcción del edificio de la plaza. Quizá negocio y casa tuvieron comienzos distintos. Falta la prueba que permita contarlo así. Después llegaron el incendio de 1912 y la reconstrucción entre 1916 y 1921.
+K31|La tienda cerró al público en 2003. En abril de 2024 se inauguró el hotel. Y aquí está la sorpresa para quien recuerde la juguetería. Las habitaciones se hicieron al fondo, en un edificio nuevo. Para entrar en el hotel hay que doblar hacia Duque de San Germán.
+
+# cerro-reyes|8|cerro-reyes|Cerro de Reyes|Noche del 5 al 6 de noviembre de 1997|Veintidós macetas|Familias Casas|cerro-de-reyes
+M29|En Cerro de Reyes el agua entró en las casas. Se cortaron la electricidad y el teléfono. También quedaron interrumpidos los accesos. En el recuerdo municipal de aquella noche de noviembre hay dos nombres que conviene pronunciar juntos, Rivillas y Calamón.
+M30|En los periódicos del día 7 aún había personas por localizar. El País daba 18 muertos en Badajoz y tres en Valverde de Leganés. El balance municipal posterior cuenta 22 en la capital y tres en Valverde. El total de 25 incluye a las dos poblaciones.
+M32|En un acto de recuerdo en Badajoz hubo veintidós macetas dedicadas a las víctimas. Se recordó también a quienes acudieron a ayudar. El número de la ciudad y el de las dos localidades se entienden de otra manera cuando uno ve el lugar reservado a cada ausencia.
+
+# campillo|8|campillo|El Campillo y El Brocense|1892–2026|La calle que falta por recorrer|Casas Oficios|regreso
+K19|En el callejero que acompañaba a las ordenanzas de 1892, la Plaza Alta y la de San José compartían barrio con Zapatería y El Brocense. Este último nombre llevaba una pista entre paréntesis. Antes, Cerrajería. Al pasar al barrio siguiente de la lista aparecían Campillo, Castillo y Concepción.
+V29|En diciembre de 2026 el Ayuntamiento volvió a reunir aquellos nombres al dar cuenta de las obras de El Campillo. Una de las novedades anunciadas era una calle que comunicaría El Brocense con la Plaza Alta. La urbanización estaba, según aquel balance, en su fase final.
+V29 K19|En los papeles de 1892 basta pasar una línea para cambiar de barrio. En los de 2026 se puede seguir el proyecto de un paso nuevo. Para ponerle fecha al primer paseo por esa calle nos falta aún la confirmación de que se abrió.

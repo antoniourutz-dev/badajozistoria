@@ -29,6 +29,7 @@ function mostrarToma15(){
  b.setAttribute('aria-label','Cámara en '+tomas15[n]+'. '+b.title)
 }
 function parar10(){
+ vuelo19.salir();
  const v=visita10,m=v.modelos[v.tipo];
  if(m)m.p.visible=false;
  v.tipo='';v.tiempo=0;v.inclina=0;v.ultimo=0;v.pausa=false;v.tecla='';v.prev=null;autoKeys.clear();
@@ -40,7 +41,7 @@ function pausar10(){
 function salir10(){
  const modo=visita10.tipo;parar10();parar9();passage=null;if(modo&&modo!=='persona'){dist=289;pitch=.6;Y=0;flyMode=false}state()
 }
-function elegir10(tipo){
+function elegir10(tipo,tramo=null,posada=false){
  $('explora10').close();$('fin8').click();
  if(tipo==='libre'){parar10();flyView();return}
  const a=tipo==='persona',v=visita10;
@@ -57,11 +58,13 @@ function elegir10(tipo){
  $('camara15').hidden=false;mostrarToma15();
  $('mandos10').hidden=false;$('vehiculo10').textContent=formatos10[tipo][0];
  $('aire10').hidden=a;$('pausa10').textContent='Pausa';$('persona10').hidden=!a;
+ if(vuelo19.activo())vuelo19.iniciar(tramo,posada);
  $('persona10').textContent=bz9.tramo?'Paseo automático':atCross(X,Z)?'Cruzar':'Caminar';
  state();mobile()
 }
 function tecla10(k,on){
  const v=visita10;if(!v.tipo||v.tipo==='persona')return false;
+ if(vuelo19.activo()&&vuelo19.tecla(k,on))return true;
  if(k===' '&&on){pausar10();return true}
  if(!['q','e'].includes(k))return false;
  if(on||v.tecla===k)v.tecla=on?k:'';animate();return true
@@ -73,6 +76,7 @@ function avanzar10(t){
  const a=modo==='persona',dt=v.ultimo?clamp((t-v.ultimo)*.001,0,.12):0;
  v.ultimo=t;v.dt=dt;
  if(document.hidden||document.querySelector('dialog[open]')){v.ultimo=0;return}
+ if(vuelo19.activo()){vuelo19.paso(t,dt);return}
  const [nombre,speed]=formatos10[modo],d=autoKeys;
  if(!a){
   const avance=v.pausa?0:dt;
@@ -94,6 +98,7 @@ function avanzar10(t){
 function camara10(h,eye,t){
  const v=visita10,modo=v.tipo;
  if(!modo)return;
+ if(vuelo19.activo()){vuelo19.camara();return}
  const {p,animar}=v.modelos[modo],a=modo==='persona';
  const vuelo=modo==='ciguena',flota=modo==='globo',j=v.toma||0;
  const desvio=a?[0,.87,1.57,2.88][j]:[0,.62,1.47,2.81][j];
@@ -151,18 +156,18 @@ function camara10(h,eye,t){
 // ya están en el sistema del visor. La explanada tiene su propia transformación.
 function pavimento15(cx,cz){
  let cache=visita10.firme;
- if(!cache||Math.hypot(cache.x-cx,cache.z-cz)>5.5||laneGroups.length!==cache.n){
+ if(!cache||Math.hypot(cache.x-cx,cache.z-cz)>3.4||laneGroups.length!==cache.n){
   const caras=[];
   for(const {o} of laneGroups){
    const geo=o.geometry;
    if(!geo.boundingBox)geo.computeBoundingBox();
    const b=geo.boundingBox;
-   if(b.max.x<cx-7||b.min.x>cx+7||b.max.z<cz-7||b.min.z>cz+7)continue;
+   if(b.max.x<cx-18||b.min.x>cx+18||b.max.z<cz-18||b.min.z>cz+18)continue;
    const a=geo.attributes.position.array;
    for(let i=0;i<a.length;i+=9){
     const x=a[i],z=a[i+2];
-    if(Math.max(x,a[i+3],a[i+6])<cx-7||Math.min(x,a[i+3],a[i+6])>cx+7||
-       Math.max(z,a[i+5],a[i+8])<cz-7||Math.min(z,a[i+5],a[i+8])>cz+7)continue;
+    if(Math.max(x,a[i+3],a[i+6])<cx-18||Math.min(x,a[i+3],a[i+6])>cx+18||
+       Math.max(z,a[i+5],a[i+8])<cz-18||Math.min(z,a[i+5],a[i+8])>cz+18)continue;
     const ax=a[i+3]-x,az=a[i+5]-z,bx=a[i+6]-x,bz=a[i+8]-z,d=ax*bz-az*bx;
     if(Math.abs(d)>.00001)caras.push({x,z,ax,az,bx,bz,inv:1/d,h:a[i+1],ha:a[i+4]-a[i+1],hb:a[i+7]-a[i+1]})
    }

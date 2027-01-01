@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calle a calle · La vida cotidiana de Badajoz</title>
+<meta name="description" content="Entra en una botica, atraviesa el mercado de la Plaza Alta y descubre quién vivía junto a las brechas. Historias de Badajoz con sus documentos y paseos en 3D.">
+<link rel="stylesheet" href="data/tipos.css">
+<link rel="stylesheet" href="calles19.css">
+<script src="calles19.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#lectura">Saltar a los relatos</a>
+<header><nav class="ancho" aria-label="Badajozistoria">
+<a href="/" class="marca">{{marca}} Badajozistoria</a>
+<a href="cronica.html">La crónica</a><a href="lugares.html">Lugares</a>
+<a class="verde" href="/?vuelo=ciguena&amp;calle=san-juan">Volar en 3D ↗</a>
+</nav></header>
+<main class="ancho">
+<section class="portada">
+<div class="titulo">
+<div class="rotulo">Badajoz &nbsp; / &nbsp; Vida cotidiana</div>
+<h1>Calle <i>a calle</i></h1>
+<p>¿Quién pagaba los zapatos de un aprendiz? ¿Qué pasó con la juguetería de la Soledad? Entra por la puerta que prefieras.</p>
+<div class="atajos"><a class="verde" href="#plaza-alta">Empezar en la Plaza Alta →</a><a href="#muela">Desde el principio ↓</a></div>
+</div>
+{{portada}}
+</section>
+<section class="selector js" id="buscar" aria-label="Filtrar las historias">
+<div class="filtros">
+<label>Buscar en las historias<input type="search" id="q" placeholder="San Juan, cólera, Diego…" autocomplete="off"></label>
+<label>Época<select id="era"><option value="">Todas las eras</option>{{eras}}</select></label>
+<button id="limpiar">Limpiar</button>
+</div>
+<div class="temas" role="group" aria-label="Escoger un tema">{{temas}}</div>
+</section>
+<div class="columnas" id="lectura">
+<aside>
+<div class="fijo">
+<div class="cuenta"><strong id="estado" role="status">{{cuenta}} relatos</strong><a class="js" href="#buscar">Filtrar ↑</a></div>
+<label class="movil js">Ir a otro relato<select id="destino"></select></label>
+<nav class="indice" id="indice" aria-label="Relatos por orden histórico">{{indice}}</nav>
+</div>
+</aside>
+<div class="hojas">
+<div class="hoja">
+<div id="vacio" hidden><h2>No hay coincidencias</h2><p>Prueba con una calle, una época más amplia o un apellido.</p><button class="verde" id="todo">Ver todos los relatos</button></div>
+{{relatos}}
+<nav class="pasar js" aria-label="Cambiar de relato"><a id="anterior" rel="prev"></a><a id="siguiente" rel="next"></a></nav>
+</div>
+<p class="limite">Los números de casa pertenecen a los documentos de cada época. El paseo en 3D sigue calles actuales y las fachadas son interpretativas. Las fechas dudosas y las leyendas se señalan junto al texto.</p>
+</div>
+</div>
+</main>
+<footer class="ancho"><a href="historia.html#fuentes">Todas las fichas</a><a href="cronica.html">La crónica</a><a href="lugares.html">Lugar a lugar</a><a href="#buscar" class="js">Volver a buscar ↑</a></footer>
+<dialog id="ficha" aria-labelledby="sobre">
+<form method="dialog"><strong id="sobre">Prueba del relato</strong><button autofocus>Cerrar ×</button></form>
+<div id="prueba"></div>
+</dialog>
+{{notas}}
+</body></html>
