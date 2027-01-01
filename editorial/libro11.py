@@ -3,7 +3,7 @@ from html import escape as e,unescape
 from pathlib import Path
 import base64,json,re
 from .fuentes11 import nuevas
-from . import subsuelo,lugares
+from . import subsuelo,lugares,fuentes18,cronica18
 from .capitulos11 import capitulos
 
 def limpio(t):
@@ -22,6 +22,7 @@ def fichas(s):
                       fuentes=[[limpio(nombre),unescape(url),limpio(detalle)] for url,nombre,detalle in links])
     assert len(datos)==56 and not datos.keys() & nuevas.keys()
     datos.update(nuevas)
+    fuentes18.revisar(datos)
     for k,r in datos.items():
         assert r['texto'] and r['titulo'] and r['fuentes'] and all(url.startswith('https://') and nombre and sitio for nombre,url,sitio in r['fuentes']),k
         assert r['grado'] in ['Documentado','Probable','Debatido','Leyenda','Tradición']
@@ -62,8 +63,9 @@ def generar(out):
     tipos=visor[ini:visor.index('*{box-sizing:border-box}',ini)]
     (d/'tipos.css').write_text(tipos,encoding='utf-8')
     marca=re.search('<div class="brand">(<svg.*?</svg>)',visor)[1]
+    cronica,citados=cronica18.generar(out,datos,fotos,marca)
     subsuelo.generar(out,datos,marca)
-    lugares.generar(out,datos,marca)
+    lugares.generar(out,datos,marca,citados)
     for pagina,testigo,valor in [('catedral14.js','/*cotas14*/{}',(out/'cotas14.json').read_text('utf-8').strip()),('catedral.html','{{marca}}',marca)]:
         p=out/pagina
         t=p.read_text('utf-8')
@@ -102,7 +104,7 @@ def generar(out):
         if j==5:excavar+='<a href="catedral.html">Una obra de siglos ↗</a>'
         partes.append(f'''<article id="era{j}"><div class="parada"><div class="meta">0{j} &nbsp; / &nbsp; {e(periodo)}</div>
           <div class="lugar">{e(nombre)}</div><h2>{e(titulo)}</h2>{foto}</div>
-          <div class="relato">{texto}<div class="acciones">{excavar}<a class="boton" href="data/lecturas.html#{idlibro}" data-libro="{idlibro}">Leer el relato largo</a><a href="/?era={j}">Ver escena 3D ↗</a>
+          <div class="relato">{texto}<div class="acciones">{excavar}<a class="boton" href="cronica.html#{cronica[j-1]}">Leer el capítulo completo</a><a href="data/lecturas.html#{idlibro}" data-libro="{idlibro}">Relato del cuaderno ↗</a><a href="/?era={j}">Ver escena 3D ↗</a>
           <a href="#fuentes" data-filtro="{j}">Fichas de la era</a></div></div></article>''')
     assert len(partes)==8
     for k,r in sorted(datos.items(),key=lambda z:z[1]['era']):
@@ -126,10 +128,12 @@ def generar(out):
             numero=int(k[1:])
             punto='capa'+str(max(1,numero)) if numero<=8 else ('capa5' if numero<=10 else 'capa2' if numero==11 else 'fragmento' if numero==12 else 'hueco' if numero==13 else 'bateria' if numero<=15 else 'polen')
             volver=f'<a href="subsuelo.html#{punto}">Abrir en el subsuelo ↗</a>'
+        if k in citados:
+            volver=f'<a href="cronica.html#{citados[k]}">Leer la escena de la crónica ↗</a>'+volver
         lista.append(f'''<details class="prueba" id="{k}" data-era="{j}" data-grado="{e(r['grado'])}">
         <summary><b>{k}</b><span><small>{e(meta)}</small>{e(r['titulo'])}</span></summary>
         <div class="detalle"><p>{e(r['texto'])}</p><ol>{fuentes}</ol><button class="copiar13" type="button" data-copiar="{k}">Copiar referencias</button>
-        <div class="acciones">{visitar}{volver}<a href="#era{j}">Volver a la era {j}</a><a href="data/lecturas.html#{enlace}">{origen} · lectura completa ↗</a></div></div></details>''')
+        <div class="acciones">{visitar}{volver}<a href="#era{j}">Volver a la era {j}</a><a href="data/lecturas.html#{enlace}">{origen} · cuaderno ↗</a></div></div></details>''')
     html=(out/'historia.html').read_text(encoding='utf-8')
     for key,v in dict(marca=marca,total=str(len(datos)),intro=fig('torre',True),nav=''.join(nav),opciones=''.join(opciones),capitulos=''.join(partes),fichas=''.join(lista)).items():
         assert '{{'+key+'}}' in html

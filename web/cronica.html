@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badajoz, de puerta en puerta · La historia en ocho capítulos</title>
+<meta name="description" content="Una casa en la Muela, una herencia en Lisboa y una barquilla en el Guadiana. Sigue la historia de Badajoz desde sus primeros pobladores hasta las calles de hoy.">
+<link rel="stylesheet" href="data/tipos.css">
+<link rel="stylesheet" href="cronica18.css">
+<link rel="preload" href="data/lectura-torre.jpeg" as="image">
+</head>
+<body id="principio">
+<a class="saltar" href="#la-muela">Saltar al primer capítulo</a>
+<header><div class="barra">
+<a class="marca" href="#principio">{{marca}} Badajozistoria</a>
+<a class="breve" href="historia.html">En 10 minutos</a>
+<a class="ciudad" href="/">Ciudad 3D ↗</a>
+<button id="letra" class="js" aria-pressed="false" aria-label="Letra grande" title="Letra grande">Aa</button>
+<a class="menu" href="#indice" data-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>Capítulos</a>
+</div>
+<div class="avance js"><div><a id="donde" href="#principio">Prólogo</a>
+<button type="button" id="guardar" title="Copiar un enlace al punto de lectura">Copiar enlace</button>
+<output id="porcentaje" aria-live="off">0 %</output></div><i></i></div>
+</header>
+<main>
+<section class="inicio">
+<div class="cubierta">
+<div class="sello">Historia de la ciudad</div>
+<h1>Badajoz,<br><em>de puerta<br> en puerta</em></h1>
+<p>Un agujero en una piedra. Un rey que no consigue salir. Dos pescadores que se atreven a cruzar cuando nadie sabe si queda puente.</p>
+<div class="entrada"><a class="empezar" href="#la-muela">Empezar a leer <span aria-hidden="true">↓</span></a><a href="historia.html">Versión de 10 min</a></div>
+<div class="duracion">8 capítulos <i></i> {{tiempo}} min de lectura <i></i> {{fichas}} fichas</div>
+</div>
+{{portada}}
+</section>
+<nav id="indice" aria-label="Capítulos y escenas">
+<div class="sello">De la Muela a El Campillo</div>
+<h2>Ocho capítulos</h2>
+<ol>{{indice}}</ol></nav>
+<div class="libro">{{articulos}}</div>
+<section class="salida">
+<div class="sello">Al cerrar el libro</div><h2>Vuelve a pisar la plaza.</h2>
+<p>Compara las Casas Coloradas con sus fotografías, pasea por los lugares de la crónica o sigue una de sus {{fichas}} fichas hasta el documento original.</p>
+<div class="entrada"><a class="empezar" href="/?plaza=0">Plaza Alta en 3D ↗</a>
+<a href="lugares.html">Lugar a lugar</a><a href="historia.html#fuentes">Las {{total}} fichas</a></div>
+</section>
+</main>
+<footer><span>Badajozistoria · Crónica de la ciudad</span>
+<a href="https://github.com/antoniourutz-dev/badajozistoria/blob/main/documentacion/investigacion-v18.md">Método y cuestiones abiertas</a>
+<a href="#principio">Volver arriba ↑</a></footer>
+<dialog id="ficha" aria-labelledby="tit-nota"><form method="dialog"><b id="tit-nota">Fuentes del párrafo</b><button autofocus>Cerrar ×</button></form><div id="dossier"></div></dialog>
+<dialog id="sumario" aria-labelledby="tit-indice"><form method="dialog"><b id="tit-indice">Capítulos y escenas</b><button>Cerrar ×</button></form>
+<div class="filtro"><label for="q">Buscar en la crónica</label><input id="q" type="search" autocomplete="off" placeholder="Felisa, Puerta de Palmas, 1812…" autofocus>
+<output id="estado" aria-live="polite"></output></div>
+<div id="lista"></div><div class="otras"><a href="historia.html">En 10 minutos</a><a href="historia.html#fuentes">Fuentes</a><a href="/">Ciudad 3D ↗</a></div>
+</dialog>
+{{notas}}
+<script src="cronica18.js"></script>
+</body></html>

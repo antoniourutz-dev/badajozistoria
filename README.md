@@ -1,6 +1,12 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v17, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v18, en castellano.
+
+## Badajoz, de puerta en puerta
+
+[Empieza la crónica](https://badajozistoria.vercel.app/cronica.html) o abre directamente [la negociación desde una barca](https://badajozistoria.vercel.app/cronica.html#la-barca), [el trigo de Menacho](https://badajozistoria.vercel.app/cronica.html#trigo), [el título de Felisa](https://badajozistoria.vercel.app/cronica.html#felisa) o [el regreso a la plaza](https://badajozistoria.vercel.app/cronica.html#regreso).
+
+Ocho capítulos, 32 escenas, 130 párrafos con referencias y 143 fichas distintas en la crónica. El índice busca por nombre o frase y el enlace de lectura permite volver al mismo párrafo. Las 39 entradas de lugar y las ocho eras del visor enlazan al relato. [Fuentes, método y cuestiones abiertas](documentacion/investigacion-v18.md).
 
 ## La Plaza Alta y las calles
 
@@ -10,11 +16,11 @@ En [San Juan](https://badajozistoria.vercel.app/?calle=san-juan&edificio=13709),
 
 ## Leer la ciudad
 
-[Badajoz en 10 minutos](https://badajozistoria.vercel.app/historia.html) recorre las ocho eras desde la Muela. Cada párrafo permite abrir sus evidencias sin perder el hilo. El [índice de 145 fichas](https://badajozistoria.vercel.app/historia.html#fuentes) permite buscar por lugar, época y grado de evidencia. Los enlaces a cada ficha son estables, por ejemplo [M18](https://badajozistoria.vercel.app/historia.html#M18). La lectura funciona sin WebGL.
+[Badajoz en 10 minutos](https://badajozistoria.vercel.app/historia.html) recorre las ocho eras desde la Muela. Cada párrafo permite abrir sus evidencias sin perder el hilo. El [índice de 178 fichas](https://badajozistoria.vercel.app/historia.html#fuentes) permite buscar por lugar, época y grado de evidencia. Los enlaces a cada ficha son estables, por ejemplo [M18](https://badajozistoria.vercel.app/historia.html#M18). La lectura funciona sin WebGL.
 
 [Ocho capas bajo los pies](https://badajozistoria.vercel.app/subsuelo.html) sigue el sondeo de 1996 en la Puerta de Carros. Gira los dos perfiles, aísla los estratos y abre las publicaciones desde cada nivel. Las formas son esquemáticas y no se pueden medir sobre el dibujo. [Capa 5](https://badajozistoria.vercel.app/subsuelo.html#capa5) · [El sitio de 1811](https://badajozistoria.vercel.app/subsuelo.html#bateria) · [El polen del Baluarte de Santiago](https://badajozistoria.vercel.app/subsuelo.html#polen)
 
-[Badajoz, lugar a lugar](https://badajozistoria.vercel.app/lugares.html) reúne 29 lugares y recorridos. Puedes escribir «Puerta de Palmas», filtrar por zonas, pasar de una ficha a otra y copiar las referencias. Dieciséis entradas abren una escena en el visor. La [ficha de Espantaperros](https://badajozistoria.vercel.app/lugares.html#espantaperros) permite pasar de los debates sobre la torre a la historia de la campana.
+[Badajoz, lugar a lugar](https://badajozistoria.vercel.app/lugares.html) reúne 39 lugares y recorridos. Puedes escribir «Puerta de Palmas», filtrar por zonas, pasar de una ficha a otra y copiar las referencias. Dieciséis entradas abren una escena en el visor. La [ficha de Espantaperros](https://badajozistoria.vercel.app/lugares.html#espantaperros) permite pasar de los debates sobre la torre a la historia de la campana.
 
 [San Juan, de las campanas al crucero](https://badajozistoria.vercel.app/catedral.html) enlaza las fases del edificio con las puertas, el reloj, la lámpara del Congreso y la [mudanza de las Descalzas](https://badajozistoria.vercel.app/catedral.html#mudanza). Puedes consultar las medidas de la [torre de San Juan](https://badajozistoria.vercel.app/?lugar=catedral) y entrar en las plazas de [López de Ayala](https://badajozistoria.vercel.app/?lugar=descalzas) y [Minayo](https://badajozistoria.vercel.app/?lugar=minayo).
 
@@ -91,6 +97,7 @@ python3 pruebas/recorrido.py
 python3 pruebas/casco9.py
 python3 pruebas/viajes10.py
 python3 pruebas/lectura11.py
+python3 pruebas/cronica18.py
 python3 pruebas/lugares13.py
 python3 pruebas/catedral14.py
 python3 pruebas/figuras15.py

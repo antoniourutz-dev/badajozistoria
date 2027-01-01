@@ -98,7 +98,7 @@ with sync_playwright() as pw:
  print('Perfiles, navegación, teclado, fichas y móvil OK')
  pg.goto(url+'lugares.html')
  pg.wait_for_function('document.fonts.status==="loaded" && document.body.classList.contains("activo")')
- assert ev('lugares.length===29')
+ assert ev('lugares.length')==len(json.loads((base/'dist/data/lugares.json').read_text('utf-8')))>=39
  assert pg.locator('article:visible').count()==1
  pg.set_viewport_size(dict(width=1250,height=860))
  foto('lugares13')

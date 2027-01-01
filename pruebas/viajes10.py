@@ -4,7 +4,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=Path(__file__).resolve().parents[1]
 total=len(json.loads((base/'dist/data/fichas.json').read_text('utf-8')))
-assert total>=145
+n_lugares=len(json.loads((base/'dist/data/lugares.json').read_text('utf-8')))
+assert total>=178 and n_lugares>=39
 class Local(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Local,directory=str(base/'dist')))
@@ -94,9 +95,13 @@ with sync_playwright() as pw:
     pg.wait_for_function(f"DB.filter(a=>a[4]===-12).length==={total}")
     assert ev("DB.filter(a=>a[4]===-13).length===8")
     ev("salir10();menu10(1)")
-    assert pg.locator('#vistas10 a.enlace11').count()==1
+    assert pg.locator('#vistas10 a.enlace11[href="cronica.html"]').count()==1
+    assert pg.locator('#vistas10 a.enlace11[href="historia.html"]').count()==1
     ev("cerrarMenu10()")
-    assert ev('DB.filter(a=>a[4]===-14).length===29')
+    assert ev('DB.filter(a=>a[4]===-14).length')==n_lugares
+    assert ev('DB.filter(a=>a[4]===-16).length')==32
+    pg.fill('#query','Felisa')
+    assert 'El título de Felisa' in pg.locator('#answers').inner_text()
     assert ev('Object.values(rutas13).filter(a=>a[1]).length===16')
     ev("verLugar13('espantaperros')")
     assert ev("!!$('paper').querySelector('a[href=\"lugares.html#espantaperros\"]')")

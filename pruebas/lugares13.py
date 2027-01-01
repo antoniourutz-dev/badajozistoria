@@ -24,7 +24,7 @@ class Documento(HTMLParser):
             assert a['id'] not in self.ids,(self.nombre,a['id'])
             self.ids.add(a['id'])
         if 'href' in a:self.links.append(a['href'])
-docs={p:Documento(p) for p in ['historia.html','lugares.html','subsuelo.html','catedral.html','data/lecturas.html']}
+docs={p:Documento(p) for p in ['cronica.html','historia.html','lugares.html','subsuelo.html','catedral.html','data/lecturas.html']}
 ids={v['id'] for v in lugares}
 assert ids<=docs['lugares.html'].ids and len(ids)==len(lugares)
 assert set(datos)<=docs['historia.html'].ids
@@ -52,6 +52,9 @@ for pagina,d in docs.items():
 codigo=(root/'historias10.js').read_text('utf-8')
 rutas=json.JSONDecoder().raw_decode(codigo.split('const rutas13=')[1])[0]
 assert set(rutas)==ids
+escenas=json.JSONDecoder().raw_decode(codigo.split('const escenas18=')[1])[0]
+assert len(escenas)==32 and escenas.keys()<=docs['cronica.html'].ids
+assert len([a for a in docs['lugares.html'].links if a.startswith('cronica.html#')])==len(ids)
 for v in lugares:
     titulo,punto=rutas[v['id']]
     assert titulo==v['lugar']
