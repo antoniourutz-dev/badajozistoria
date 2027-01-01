@@ -139,3 +139,12 @@ a.enlace11:hover,header a.portada11:hover{background:#883f27;color:white}
 
 #paper .volar19,body:has(#stage.ave19) #paper .andar19{display:none}
 body:has(#stage.ave19) #paper .volar19{display:revert}
+#stage.ave19 #tips{bottom:94px;pointer-events:none;max-width:min(500px,80%);width:max-content}
+@media(max-width:600px){#stage.ave19 #tips{bottom:136px}}
+#alzado20{width:min(94vw,850px);padding:clamp(12px,2.4vw,25px);background:#fffdf6}
+#alzado20 .row{margin-bottom:16px}
+#alzado20 .row button:last-child{margin-left:auto}
+#alzado20 h2{margin:.16em 0 .4em;font-size:clamp(20px,4vw,29px)}
+#alzado20 canvas{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain;background:#f9f6ec;border:1px solid #ddd7c8}
+#alzado20 p{font-size:.87rem;margin:.5em 0;line-height:1.42}
+#resumen20{font-weight:bold}

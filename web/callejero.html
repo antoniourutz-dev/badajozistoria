@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los nombres de Badajoz · Callejero histórico</title>
+<meta name="description" content="Busca una calle de Badajoz por sus nombres, consulta el reparto de distritos de 1892 y las equivalencias de Tirso Lozano, y recorre las fachadas en 3D.">
+<link rel="stylesheet" href="data/tipos.css">
+<link rel="stylesheet" href="callejero20.css">
+<script src="callejero20.js" defer></script>
+</head>
+<body>
+<header><nav>
+ <a class="marca" href="/">{{marca}} Badajozistoria</a>
+ <a href="calle-a-calle.html">Relatos</a><a href="lugares.html">Lugares</a><a class="boton" href="/">Explorar en 3D ↗</a>
+</nav></header>
+<main>
+ <div class="cabecera">
+  <div><small>Badajoz &nbsp; / &nbsp; Callejero histórico</small><h1>Los nombres <i>de la ciudad</i></h1></div>
+  <div id="cifras">Consultando las fuentes…</div>
+ </div>
+ <div class="busqueda">
+  <label for="q">Buscar por nombre actual o antiguo</label>
+  <div class="barra"><input id="q" type="search" placeholder="Prueba con Pozo, Sal vieja o Rastro…" autocomplete="off">
+  <select id="filtro" aria-label="Filtrar el índice"><option value="">Todo el índice</option>
+  <option value="actual">Índice catastral</option><option value="lozano">Cuadro de 1930</option><option value="sanidad">Distritos de 1892</option><option value="placas">Placas históricas</option><option value="municipal">Callejero municipal de 2020</option><option value="sin">Solo en los textos</option>
+  <option value="frentes">Con visita de fachadas</option><option value="pendiente">Sin mención histórica vinculada</option></select></div>
+ </div>
+ <div class="columnas">
+  <section aria-label="Resultados" id="lista"><div class="paginador">
+   <span id="cuantos" role="status"></span>
+   <div><button id="anterior" aria-label="Página anterior">←</button><button id="siguiente" aria-label="Página siguiente">→</button></div>
+  </div>
+  <div id="resultados"></div></section>
+  <article id="ficha" tabindex="-1"><noscript>Activa JavaScript para consultar el índice. También puedes leer los <a href="calle-a-calle.html">relatos por calle</a>.</noscript></article>
+ </div>
+ <details id="criterio"><summary>Cómo se ha hecho el cruce de fuentes</summary>
+  <p>El índice actual agrupa direcciones del término de Badajoz. Incluye urbanizaciones, diseminados y rótulos abreviados. Los recuentos se refieren a esta copia catastral. Una misma vía puede tener varias entradas.</p>
+  <p>«Documentado» se refiere a lo que se lee en cada publicación. La relación entre rótulos iguales o próximos en textos distintos es una identificación probable. Los nombres de tramos y las antiguas denominaciones se muestran juntos, sin convertir el orden de la lista en una cronología.</p>
+  <p>El primer testimonio procede de la transcripción del apéndice sanitario por Venegas Fito. El segundo es el cuadro de equivalencias de Lozano, que explica sus fuentes en las páginas 281 y 282. Se resumen las menciones y se regulariza la presentación de los nombres. Las referencias sin correspondencia clara permanecen separadas. Quedan por cotejar actas y padrones.</p>
+  <p>El Ayuntamiento anunció 52 placas. En la galería revisada hay 53 enlaces y 51 fotografías distintas. Dos imágenes se repiten. Cada pareja de nombres se lee en su foto, sin atribuirla a todos los portales. La presencia de dos rótulos en una pared documenta la intervención municipal de 2020. La fecha de uso del nombre antiguo requiere otros testimonios.</p>
+  <p>El cruce con el listado de Servicios Fiscales de 2020 conserva el tipo de vía y el poblado cuando se indica. Se comparan rótulos normalizados, sin distinguir acentos ni puntuación. Se avisa por separado cuando hay que omitir artículos o preposiciones. Se excluyen resultados ambiguos. El código y la página son referencias para localizar la entrada en esa edición.</p>
+  <p>La vía indicativa procede de cada cuerpo de la maqueta. El punto de observación se calcula en un eje próximo de <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap y colaboradores, ODbL 1.0</a>. Una esquina puede mirar a otra vía. Las fachadas de serie son interpretativas. <a href="metodo.html">Fuentes y método del relieve</a>.</p>
+ </details>
+</main>
+</body></html>

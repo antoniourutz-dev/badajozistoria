@@ -368,10 +368,16 @@ dialog .x{float:right}#modalImg p{font-size:13px}
 <button hidden id="lift" onclick="wideEra()" style="position:absolute;z-index:6;left:15px;top:88px;font-size:12px;padding:7px">Vista de conjunto ↗</button><div id="tips" hidden></div><div id="carga">Trazando las orillas del Guadiana…</div></section>
 <footer><div class="row"><span class="k">Viajar en el tiempo</span><button id="compare">1956–57 ↔ Hoy</button><button id="legacy" hidden>Huellas compatibles</button><button id="atlas">Fuentes</button></div><div id="strip"></div></footer></div>
 <aside><div id="tabs"><button id="walks">Historias</button><button id="landmarks">Lugares</button><button id="data">Ficha 3D</button></div><div id="paper"></div></aside></main>
+<dialog id="alzado20" aria-labelledby="nombre20"><div class="row"><button id="atras20" aria-label="Alzado anterior">←</button><button id="adelante20" aria-label="Alzado siguiente">→</button><button id="situar20" class="solid">Ir a este frente</button><button onclick="this.closest('dialog').close()" aria-label="Cerrar alzado">×</button></div>
+ <small>Alzado interpretativo</small><h2 id="nombre20"></h2>
+ <canvas id="dibujo20" role="img"></canvas><p id="resumen20"></p>
+ <p>Proyección del modelo sobre un plano. La longitud procede de la huella catastral transformada. Los vanos, materiales y adornos se interpretan. Falta el levantamiento de la fachada.</p></dialog>
 <dialog id="readbook"><div class="row">Badajozistoria · Ocho eras<button onclick="this.closest('dialog').close()">Volver a la ciudad ×</button></div><iframe title="Badajoz en ocho eras"></iframe></dialog>
 <dialog id="explora10" aria-labelledby="nombre10"><button class="x10" aria-label="Cerrar explorador" onclick="cerrarMenu10()">×</button><h2 id="nombre10">Recorrer Badajoz</h2><div id="pestanias10"><button onclick="tema10(0)">Volar y andar</button><button onclick="tema10(1)">8 eras en 3D</button><button onclick="tema10(2)">Historias</button></div><div id="vistas10"></div></dialog>
-<dialog id="guidebox"><button class="x" onclick="this.closest('dialog').close()">Cerrar ×</button><small>Versión de investigación · v19</small><h2>Una ciudad para recorrer</h2><a class="enlace11" href="cronica.html">Badajoz, de puerta en puerta · Leer la crónica ↗</a><a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="historia.html">Badajoz en 10 minutos · {{totalFichas}} fichas ↗</a><p><label><input id="stone7" type="checkbox" checked onchange="animate()"> Murallas interpretativas</label> · Las trazas seleccionadas siguen la cartografía de OpenStreetMap. Las alturas de los lienzos son una hipótesis de paisaje. Quedan por medir puertas, coronaciones y cambios de rasante. <button onclick="this.closest('dialog').close();wallNotes()">Ver controles</button></p><p>Elige «Río» para volar a los cuatro puentes. «Recorrido» los enlaza con la puerta y la plaza. «A pie» se sitúa en el tablero cuando el centro de la vista cae sobre un puente. Las alturas de paso, anchos de vías sin medida, árboles y bancos son aproximados. En el tablero puedes iniciar un paseo automático hacia la ciudad. Gira la vista con el ratón o el dedo. Al usar las flechas recuperas el control. La detección del borde del agua es orientativa. Los reflejos y las ondas en WebGL 2 son efectos visuales, sin simulación hidráulica. En WebGPU se usa una superficie sencilla.</p><div class="row"><button onclick="this.closest('dialog').close();startRoute()">Vuelo del casco</button><button onclick="this.closest('dialog').close();rutaRio()">Ruta del río</button></div>
-<p>«Volar» abre la panorámica. Arrastra para orbitar y usa «Mover», Mayús o el botón derecho para desplazarte. La rueda, la pinza y los botones + y − varían la distancia. «A pie» sitúa los ojos a unos 1,74 m del terreno. Usa W, A, S, D, las flechas o los botones de pantalla. El visor intenta situarte en suelo libre y evita atravesar las paredes cargadas. Puede haber pasos bloqueados u obstáculos ausentes. Evita usarlo para planificar un trayecto real.</p><label><input id="walls" type="checkbox" checked> Evitar muros durante el paseo</label><p><label><input id="roofs" type="checkbox" checked onchange="animate()"> Proyectar la ortofoto del PNOA sobre las cubiertas actuales disponibles</label></p><p>La imagen se proyecta en vertical sobre superficies planas. Puede arrastrar sombras, vegetación o desplazamientos del tejado. En «Evidencia» se oculta la fotografía de las cubiertas.</p>
+<dialog id="guidebox"><button class="x" onclick="this.closest('dialog').close()">Cerrar ×</button><small>Versión de investigación · v20</small><h2>Una ciudad para recorrer</h2><a class="enlace11" href="callejero.html">Callejero histórico y fachadas ↗</a>
+<p>En cada era puedes elegir «Volar bajo con la cigüeña». Gira para dejar el circuito. Pulsa P para posarte o despegar, Q para bajar y E para subir. En las interpretaciones históricas solo se recorren el relieve de referencia y los elementos reconstruidos. El cauce y el terreno son actuales.</p>
+<p>El vuelo de hoy tiene en cuenta árboles, bancos, farolas, pretiles y tirantes de la maqueta. Los volúmenes de colisión son aproximados. Faltan los tendidos urbanos y otros obstáculos.</p><a class="enlace11" href="cronica.html">Badajoz, de puerta en puerta · Leer la crónica ↗</a><a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="historia.html">Badajoz en 10 minutos · {{totalFichas}} fichas ↗</a><p><label><input id="stone7" type="checkbox" checked onchange="animate()"> Murallas interpretativas</label> · Las trazas seleccionadas siguen la cartografía de OpenStreetMap. Las alturas de los lienzos son una hipótesis de paisaje. Quedan por medir puertas, coronaciones y cambios de rasante. <button onclick="this.closest('dialog').close();wallNotes()">Ver controles</button></p><p>Elige «Río» para volar a los cuatro puentes. «Recorrido» los enlaza con la puerta y la plaza. «A pie» se sitúa en el tablero cuando el centro de la vista cae sobre un puente. Las alturas de paso, anchos de vías sin medida, árboles y bancos son aproximados. En el tablero puedes iniciar un paseo automático hacia la ciudad. Gira la vista con el ratón o el dedo. Al usar las flechas recuperas el control. La detección del borde del agua es orientativa. Los reflejos y las ondas en WebGL 2 son efectos visuales, sin simulación hidráulica. En WebGPU se usa una superficie sencilla.</p><div class="row"><button onclick="this.closest('dialog').close();startRoute()">Vuelo del casco</button><button onclick="this.closest('dialog').close();rutaRio()">Ruta del río</button></div>
+<p>«Volar» abre la panorámica. Arrastra para orbitar y usa «Mover», Mayús o el botón derecho para desplazarte. La rueda, la pinza y los botones + y − varían la distancia. «A pie» sitúa los ojos a unos 1,74 m del terreno. Usa W, A, S, D, las flechas o los botones de pantalla. El visor intenta situarte en suelo libre y evita atravesar las paredes cargadas. Puede haber pasos bloqueados u obstáculos ausentes. Evita usarlo para planificar un trayecto real.</p><label><input id="walls" type="checkbox" checked> Evitar muros y obstáculos durante el paseo</label><p><label><input id="roofs" type="checkbox" checked onchange="animate()"> Proyectar la ortofoto del PNOA sobre las cubiertas actuales disponibles</label></p><p>La imagen se proyecta en vertical sobre superficies planas. Puede arrastrar sombras, vegetación o desplazamientos del tejado. En «Evidencia» se oculta la fotografía de las cubiertas.</p>
 <p>Pulsa una cubierta para ver sus datos. El modo de evidencia distingue casos singulares, malla de edificación, sondeos del IGN y alturas por plantas. En el sector de la plaza se han dibujado soportales, vanos, decoración, pavimento, cubiertas y detalles interpretativos. No hay un levantamiento exacto de cada hueco.</p>
 <p>Los botones del tiempo conservan la cámara. Desde el suelo se ve mejor el cambio de época al elevarse. La cobertura de cada plano o vuelo está limitada. Fuera de la imagen se muestra únicamente el terreno actual. La opción de huellas usa cuerpos actuales cuyo edificio tiene año catastral entre 1901 y el último año de la campaña. Puede haber cambios de forma, reformas o errores de fecha. Quedan fuera las construcciones desaparecidas, salvo el mercado modelado aparte en los vuelos de 1945–46 y 1956–57.</p>
 <p>En 875 y siglo XI verás el relieve de hoy con referencias de lectura. El trazado antiguo del río y el perímetro de cada asentamiento siguen sin verificarse. En 1824 y 1873 el error de los controles es de decenas de metros. Consulta «Fuentes» en cada vista.</p>
@@ -639,7 +645,7 @@ function draw(t){
  let eye=walk?(onSquare(X,Z)?197.58:h+1.74):h+Y+dist*sp;
  if(walk){camera.position.set(X,eye,Z);camera.lookAt(X-si*cp,eye-sp,Z-co*cp)}
  else{camera.position.set(X+dist*cp*si,eye,Z+dist*cp*co);camera.lookAt(X,h+Y,Z)}
- camara10(h,eye,t);camera.near=visita10.tipo?.06:walk?.07:Math.max(.16,dist*.0025);camera.far=Math.max(4600,dist*5.2);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+ camara10(h,eye,t);camera.near=soledad20.corte()||(visita10.tipo?.06:walk?.07:Math.max(.16,dist*.0025));camera.far=Math.max(4600,dist*5.2);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  scene.fog.density=1.10/(dist*3.52+(walk?740:610));let w=now()&&hi;
  MON.visible=GAL.visible=w;PLA.visible=w&&!ev;MER.visible=hi&&marketOn();if(air)air.visible=hi&&now();
  const salto=walk?22:68;let sx=Math.round(X/salto)*salto,sz=Math.round(Z/salto)*salto;let sh=H(sx,sz)+3;
@@ -654,7 +660,7 @@ function draw(t){
  update7();mundo8(t);escena9(t);escena14();mostrarEra10();try{mirror7(t);viewer.render(scene,camera)}catch(e){if(api==='WebGPU'){restoreGL();return}throw e}rendered++;lastDraw=performance.now();
  if(!once&&active.some(n=>n.o.visible)){once=true;window.arranque=lastDraw-boot}
  $('estado').textContent=failed.length?'Fallos de lectura · '+failed.length:(inflight+queue.length+loadnum>0?'Cargando…':'')+' '+(years()?active.filter(n=>n.o.visible).length+' teselas · ':'')+api;
- $('pos').textContent=Math.round(673852+X)+' E  '+Math.round(4306756-Z)+' N · '+(walk?'A pie':(dist>=1000?(dist/1000).toFixed(1)+' km':Math.round(dist)+' m')+' de cámara');
+ $('pos').textContent=Math.round(673852+X)+' E  '+Math.round(4306756-Z)+' N · '+(walk?'A pie':vuelo19.activo()?'Altura sobre el suelo · '+visita10.altura.toFixed(1).replace('.',',')+' m':(dist>=1000?(dist/1000).toFixed(1)+' km':Math.round(dist)+' m')+' de cámara');
  $('n').style.transform='rotate('+yaw+'rad)';drawPins();if(typeof tourStep==='function')tourStep(t);wayfinding(t)
  let top=$('caption').offsetTop+$('caption').offsetHeight+10;
  if($('caption').offsetParent!==stageBox)top=$('caption').getBoundingClientRect().bottom-stageBox.getBoundingClientRect().top+8;
@@ -953,10 +959,14 @@ function projectBlocks(g){
  }return g
 }
 function linkBar(p,a,b,m,w,n=6){
+ if(p.userData.tablero20&&m===chalk7)obstaculos20.local(p,w<.2?'Tirante':'Pilono',a,b,w);
+ if(p.userData.tablero20&&m===iron7&&w===.05)obstaculos20.local(p,'Farola',a,b,.18);
  let v=V(...a),d=V(...b).sub(v),c=v.addScaledVector(d,.5),g=drum(p,m,w,w,d.length(),c.x,c.y,c.z,n);g.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return g
 }
 function bead(p,m,x,y,z,r,steps=9){return mesh(p,new T.SphereGeometry(r,steps,6),m,x,y,z)}
 function lamp7(p,x,y,z,g=1){
+ obstaculos20.local(p,'Farola',[x,y,z],[x,y+3.99*g,z],.18*g);
+ obstaculos20.local(p,'Farola',[x,y+3.48*g,z],[x,y+3.85*g,z],.31*g);
  const l=group(p);l.position.set(x,y,z);l.scale.setScalar(g);
  drum(l,iron7,.069,.138,1,0,.5,0,8);drum(l,iron7,.039,.072,2.4,0,2.15,0,8);
  for(let [at,rad] of [[.13,.173],[1,.105],[3.3,.14]])drum(l,iron7,rad,rad,.07,0,at,0,8);
@@ -984,6 +994,15 @@ function buildVault(p,s,e,y,half,rise,w,m,tint,rings=true){
 function bridge7(br){
  let p=group(scene),{len:L,w,at:Y,i:id}=br;
  p.position.set(br.x,0,br.z);p.rotation.y=-br.angle;
+ p.userData.tablero20=true;
+ for(let s of [-1,1]){
+  const t=s*(id===0?3.13:w*.5-.11),r=id===0?.27:.08;
+  for(let a=0;a<L;a+=4){
+   const b=Math.min(a+4,L);
+   for(let h of id===0?[.2,.56,.81]:[.54,1.1])
+    obstaculos20.local(p,'Pretil',[a,Y(a)+h,t],[b,Y(b)+h,t],r)
+  }
+ }
  function beam(a,b,m,z,h,thick,width){
  let y1=Y(a),y2=Y(b),k=block(p,m,(a+b)*.5,(y1+y2)*.5+h,z,Math.hypot(b-a,y2-y1)+.018,thick,width);k.rotation.z=Math.atan2(y2-y1,b-a);return k}
  function pier(x,w0,extra=0){
@@ -1019,6 +1038,7 @@ function bridge7(br){
  for(let k=9;k<L;k+=23.4)for(let side of [-1,1]){if(Math.abs(k-223.5)>8)lamp7(p,k,Y(k)+.68,side*3.12,.91)}
  for(let side of [-1,1]){
  let x=223.5,y=Y(x),z=5.1*side;
+ obstaculos20.local(p,'Garita',[x,y,z],[x,y+3.65,z],1.53);
  drum(p,stone7,3.53,2.75,2.4,x,y-1.2,z,8,pi/8);
  drum(p,trim7,3.58,3.56,.3,x,y-.14,z,8,pi/8);
  drum(p,stone7,1.35,1.4,3.5,x,y+1.75,z,8,pi/8);
@@ -1037,6 +1057,7 @@ function bridge7(br){
  }
  beam(0,L,con7,0,.10,.23,id===3?1.57:.8);
  for(let k=10;k<L;k+=32){
+ obstaculos20.local(p,'Farola',[k,Y(k),0],[k,Y(k)+7.8,0],.13);
  drum(p,iron7,.047,.128,7.8,k,Y(k)+3.9,0,7);
  for(let s of [-1,1]){linkBar(p,[k,Y(k)+7,0],[k,Y(k)+8,s*2.1],iron7,.05);block(p,glass7,k,Y(k)+7.97,s*2.08,.22,.11,.73)}}
  if(id===1){
@@ -1055,6 +1076,7 @@ function bridge7(br){
  linkBar(p,[x,158,side*12.7],[x,y+60,side*1.25],chalk7,2.15,8);
  linkBar(p,[x,y+42,side*3.85],[x,y+70,side*.1],chalk7,1.94,8);
  for(let k=3;k<L;k+=5.5)linkBar(p,[k,y-1.38,side*5.2],[k,y-.55,side*10.86],rust7,.18,4)}
+ obstaculos20.local(p,'Pilono',[x,y+60,0],[x,y+69.5,0],2.42);
  block(p,rust7,x,y+65,0,4.32,11,3.9);
  for(let i=0;i<16;i++)for(let side of [-1,1]){
  let r=(i+1)/16,f=side>0?116:132;
@@ -1118,6 +1140,13 @@ function makeSky7(){
  ctx.save();ctx.translate(a,b);ctx.scale(w*(.2+luck()),h*(.2+luck()));
  let g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#fff6e642');g.addColorStop(1,'#fffbef00');
  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()}}
+ // Cerrar la costura del cielo en el meridiano de la textura.
+ const tira=document.createElement('canvas');tira.width=128;tira.height=512;
+ const borde=tira.getContext('2d');
+ borde.drawImage(c,0,0,128,512,0,0,128,512);
+ const rampa=borde.createLinearGradient(0,0,128,0);rampa.addColorStop(0,'#000');rampa.addColorStop(1,'#0000');
+ borde.globalCompositeOperation='destination-in';borde.fillStyle=rampa;borde.fillRect(0,0,128,512);
+ ctx.save();ctx.translate(1536,0);ctx.scale(-1,1);ctx.drawImage(tira,0,0);ctx.restore();
  let tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
  riverSky=new T.Mesh(new T.SphereGeometry(3150,38,26),new T.MeshBasicMaterial({map:tx,side:T.BackSide,fog:false,depthWrite:false}));riverSky.renderOrder=-105;riverSky.frustumCulled=false;scene.add(riverSky)
 }
@@ -1246,11 +1275,12 @@ function plant7(model,patches){
  let color=new T.Color(palettes[Math.floor(luck()*palettes.length)]);
  let steep=luck()<.17?1.9:1;
  m.compose(vec.set(x,h+height*.5,z),v.identity(),sc.set(.86+r*.18,height+.1,.86+r*.18));trunk.setMatrixAt(j,m);
+ obstaculos20.barra('Tronco',x,h,z,x,h+height,z,.18*sc.x);
  m.compose(vec.set(x,h+up,z),v.identity(),sc.set(r,r*1.08*steep,r));f.setMatrixAt(j,m);f.setColorAt(j,color);
  for(let i=0;i<4;i++){let a=j+i*2.0944,t=i===0?0:.46;
  let scale=i===0?.85:.64;
  m.compose(vec.set(x+Math.sin(a)*r*t,h+up+r*(i===0?.32:-.11+luck()*.25),z+Math.cos(a)*r*t),v.setFromAxisAngle(V(0,1,0),a),sc.set(r*scale,r*scale*steep*(.8+luck()*.4),r*scale));
- leaf.setMatrixAt(j*4+i,m);leaf.setColorAt(j*4+i,color.clone().multiplyScalar(i===0?1.15:.76+luck()*.36))}
+ leaf.setMatrixAt(j*4+i,m);obstaculos20.copa(vec,sc);leaf.setColorAt(j*4+i,color.clone().multiplyScalar(i===0?1.15:.76+luck()*.36))}
  }
  let x=set.reduce((s,a)=>s+a[0],0)/n,z=set.reduce((s,a)=>s+a[2],0)/n;
  greenGroups.push({g,x,z,leaf,f,trunk});k+=n
@@ -1258,6 +1288,8 @@ function plant7(model,patches){
  let benches=group(scene),timber=mat('#986941');
  for(let [id,x,z] of model.places.banco){
  let obj=group(benches);obj.position.set(x,H(x,z),z);obj.rotation.y=-.54;
+ obstaculos20.local(obj,'Banco',[-.7,.4,.19],[.7,.4,.19],.335);
+ obstaculos20.local(obj,'Banco',[-.77,.82,.45],[.77,.82,.45],.17);
  for(let h of [0,.17,.34])block(obj,timber,0,.49,h,1.67,.074,.148);
  for(let y of [.72,.91])block(obj,timber,0,y,.45,1.68,.142,.066);
  for(let s of [-1,1])block(obj,iron7,.64*s,.26,.23,.082,.64,.405)}
@@ -1368,7 +1400,7 @@ function update7(){
  for(let [j,o] of planks.entries()){
  let b=crossDefs[j];o.visible=seen&&Math.hypot(X-b.x,Z-b.z)<Math.max(1450,dist*1.45+850)}
  for(let {g,x,z,f,leaf,trunk} of greenGroups){
- let d=Math.hypot(X-x,Z-z);g.visible=seen&&dist<6500&&d<Math.max(1060,dist*1.5+230);leaf.visible=!fastMove&&d<380&&dist<460;f.visible=!leaf.visible;trunk.visible=dist<1300&&d<870
+ let d=Math.hypot(X-x,Z-z);g.visible=seen&&dist<6500&&d<Math.max(1060,dist*1.5+230);leaf.visible=(!fastMove||vuelo19.activo())&&d<380&&dist<460;f.visible=!leaf.visible;trunk.visible=dist<1300&&d<870
  }
  for(let {o,x,z} of laneGroups)o.visible=seen&&dist<1560&&Math.hypot(X-x,Z-z)<Math.max(750,dist*1.29+320);
  benchSet.visible=seen&&dist<395;
@@ -1534,7 +1566,7 @@ function selectInfo(q){
 }
 function focusChoice(){if(!choice)return;let q=choice;reset();X=q.esteDm/10;Z=q.surDm/10;Y=q.altoDm/20;dist=104;pitch=.88;mode='today';state();mobile()}
 function places(){
- let a='<small>Explorador · 1.592 vías</small><h2>De la plaza al término</h2><p>Elige una parada o escribe una dirección arriba. Los destinos exteriores se sitúan por las direcciones del Catastro.</p>';
+ let a='<small>Explorador · 1.592 entradas</small><h2>De la plaza al término</h2><a class="enlace11" href="callejero.html">Callejero histórico y fachadas ↗</a><div class="row"><button onclick="soledad20.visitar(2)">Las Tres Campanas</button><button onclick="soledad20.visitar(13)">Soledad, 13</button></div><p>Elige una parada o escribe una dirección arriba. Los destinos exteriores se sitúan por las direcciones del Catastro.</p>';
  a+=ribNav(-1)+'<div class="row"><button onclick="estuario()">Los cuatro puentes</button><button onclick="wallNotes()">Murallas</button></div>';a+=targets.map(([n,x,z,d],i)=>'<button class="linker" onclick="jumpTo('+i+')">'+textEsc(n)+' ↗<span>'+Math.round(673852+x)+' E · '+Math.round(4306756-z)+' N</span></button>').join('');
  read(a,'landmarks')
 }
@@ -1551,6 +1583,8 @@ function squareWalk(){
  reset();mode='today';walk=true;dist=37;let [x,z]=loc(-34,10.5);X=x;Z=z;Y=0;yaw=-2.24;pitch=-.177;labels=false;state();mobile()
 }
 function searchPlace(a){
+ if(a[4]===-18){location.href='callejero.html?id='+a[6];return}
+ if(a[4]===-19)return soledad20.visitar(a[6]);
  if(a[4]===-17){location.href='calle-a-calle.html#'+a[6];return}
  if(a[4]===-16){location.href='cronica.html#'+a[6];return}
  if(a[4]===-15)return ir14();
@@ -1561,7 +1595,7 @@ function searchPlace(a){
  if(a[4]>=100){if(a[4]===104)estuario();else puente(a[4]-100);return}if(a[4]>=0){go(a[4]);return}
  reset();let [name,x,z]=a;aim=[name,x,z,12];mode='today';X=x;Z=z;dist=220;Y=4;pitch=.88;yaw=.19;labels=true;
  let r=ST[a[6]];
- read('<small>Callejero · D. G. del Catastro</small><h2>'+textEsc(name)+'</h2><p>Hay '+r[3]+' registros de dirección en esta entrada. El destino es una dirección próxima al centro de ese conjunto.</p><p class="note">Nombre en la fuente · '+textEsc(r[4])+'</p><p>Pulsa un tejado para consultar su ficha. El callejero moderno no demuestra la antigüedad de este nombre.</p><button onclick="epoch(\'foto\')">Ver ortofoto</button>'+href('Catastro · Direcciones',src.ad),'data');state();mobile()
+ read('<small>Callejero · D. G. del Catastro</small><h2>'+textEsc(name)+'</h2><a class="enlace11" href="callejero.html?id='+a[6]+'">Nombres, documentación y fachadas ↗</a><p>Hay '+r[3]+' registros de dirección en esta entrada. El destino es una dirección próxima al centro de ese conjunto.</p><p class="note">Nombre en la fuente · '+textEsc(r[4])+'</p><p>Pulsa un tejado para consultar su ficha. El callejero moderno no demuestra la antigüedad de este nombre.</p><button onclick="epoch(\'foto\')">Ver ortofoto</button>'+href('Catastro · Direcciones',src.ad),'data');state();mobile()
 }
 function epoch(k){
  if(!L[k])return;parar10();visita10.era=-1;parar9();if(v8.corte)cerrar8();$('pieza8').hidden=true;v8.antigua=false;
@@ -1623,10 +1657,12 @@ function hit(x,z){
 function bound(){if(/^e[0-6]$/.test(mode)){X=clamp(X,125,3650);Z=clamp(Z,110,2800);return}X=clamp(X,-16330,40880);Z=clamp(Z,-33770,39910)}
 const walker=new T.Raycaster();
 function walls(x,z){
+ if(now()&&obstaculos20.peaton(X,Z,x,z))return true;
  const len=Math.hypot(x,z);if(len<.001)return false;
  const pos=V(X,onSquare(X,Z)&&now()?197.22:H(X,Z)+1.38,Z);
  walker.set(pos,V(x/len,0,z/len));walker.far=len+.26;
  let near=active.filter(n=>n.o.visible&&n._box.distanceToPoint(pos)<walker.far).map(n=>n.o);
+ if(soledad20.grupo&&Math.hypot(X-2126,Z-1314)<38)near.push(...soledad20.grupo.children);
  if(now()&&Math.hypot(X-1747,Z-1289)<15)near.push(...castillito.children);if(Math.hypot(X-2420,Z-1200)<116)for(let model of [PLA,GAL,MON,MER])if(model.visible)near.push(...model.children);
  if(templo14.torre.visible&&Math.hypot(X-2250,Z-1520)<110)near.push(...templo14.base.children,...templo14.torre.children);
  return walker.intersectObjects(near,false).length>0
@@ -1706,4 +1742,4 @@ crossDefs.forEach((v,j)=>$('jump').add(new Option(v.name,j+21)));$('jump').add(n
 for(let k of modes){if(!standalone&&['da','ed'].includes(k)){let x=document.createElement('button');x.textContent=L[k].s+' · ficha';x.title='Original de consulta privada';x.onclick=()=>epoch(k);$('strip').append(x);continue;}let b=document.createElement('button');b.textContent=L[k].s;b.dataset.era=k;b.title=L[k].title;b.onclick=()=>epoch(k);$('strip').append(b)}
 $('book').onclick=async()=>{if(readyView)return menu10(1);let f=$('readbook').querySelector('iframe');if(!f.src)f.src=URL.createObjectURL(new Blob([await bytes('lecturas.html')],{type:'text/html;charset=utf-8'}));$('readbook').showModal()};
 bindSearch(searchPlace);
-</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="acabados16.js"></script><script src="plaza17.js"></script><script src="viaje.js"></script><script src="vuelo19.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>
+</script><script src="arquitectura.js"></script><script src="ambiente.js"></script><script src="visita.js"></script><script src="soledad20.js"></script><script src="ciudad9.js"></script><script src="modelos15.js"></script><script src="acabados16.js"></script><script src="plaza17.js"></script><script src="viaje.js"></script><script src="eras20.js"></script><script src="obstaculos20.js"></script><script src="vuelo19.js"></script><script src="historias10.js"></script><script src="catedral14.js"></script><script>preparar10();article(5);init().then(entrada9).catch(e=>{console.error(e);$('carga').textContent='El visor requiere WebGL 2 o WebGPU. '+String(e.message)+'. Las historias y sus fuentes siguen disponibles.'});</script></body></html>

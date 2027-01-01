@@ -9,11 +9,11 @@ const leer=f=>fs.readFileSync(f,'utf8'), html=leer('index.html'),ciudad=leer('ci
 const parte=(f,i,j)=>{const a=f.indexOf(i),b=f.indexOf(j,a);assert(a>=0&&b>a);return f.slice(a,b)};
 const core=parte(html,'const grids=', 'let terrain=')+parte(html,'function parseGlb','function mapRoofs')+
  parte(ciudad,'const ruta9=', 'function arrancar9')+parte(ciudad,'function tramo9','function ir9')+
- leer('viaje.js').slice(leer('viaje.js').indexOf('function pavimento15'))+leer('vuelo19.js');
+ leer('viaje.js').slice(leer('viaje.js').indexOf('function pavimento15'))+leer('obstaculos20.js')+leer('vuelo19.js');
 const ensayo=()=>{
  const datos=f=>JSON.parse(fs.readFileSync('data/'+f+'.json','utf8'));
  const dec=new TextDecoder(),clamp=T.MathUtils.clamp,pi=Math.PI,V=(...a)=>new T.Vector3(...a),scene=new T.Scene();
- const vacio=()=>{},animate=vacio,msg=vacio,windowsUV=vacio,wintex=null;
+ const soledad20={},vacio=()=>{},animate=vacio,msg=vacio,windowsUV=vacio,wintex=null;
  const riverLevel=161.17;
  const bz9={ejes:new Map(datos('ribera').roads.map(([id,,,name,p])=>[id,{name,p}]))};
  const $=()=>({}),document={createElement:()=>({getContext:()=>({createRadialGradient:()=>({addColorStop:vacio}),fillRect:vacio})})};

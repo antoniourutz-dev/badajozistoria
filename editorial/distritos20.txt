@@ -1,0 +1,13 @@
+# Apéndice de las ordenanzas citado por Venegas Fito. Página impresa | distrito | barrio | clave y mención abreviada. Los índices catastrales son asociaciones editoriales.
+336|1|1|corregidores Corregidores;padres Padres;mesones Mesones;travesia Travesía de Mesones;1425 Plaza Alta;1488 Plaza de San José;norte Norte;415 Encarnación;zapateria Zapatería;245 El Brocense (antes Cerrajería)
+336|1|2|289 Castillo;1020 San Lorenzo;357 Costanilla;jarilla Jarilla;887 Peralillo;265 Campillo;concepcion Concepción;1007 San Gabriel;1044 Sepúlveda
+336|2|1|165 Arcoagüero;139 Amparo;242 Bravo Murillo (antes Álamo);84 Afligidos;231 Benegas;1082 Tardío;andres Plaza de San Andrés
+336|2|2|doblados Doblados;penas Peñas;1115 Trinidad;255 Calado;zarza Zarza;1026 San Sisenando;ronda Ronda
+336|3|1|1496 Plaza de la Soledad;agustin San Agustín;1485 Plaza de San Agustín;atocha Atocha;324 Céspedes
+336|3|2|corta Corta;rio Río;752 Melchor de Évora;alameda Alameda;1005 San Atón;785 Morales;325 Chapín
+336|4|1|cansado Cansado;697 Madre de Dios;382 Doctor Lobato;1006 San Blas;nueva Nueva;moraleja Moraleja;1161 Zurbarán (antes Lagares);1468 Plaza Minayo;nieto Moreno Nieto;calatrava Calatrava
+336|4|2|1486 Plaza San Francisco;755 Menacho (antes Pozo);1129 Vasco Núñez;1494 Plaza Santo Domingo;parque Parque;76 Abril;plazavieja Plaza Vieja;vicente Plaza de San Vicente;matadero Matadero;392 Dosma
+336|5|1|1038 Santo Domingo;922 Prim;plazacruz Plaza de la Cruz;428 Espronceda;501 De Gabriel;1029 Santa Lucía;lopez López de Ayala;480 Francisco Pizarro (antes Aduana);borja Borja
+337|5|2|magdalena Magdalena;constitucion Plaza de la Constitución;790 Muñoz Torrero (antes Gobernador);753 Meléndez Valdéz (antes Granado);larga Larga;167 Arias Montano (antes Sal);soledad Soledad;1017 San Juan;389 Donoso Cortés (antes Comedias);1028 Santa Ana;557 Hernán Cortés
+337|6|1|estacion Estación del ferrocarril y otras viviendas de la margen derecha del Guadiana
+337|6|2|corchuela La Corchuela y otras viviendas de la margen izquierda del Guadiana

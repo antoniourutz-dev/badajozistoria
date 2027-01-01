@@ -1,0 +1,81 @@
+# Clave de lectura o índice en calles.json | página impresa | entrada de Lozano | asociaciones resumidas. El orden de los nombres no da fechas.
+# Una letra identifica una mención sin vinculación segura a la ficha catastral.
+constitucion|282|Plaza de la Constitución|Campo de San Juan / Plaza del Rey o Real de Fernando VII / Plaza de Isabel II
+1433|282|Plaza de Cervantes|Campo de San Andrés
+1460|282|Plaza de López de Ayala|Plaza de las Descalzas
+1468|282|Plaza de Minayo|Campo de San Francisco
+1496|282|Plaza de la Soledad|Plaza de Fonseca (Pedro y Juan) / Fernando Mogollón
+cruz|282|Plaza de Alfonso XII|Campo de la Cruz
+1425|282|Plaza de Alfonso IX|Plaza Alta / Plaza del Concejo
+vieja|282|Plaza de Isabel la Católica|Plazuela Vieja
+1488|282|Plaza de San José|Plaza de la Cárcel
+reloj|282|Plaza del Reloj|Plaza de la Atalaya / Mesón del Rincón
+1417|282|Parque de Castelar|Campo del Presidio / Plaza de San Vicente / Campo de Santo Domingo
+76|283|Calle Abril|El autor asocia el nombre a Pedro de Abril, hacia 1600.
+84|283|Calle Afligidos|1.º Sanabria y capitán Vargas / 2.º Bárzenas / 3.º Berdello / 4.º Pedro de Mendoza / 5.º Puerto
+139|283|Calle Amparo|Polvillo / Garridas / Juan Alvarado
+165|283|Calle Arco Agüero|1.º Ollerías / 2.º Cementerio / 3.º Besana / 4.º y 5.º Olivo
+167|283|Calle Arias Montano|Sal nueva / Monteros / Almaraz / Aduana vieja / Miguel de Mendoza
+38|283|Avenida de Joaquín Costa|La Alameda
+231|283|Calle Benegas|Pantoja / Belmonte / Antonio Cabrero / Cojos Laneros / Chaparro / Pedro Gaon / Curuñeros
+242|283|Calle Bravo Murillo|1.º Pedro del Álamo / 2.º Gonzalo de León / 3.º Parra / 4.º Remedios viejos / Capachos
+255|283|Calle Calado|Portería de la Trinidad / Rinconada de los frailes / Peso de los cerdos
+calatrava|283–284|Calle Calatrava|Contaduría vieja / Bodega de los Canónigos / Ana de Thovar (segundo tramo)
+265|284|Calle Campillo|La Brecha
+272|284|Calle Cardenal Carvajal|Portería de Santa Lucía
+289|284|Calle Castillo|Mata
+324|284|Calle Céspedes|Íñigo de Argüello
+325|284|Calle Chapín|Juan Chapín Holgado / Alonso de Sarria
+concepcion|284|Concepción, alta y baja|Remedios / Hospital de la Concepción
+357|284|Calle Costanilla|Matos Sayores / Matadero
+359|284|Calle Cristóbal Oudrid|Calle Nueva / Deán viejo (Juan Ramos de Lorenzana) / Suero Vázquez
+501|284|Calle de Gabriel|Portería de las Descalzas / Rebolla (Catalina Rodríguez)
+382|284|Calle Doctor Lobato|Dosma / Carrasco
+389|284|Calle Donoso Cortés|Comedias / Dómine Galindo / Moscosos / Gobernador viejo / Namen / Monroy
+392|284|Calle Dosma|Peinados
+echegaray|284|Calle Echegaray|Soledad / Contaduría nueva / Pedro García Rico / Hoces
+245|284|Calle El Brocense|Cerrajería / Cácerez
+415|285|Calle Encarnación|Aguadores / Bodegas / Zurradores / Tenerías (tramo bajo) / Empedrada
+454|285|Calle Felipe Checa|Larga / Tomás Rey (1.º) / Juan Abad (3.º) / Pedro Moscoso (4.º) / Zumbadero (5.º) / Vaz o Ervaz
+480|285|Calle Francisco Pizarro|Aduana / Miguel de Mendoza / Estanco / Licenciado Paz
+557|285|Calle Hernán Cortés|Portería de Santa Catalina / Rui Pérez
+601|285|Calle Joaquín Sama|Río / Pelambres
+697|285|Calle Madre de Dios|Monasterio de Valverde
+736|285|Calle Martín Cansado|Calleja del Obispo (primer tramo)
+753|285|Calle Meléndez Valdés|Granado / Fernando Becerra
+755|285|Calle Menacho|Pozo / San Onofre / Chaparral (último tramo)
+montesino|285|Calle Montesino|Padres / Compañía / Santa Catalina vieja / Damiana de León (primer tramo)
+785|285|Calle Morales|Diego de Morales / Pajarito
+nieto|285|Calle Moreno Nieto|Santa Catalina / Obispo / Jerez / Santa Marina
+787|285|Calle Moreno Zancudo|Zapaterías
+790|285–286|Calle Muñoz Torreros|Gobernador nuevo / Braguetilla / Balboa / Isabel Hernández / Isabel de la Peña
+pablo|286|Calle Pablo Iglesias|Doblados / Bartolomé Suárez
+penas|286|Calle Peñas|Bote / Peñascos (con una referencia a Eugenio Hermoso)
+922|286|Calle Prim|Palmas / Puerta nueva
+937|286|Calle Ramón Albarrán|Moraleja / Canónigo Segura / Francisco Crespo (segundo tramo)
+romero|286|Calle Romero de Castilla|San Blas / Pedro Vázquez Villanueva / Arias de Hozes
+salmeron|286|Calle Salmerón|Santo Domingo / Justa / Diego de Thovar
+1005|286|Calle San Atón|Alta del Río / San José
+1007|286|Calle San Gabriel|Ollerías
+1017|286|Calle San Juan|Carnicerías y Rastro (segundo tramo)
+1024|286|Calle San Pedro de Alcántara|Mesones / Mesón de la Estrella / Mesón del Cochero
+1026|286|Calle San Sisenando|Pulgosa
+1044|286|Calle Sepúlveda|Sal vieja / Gorrero
+1069|286|Calle Soto Mancera|Corregidores / Bodegas
+1082|286|Calle Tardío|Nuño de Chaves / Ambrosio Rodríguez / Corchuelo (Hernán García)
+1129|286|Calle Vasco Núñez|Cabios
+1136|286|Calle Vicente Barrantes|Magdalena / Cuerna / Contreras
+zarza|287|Calle Zarza|Zarcilla / Pedro Hernández Sastre
+1161|287|Calle Zurbarán|Lagares
+697|287|Calle Madre de Dios|*
+752|287|Calle Melchor de Évora|*
+agustin|287|Calle San Agustín|*
+santana|287|Calle Santana|*
+1029|287|Calle Santa Lucía|*
+1020|287|Calle San Lorenzo|*
+1115|287|Calle Trinidad|*
+plazajuan|287|Plaza de San Juan|*
+1485|287|Plaza de San Agustín|*
+1494|287|Plaza de Santo Domingo|*
+1488|287|Plaza de San José|*
+velasco|287|Callejón de Velasco|*

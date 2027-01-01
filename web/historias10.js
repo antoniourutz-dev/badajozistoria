@@ -50,7 +50,7 @@ function abrirEra10(j){
 function panelEra10(j){
  const a=tiempos10[j],r=[null,8,12,0,10,null,4,null][j];
  read('<small>Era '+(j+1)+' de 8 · '+a[1]+'</small><h1>'+a[0]+'</h1><div class="row"><button aria-label="Era anterior" onclick="abrirEra10('+((j+7)%8)+')">←</button><button class="solid" onclick="leer10(\''+a[2]+'\')">Leer el relato</button><button aria-label="Era siguiente" onclick="abrirEra10('+((j+1)%8)+')">→</button></div>'+
- '<h2>'+a[7]+'</h2><p>'+a[8]+'</p><a class="enlace11" href="cronica.html#'+cronica18[j]+'">Leer el capítulo de la crónica →</a><a class="enlace11" href="historia.html#era'+(j+1)+'">Esta etapa en breve y sus fuentes →</a><div class="fact"><small>Reconstrucción interpretativa</small><p>'+a[9]+'</p><p>'+a[10]+'</p><p>Terreno del IGN y cauce actual de referencia según OpenStreetMap. Las marcas indican zonas de lectura.</p></div>'+
+ '<button class="solid" onclick="eras20.comenzar('+j+')">Volar bajo con la cigüeña</button><h2>'+a[7]+'</h2><p>'+a[8]+'</p><a class="enlace11" href="cronica.html#'+cronica18[j]+'">Leer el capítulo de la crónica →</a><a class="enlace11" href="historia.html#era'+(j+1)+'">Esta etapa en breve y sus fuentes →</a><div class="fact"><small>Reconstrucción interpretativa</small><p>'+a[9]+'</p><p>'+a[10]+'</p><p>Terreno del IGN y cauce actual de referencia según OpenStreetMap. Las marcas indican zonas de lectura.</p></div>'+
  '<div class="row">'+(r!==null?'<button onclick="article('+r+')">Ficha del lugar</button>':'')+
  ([0,3].includes(j)?'<a class="enlace11" href="subsuelo.html">Excavar Puerta de Carros ↓</a>':'')+
  ([4,5,7].includes(j)?'<button onclick="ir14()">La Catedral hoy</button>':'')+
@@ -68,7 +68,7 @@ function terreno10(){
   if(canal)c.set('#427e81');pos.setY(i,canal?riverLevel:y+.14);c.toArray(cols,i*3)
  }
  g.computeVertexNormals();g.setAttribute('color',new T.BufferAttribute(cols,3));
- const plano=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));plano.receiveShadow=true;scene.add(plano);
+ const plano=new T.Mesh(g,new T.MeshLambertMaterial({map:eras20.grano(),vertexColors:true,side:T.DoubleSide}));plano.receiveShadow=true;scene.add(plano);
  // Curvas de nivel del modelo actual, espaciadas 5 m en la vertical.
  const lineas=[],ar=g.index.array;
  for(let k=0;k<ar.length;k+=3){
@@ -117,8 +117,9 @@ function mostrarEra10(){
  if(act&&!v.plano)terreno10();
  if(!v.plano)return;
  v.plano.visible=act;v.defensa.visible=act&&j===5;
- v.erario.forEach((g,k)=>{if(k!==5&&k!==6)g.visible=act&&k===j});
+ v.erario.forEach((g,k)=>{if(k!==5&&k!==6)g.visible=act&&k===j&&(k>=3||!vuelo19.activo())});
  if(!act)return;
+ v.plano.children[0].visible=!vuelo19.activo()||v.altura>=45;
  for(const o of terrain)o.visible=false;
  fort7.visible=j===5;MER.visible=j===6;
  $('sub').textContent='Interpretación · relieve y cauce actuales';
@@ -131,17 +132,17 @@ function enlaceEscena18(i){
  return punto?'<a class="enlace11" href="cronica.html#'+punto+'">En la crónica · '+textEsc(escenas18[punto])+' →</a>':''
 }
 function portada11(){
- return '<a class="enlace11" href="cronica.html">Badajoz, de puerta en puerta · Leer la crónica ↗</a><a class="enlace11" href="calle-a-calle.html">Calle a calle · La vida cotidiana ↗</a><a class="enlace11" href="historia.html">Badajoz en 10 minutos · {{totalFichas}} fichas ↗</a>'
+ return '<a class="enlace11" href="cronica.html">Badajoz, de puerta en puerta · Leer la crónica ↗</a><a class="enlace11" href="calle-a-calle.html">Calle a calle · La vida cotidiana ↗</a><a class="enlace11" href="callejero.html">Callejero histórico y fachadas ↗</a><a class="enlace11" href="historia.html">Badajoz en 10 minutos · {{totalFichas}} fichas ↗</a>'
 }
 function tema10(k){
  const a=$('vistas10');
  [...$('pestanias10').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
  const boton=(evento,t,sub)=>'<button onclick="'+evento+'"><strong>'+textEsc(t)+'</strong><span>'+textEsc(sub)+'</span></button>';
  if(k===0){
-  a.innerHTML=portada11()+'<div class="grid10">'+Object.entries(formatos10).map(([v,[n]],i)=>boton("elegir10('"+v+"')",n,['Vuela con motor sobre los tejados','Déjate llevar sobre el Guadiana','Vuela entre calles y pósate en la ciudad actual','Sigue a tu caminante por detrás'][i])).join('')+
-  boton("elegir10('libre')",'Vista libre','Recorre la ciudad sin vehículo')+boton("ir9(0);elegir10('persona')",'Paseo por San Juan','Entra en la calle con el caminante')+'</div><h3 id="lista19">Entre fachadas con la cigüeña</h3><div class="grid10">'+ruta9.map(([n],i)=>boton("vuelo19.calle("+i+")",n,"Vuelo bajo · "+Math.round(tramo9(i).L)+" m")).join('')+'</div><p>Elige una calle para seguir su trazado. Gira o pulsa Libre para pilotar. P permite posarse y despegar en la ciudad actual. Busca una cubierta amplia o el suelo. Las superficies y la animación son simuladas.</p><p><a href="figuras.html"><strong>Ver las cuatro figuras en detalle ↗</strong></a></p><p>El botón de cámara cambia entre seguimiento, tres cuartos, perfil y frontal. Arrastra para orientar el vuelo. A y D giran, W acelera, S reduce la velocidad. E sube, Q baja. Pulsa espacio para detenerte. Los vehículos son modos de visita simulados.</p><h3>Recorridos a pie</h3><div class="grid10">'+ruta9.map(([n],i)=>boton("cerrarMenu10();ir9("+i+")",n,"Calle · "+Math.round(tramo9(i).L)+" m")).join('')+boton('cerrarMenu10();puente(0,1)','Puente de Palmas','Desde el tablero')+'</div>';
+  a.innerHTML=portada11()+'<div class="grid10">'+Object.entries(formatos10).map(([v,[n]],i)=>boton("elegir10('"+v+"')",n,['Vuela con motor sobre los tejados','Déjate llevar sobre el Guadiana','Vuela bajo y pósate en las ocho escenas','Sigue a tu caminante por detrás'][i])).join('')+
+  boton("elegir10('libre')",'Vista libre','Recorre la ciudad sin vehículo')+boton("ir9(0);elegir10('persona')",'Paseo por San Juan','Entra en la calle con el caminante')+'</div><h3 id="lista19">Entre fachadas con la cigüeña</h3><div class="grid10">'+ruta9.map(([n],i)=>boton("vuelo19.calle("+i+")",n,"Vuelo bajo · "+Math.round(tramo9(i).L)+" m")).join('')+'</div><p>Elige una calle para seguir su trazado. Gira o pulsa Libre para pilotar. P permite posarse y despegar. Busca una superficie amplia y seca. En «8 eras en 3D» puedes iniciar cada circuito interpretativo desde su ficha. Las superficies y la animación son simuladas.</p><p><a href="figuras.html"><strong>Ver las cuatro figuras en detalle ↗</strong></a></p><p>El botón de cámara cambia entre seguimiento, tres cuartos, perfil y frontal. Arrastra para orientar el vuelo. A y D giran, W acelera, S reduce la velocidad. E sube, Q baja. Pulsa espacio para detenerte. Los vehículos son modos de visita simulados.</p><h3>Recorridos a pie</h3><div class="grid10">'+ruta9.map(([n],i)=>boton("cerrarMenu10();ir9("+i+")",n,"Calle · "+Math.round(tramo9(i).L)+" m")).join('')+boton('cerrarMenu10();puente(0,1)','Puente de Palmas','Desde el tablero')+'</div>';
  }else if(k===1){
- a.innerHTML=portada11()+'<button onclick="leer10(\'inicio\')">Abrir el cuaderno de relatos ↗</button><p>Ocho miradas sobre el relieve moderno. Cada escena distingue las huellas interpretadas de los edificios documentados.</p><div class="grid10">'+tiempos10.map(([n,t],i)=>boton('abrirEra10('+i+')',n,'0'+(i+1)+' · '+t)).join('')+'</div><p>Para 930–1022 contamos con noticias de 936 y 973. <a href="historia.html#era3">Lee los indicios y sus límites.</a></p>'
+ a.innerHTML=portada11()+'<button onclick="leer10(\'inicio\')">Abrir el cuaderno de relatos ↗</button><p>Elige una escena y pulsa «Volar bajo con la cigüeña». Los circuitos usan el relieve actual. Las primeras épocas muestran el paisaje de referencia, sin calles antiguas inventadas.</p><div class="grid10">'+tiempos10.map(([n,t],i)=>boton('abrirEra10('+i+')',n,'0'+(i+1)+' · '+t)).join('')+'</div><p>Para 930–1022 contamos con noticias de 936 y 973. <a href="historia.html#era3">Lee los indicios y sus límites.</a></p>'
  }else{
   let h=portada11()+'<a class="enlace11" href="lugares.html">Badajoz, lugar a lugar ↗</a><a class="enlace11" href="/?lugar=catedral">La Catedral en 3D ↗</a><a class="enlace11" href="subsuelo.html">Bajo la Alcazaba · Ocho capas ↓</a>';
   for(let grupo of ['Personajes','Batallas','Leyendas','Calles','Lugares']){
@@ -178,6 +179,12 @@ function cerca10(x,z){
  return '<h3>Historias del entorno</h3>'+(proxima.length?'<p>Referencias de lectura próximas a esta parte del edificio. La cercanía no acredita que el suceso ocurriera aquí.</p><div class="row">'+proxima.map(([d,n,cmd,g])=>'<button onclick="'+cmd+'">'+textEsc(n)+' · '+(g==='Leyendas'?'leyenda · ':'')+Math.round(d)+' m</button>').join('')+'</div>':'<p>Sin relato verificado a menos de 225 m en esta edición.</p>')+'<button onclick="menu10(2)">Todas las historias</button>'
 }
 function preparar10(){
+ DB.push(['Callejero histórico y fachadas',0,0,'',-18,norm('Callejero histórico nombres y fachadas'),'1496']);
+ for(const [numero,titulo] of [[2,'Las Tres Campanas'],[13,'Plaza de la Soledad, 13']])
+  DB.push(['3D · '+titulo,0,0,'',-19,norm(titulo+' plaza de la soledad '+numero),numero]);
+ fetch('data/indice-nombres.json').then(r=>r.json()).then(lista=>{
+  for(const [id,nombre,pistas] of lista)DB.push(['Callejero · '+nombre,0,0,'',-18,norm(nombre+' '+pistas),id])
+ }).catch(()=>console.warn('Índice de nombres históricos sin cargar'));
  $('guidebox').querySelector('h2').insertAdjacentHTML('afterend',
    '<a class="enlace11" href="calle-a-calle.html">Calle a calle · La vida cotidiana ↗</a>'+
    '<p><b>Cigüeña en la ciudad actual.</b> Abre <a href="/?vuelo=ciguena&amp;calle=san-juan">el vuelo de San Juan</a>. A y D giran, W y S regulan la velocidad, Q baja y E sube. Pulsa P para posarte o despegar. Evita el agua, los aleros y las pendientes. El vuelo sigue una maqueta y no reproduce una trayectoria observada.</p>');

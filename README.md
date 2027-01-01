@@ -1,6 +1,14 @@
 # Badajozistoria
 
-Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v19, en castellano.
+Recorre Badajoz desde el Guadiana hasta la Plaza Alta y compara el paisaje con sus documentos históricos. Edición de investigación v20, en castellano.
+
+## Los nombres de la ciudad
+
+[Buscar una calle](https://badajozistoria.vercel.app/callejero.html) · [Afligidos, tramo a tramo](https://badajozistoria.vercel.app/callejero.html?id=84) · [Los dos Gobernadores](https://badajozistoria.vercel.app/callejero.html?id=790) · [Registro de fuentes y límites](documentacion/investigacion-v20.md)
+
+El índice reúne 1.592 entradas catastrales. Hay 80 con testimonios enlazados en el nuevo callejero y 48 fichas de nombres históricos sin adscripción actual. El cruce de 848 entradas con el listado municipal de 2020 se contabiliza aparte. Cada lectura incluye enlaces a las páginas y fotografías consultadas.
+
+En la [plaza de la Soledad](https://badajozistoria.vercel.app/?soledad=2), alterna entre Las Tres Campanas y [el número 13](https://badajozistoria.vercel.app/?soledad=13). Son dos interpretaciones realizadas a partir de fotografías. En [Menacho](https://badajozistoria.vercel.app/?via=755&frente=23) y otros 457 registros se pueden inspeccionar los segmentos de fachada, ver su alzado interpretativo a escala o abrir la ficha del cuerpo edificado. El identificador de edificio es interno.
 
 ## Calle a calle
 
@@ -10,7 +18,7 @@ Cada párrafo remite a sus fichas. Se puede seguir un tema a lo largo del tiempo
 
 [Volar entre las fachadas](https://badajozistoria.vercel.app/?vuelo=ciguena&calle=san-juan) o [ver el aterrizaje](https://badajozistoria.vercel.app/?vuelo=ciguena&calle=san-juan&posada=1). La cigüeña sigue el eje hasta que giras, pulsas **Libre** o acaba el tramo. Con **Calles** puedes elegir otro recorrido. A y D giran, W acelera, S frena. Q baja y E sube. Usa P para posarte o despegar, o el botón amarillo. Una vez en tierra puedes arrastrar para observarla. La barra espaciadora pausa el vuelo y Escape permite salir.
 
-El vuelo bajo se limita a la maqueta de hoy. Si un edificio se cruza en tu camino en vuelo libre, gana altura o gira. La comprobación de apoyo tiene en cuenta el suelo, el agua y las cubiertas visibles y omite parte de los adornos y del mobiliario.
+En cada era se puede elegir la panorámica o un circuito bajo. [Rodea Espantaperros](https://badajozistoria.vercel.app/?era=4&vuelo=ciguena) y gira para tomar el control. Las interpretaciones históricas emplean el relieve de referencia de hoy y los elementos ya reconstruidos para esa escena. Las primeras épocas se leen sobre el terreno. En la ciudad actual se consideran también los volúmenes de árboles, bancos, farolas, pretiles y tirantes del Puente Real. Quedan fuera los tendidos urbanos sin inventario y los vehículos.
 
 ## Badajoz, de puerta en puerta
 
@@ -110,6 +118,9 @@ python3 pruebas/viajes10.py
 python3 pruebas/lectura11.py
 python3 pruebas/cronica18.py
 python3 pruebas/calles19.py
+python3 pruebas/callejero20.py
+python3 pruebas/visor20.py
+node pruebas/obstaculos20.cjs
 python3 pruebas/vuelo19.py
 node pruebas/ave19.cjs
 python3 pruebas/lugares13.py

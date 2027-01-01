@@ -3,7 +3,7 @@ from html import escape as e,unescape
 from pathlib import Path
 import base64,json,re
 from .fuentes11 import nuevas
-from . import subsuelo,lugares,fuentes18,cronica18,fuentes19,calles19
+from . import subsuelo,lugares,fuentes18,cronica18,fuentes19,calles19,directorio20
 from .capitulos11 import capitulos
 
 def limpio(t):
@@ -67,6 +67,7 @@ def generar(out):
     subsuelo.generar(out,datos,marca)
     calles,por_zona=calles19.generar(out,datos,fotos,marca,rutas)
     lugares.generar(out,datos,marca,citados,por_zona)
+    directorio20.generar(out,datos,marca)
     for pagina,testigo,valor in [('catedral14.js','/*cotas14*/{}',(out/'cotas14.json').read_text('utf-8').strip()),('catedral.html','{{marca}}',marca)]:
         p=out/pagina
         t=p.read_text('utf-8')

@@ -15,7 +15,7 @@ function arrancar9(model){
 }
 async function datos9(){
  const [datos,frentes]=await Promise.all([json('malla.json'),json('frentes.json')]);
- [bz9.malla,bz9.dudas]=datos;
+ [bz9.malla,bz9.dudas]=datos;bz9.frentes=frentes;
  for(let f of frentes){
   if(f[6]===58239||bz9.malla[f[6]]?.length>6)continue; // evitar tapar o prolongar los planos ajustados
   let k=Math.floor((f[0]+f[2])/800)+'/'+Math.floor((f[1]+f[3])/800);
@@ -35,10 +35,21 @@ function ficha9(q){
  href('Criterios y discrepancias','metodo.html')+(bz9.destinos?.[q.clave]?href('Ver en el plano del casco','casco.html?cuerpo='+q.clave):'')+'</div>';
 }
 async function entrada9(){
+ if(['2','13'].includes(pageParams.get('soledad')))return soledad20.visitar(+pageParams.get('soledad'));
+ if(/^\d+$/.test(pageParams.get('via'))&&ST[+pageParams.get('via')]){
+  const i=+pageParams.get('via');
+  if(/^\d+$/.test(pageParams.get('frente')))return mostrarFrente20(i,+pageParams.get('frente'));
+  return searchPlace([ST[i][0],ST[i][1],ST[i][2],'',-1,'',i])
+ }
  if(pageParams.has('plaza')&&/^[0-3]$/.test(pageParams.get('plaza')))return visitaPlaza17(+pageParams.get('plaza'));
  if(pageParams.has('lugar')&&verLugar13(pageParams.get('lugar')))return;
  const era=Number(pageParams.get('era')),vehiculo=pageParams.get('vuelo');
- if(Number.isInteger(era)&&era>=1&&era<=8)return abrirEra10(era-1);
+ if(Number.isInteger(era)&&era>=1&&era<=8){
+  abrirEra10(era-1);
+  if(vehiculo==='ciguena')eras20.comenzar(era-1,pageParams.get('posada')==='1');
+  else if(['avioneta','globo'].includes(vehiculo))elegir10(vehiculo);
+  return
+ }
  const calle19=ruta9.findIndex(a=>a[1]===pageParams.get('calle'));
  if(vehiculo==='ciguena'&&calle19>=0)return vuelo19.calle(calle19,pageParams.get('posada')==='1');
  if(['avioneta','globo','ciguena'].includes(vehiculo)){puente(0);yaw=-2.52;elegir10(vehiculo);return}
@@ -128,7 +139,11 @@ function paso9(t){
  if(document.hidden)return;
  if(!pointers.size){
   let ang=yaw,antes=r.prev??yaw;
-  situar9(r,Math.min(r.L,r.s+1.52*dt));r.prev=yaw;
+  const paso=Math.min(r.L,r.s+1.52*dt),[a,b]=r.pos(paso);
+  if($('walls').checked&&obstaculos20.peaton(X,Z,a-X,b-Z)){
+   parar9();msg('Hay un obstáculo en el recorrido. Rodéalo a pie.');return
+  }
+  situar9(r,paso);r.prev=yaw;
   yaw=ang+Math.atan2(Math.sin(yaw-antes),Math.cos(yaw-antes));
  }
  if(r.s>=r.L-.02){parar9();msg('Fin del tramo. Puedes seguir a pie.')}
@@ -138,12 +153,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)parar9()});
 // Agrupación por material y sector para el relieve de los frentes. Escala métrica en el plano de cada muro.
 const cal9=['#f1e7d2','#ede8de','#ecd9b3','#e5b57e','#faf2df','#e0c3ab','#efe9df','#e6decf','#d4a591'];
 const marcos9=['#b89468','#b67952','#b09369','#d2b37f','#9a7261','#d4cbc0'];
+// Perfil persistente por edificio para el acabado interpretativo. Una esquina
+// conserva carpinterías, revoco y modulación al cambiar de tramo o de detalle.
+function perfil20(edificio,clasico){
+ let k=Math.imul(edificio+11,0x9e3779b1)>>>0;
+ const r=()=>((k=Math.imul(k,1664525)+1013904223>>>0)/4294967296);
+ return {yeso:cal9[Math.floor(r()*cal9.length)],borde:marcos9[Math.floor(6*r())],
+  eje:r(),modulo:(clasico?2.54:3.01)+.92*r(),ventana:.94+.42*r(),pretil:r()>.53,
+  principal:r()>.49,balcon:r(),persiana:r(),zócalo:.38+r()*.54,recercado:r()>.62,
+  hierro:['#283834','#625848','#50473d'][Math.floor(3*r())]}
+}
 function frente9(f,caja,cerca){
  const [x0,z0,x1,z1,t,floors,id,b,kind,way]=f;
  const x=x0/10,z=z0/10,s=(x1-x0)/10,l=(z1-z0)/10,L=Math.hypot(s,l),co=s/L,si=l/L;
  const h=H(x+s/2,z+l/2),top=t/10,alto=top-h;
  if(alto<2.35||alto>42||onSquare(x+s/2,z+l/2,1.8))return;
- const clasico=floors<5,yeso=cal9[b%cal9.length],borde=marcos9[b%6],hierro='#283834',tierra='#867968';
+ const clasico=floors<5,perfil=perfil20(b,clasico),{yeso,borde,hierro}=perfil,tierra='#867968';
  const madera=['#623b29','#394f48','#524137','#774232','#40494d'][b%5];
  const cristal=['#405056','#466064','#435054','#37474b'][b%4];
  const nf=Math.max(1,Math.min(floors,Math.floor(alto/2.26))),paso=alto/nf;
@@ -153,24 +178,40 @@ function frente9(f,caja,cerca){
  }
  const low=Math.min(H(x,z),H(x+s,z+l),h)-.48;
  pieza(L/2,(low+top)*.5,.025,L,top-low,.046,yeso);
- pieza(L/2,low+(h-low+.61)*.5,.061,L,h-low+.61,.036,tierra);
- pieza(L/2,h+.63,.077,L,.08,.08,'#b7a593');
+ // El zócalo sigue la pendiente por tramos. La cornisa conserva la cota del cuerpo.
+ const tramos=Math.max(1,Math.ceil(L/2.1));
+ for(let k=0;k<tramos;k++){
+  const u=(k+.5)*L/tramos,t=H(x+co*u,z+si*u)+perfil.zócalo;
+  pieza(u,(t+low)/2,.061,L/tramos,t-low,.036,tierra);
+  pieza(u,t,.077,L/tramos,.08,.08,'#b7a593')
+ }
+ if(clasico&&perfil.recercado&&L>3.1)for(let u of [.14,L-.14]){
+  pieza(u,h+alto/2,.089,.235,alto-.28,.093,borde);
+  if(cerca)for(let t=h+1;t<top-.39;t+=.41)pieza(u,t,.143,.26,.034,.028,'#f1e2c6')
+ }
+ if(nf>1&&perfil.principal){
+  pieza(L/2,h+paso-.17,.13,L,.24,.192,borde);
+  pieza(L/2,h+paso-.041,.18,L,.051,.23,'#f7edda')
+ }
  pieza(L/2,top-.24,.126,L+.046,.21,.23,borde);
  pieza(L/2,top-.094,.20,L+.06,.106,.34,'#f1e2c6');
  pieza(L/2,top-.025,.21,L+.085,.065,.445,clasico?'#a95d39':'#978b7a');
- if(cerca&&clasico){
+ if(perfil.pretil){
+  pieza(L/2,top-.49,.079,L,.21,.076,yeso);
+  if(cerca)for(let u=.25;u<L-.09;u+=.47)pieza(u,top-.39,.193,.109,.18,.21,borde)
+ }else if(cerca&&clasico){
   for(let k=.135;k<L;k+=.235)pieza(k,top-.013,.39,.143,.065,.135,k%1<.45?'#ac623f':'#bd704e');
  }
- const n=Math.max(1,Math.round(L/(clasico?3.06:3.58))),ancho=L/n;
+ const n=Math.max(1,Math.round(L/perfil.modulo)),ancho=L/n;
  for(let j=0;j<n;j++){
-  const u=(j+.5)*ancho,portal=j===b%n||n===1;
+  const u=(j+.5)*ancho,portal=j===Math.floor(n*perfil.eje);
   const cota=H(x+co*u,z+si*u);
   for(let a=0;a<nf;a++){
    const base=a?h+paso*a:cota, altoPlanta=h+paso*(a+1)-base;
    if(altoPlanta<1.6)continue;
    const comercio=a===0&&!portal&&kind===2&&ancho>2.42&&(b%4!==1);
-   const puerta=!a&&(portal||comercio),balcon=a>0&&clasico&&((a+b+j)%3!==1)&&ancho>2.08;
-   const anchoHueco=Math.min(ancho-.48,comercio?2.36:puerta?1.38:balcon?1.20:1.04);
+   const puerta=!a&&(portal||comercio),balcon=a>0&&clasico&&ancho>2.08&&(a===1&&perfil.principal||perfil.balcon>.68||perfil.balcon>.26&&(j%2===0||j===n-1));
+   const anchoHueco=Math.min(ancho-.48,comercio?2.36:puerta?perfil.ventana*1.22:balcon?perfil.ventana*1.06:perfil.ventana);
    const altoHueco=Math.min(comercio?2.68:puerta?2.58:balcon?2.19:1.54,altoPlanta*(puerta?.83:balcon?.75:.56));
    const y=base+(puerta?.025:balcon?.17:Math.min(.93,altoPlanta-altoHueco-.39)),yt=y+altoHueco,v=y+altoHueco*.5;
    pieza(u,v,.065,anchoHueco+.24,altoHueco+.22,.076,a%2===0&&b%3===0?borde:'#f7edda');
@@ -193,18 +234,29 @@ function frente9(f,caja,cerca){
       pieza(ax,ay,.151,anchoHueco*.36,altoHueco*.29,.051,'#302820');
       pieza(ax,ay,.176,anchoHueco*.31,altoHueco*.25,.042,madera)
      }
-     pieza(u+k*.098,y+1.01,.213,.06,.114,.064,'#c29c56')
+     pieza(u+k*.098,y+1.01,.213,.06,.114,.064,'#c29c56');
+     if(perfil.principal&&altoHueco>2.17){
+      pieza(u+k*anchoHueco*.23,yt-.2,.191,anchoHueco*.4,.216,.038,cristal);
+      for(let j=1;j<=3;j++)pieza(u+k*j*.119,yt-.2,.22,.022,.214,.038,hierro)
+     }
     }
    }else if(cerca&&!comercio){
     pieza(u,v-.07,.165,anchoHueco-.04,.034,.04,'#c9b68f');
-    if(clasico&&b%3!==0&&ancho>2.25)for(let k of [-1,1]){
+    if(perfil.persiana>.70&&a>0){
+     const n=2+((a+j+b)%6);
+     for(let q=0;q<n;q++)pieza(u,yt-.08-q*.067,.188,anchoHueco-.047,.059,.046,madera)
+    }else if(clasico&&perfil.persiana>.27&&ancho>anchoHueco+.96)for(let k of [-1,1]){
      const px=u+k*(anchoHueco*.5+.235);
      pieza(px,v,.13,.304,altoHueco,.069,madera);
      for(let it=1;it<10;it++)pieza(px,y+altoHueco*it/10,.179,.269,.032,.04,'#796d54')
     }
    }
    if(balcon||!puerta&&!a){
-    const salida=balcon?.68:.27,w=anchoHueco+(balcon?.52:.08),y0=balcon?base+.14:y,hv=balcon?.94:altoHueco;
+    const salida=balcon?.68:.27,w=Math.min(ancho-.17,anchoHueco+(balcon?.52:.08)),y0=balcon?base+.14:y,hv=balcon?.94:altoHueco;
+    if(cerca&&balcon&&perfil.principal)for(const k of [-1,1]){
+     pieza(u+k*w*.35,y0-.23,.285,.109,.27,.39,borde);
+     pieza(u+k*w*.35,y0-.144,.394,.153,.127,.517,'#b9a489')
+    }
     if(balcon)pieza(u,y0-.079,.34,w+.14,.119,.8,'#918474');
     for(let l of [y0+.085,y0+hv])pieza(u,l,salida,w,.045,.047,hierro);
     if(cerca)for(let i=0;i<=12;i++)pieza(u+w*(i/12-.5),y0+hv*.5,salida,.019,hv,.025,hierro);
@@ -319,7 +371,7 @@ function sombra9(){
 }
 function escena9(t){
  bz9.sombra.visible=water.visible&&!ev;
- actualizar9();foco9();registro17();corriente9(t);paso9(t)
+ actualizar9();soledad20.mostrar();foco9();registro17();corriente9(t);paso9(t)
 }
 
 // El recorrido usa la orientación y anchura de cada segmento. El vínculo al eje
@@ -381,4 +433,94 @@ function registro17(){
    '<div class="row"><button class="solid" id="vuelos17">Comparar vuelos</button><button id="ficha17">Ficha 3D</button></div>';
   $('vuelos17').onclick=()=>{choice=q;evolution()};$('ficha17').onclick=()=>selectInfo(q);return
  }
+}
+
+// El vínculo con la vía es el campo indicativo del cuerpo, no un número de portal.
+// Las posiciones de observación se preparan en editorial/directorio20.py.
+let catalogo20;
+async function mostrarFrente20(i,j){
+ const via=ST[i],lista=(await (catalogo20??=json('frentes20.json')))[i];
+ if(!lista?.[j])return searchPlace([via[0],via[1],via[2],'',-1,'',i]);
+ const [k,edificio,u,v,w]=lista[j],f=bz9.frentes[k];
+ const x=(f[0]+f[2])/20,z=(f[1]+f[3])/20,eje=bz9.ejes.get(f[9]);
+ if(f[7]!==edificio)throw Error('La versión del catálogo de fachadas no coincide');
+ reset();walk=true;mode='today';dist=48;labels=false;Y=0;bz9.fachadas=true;
+ X=u;Z=v;
+ yaw=Math.atan2(u-x,v-z);pitch=-Math.min(.62,Math.atan(1.95/Math.hypot(u-x,v-z)));
+ const opciones=lista.map(([,edificio,,,ancho],a)=>'<option value="'+a+'" '+(a===j?'selected':'')+'>'+(a+1)+' · '+edificio+' · '+ancho.toLocaleString('es')+' m</option>').join('');
+ const avanzar=n=>'mostrarFrente20('+i+','+((j+n+lista.length)%lista.length)+')';
+ const url='?via='+i+'&frente='+j;
+ if(location.protocol!=='file:')history.replaceState({},'',url+(pageParams.get('motor')==='gl'?'&motor=gl':''));
+ read('<small>Fachadas · '+(j+1)+' de '+lista.length+'</small><h2>'+textEsc(via[0])+'</h2>'+
+ '<div class="row"><button aria-label="Frente anterior" onclick="'+avanzar(-1)+'">←</button><select id="frente20" aria-label="Segmento, edificio y longitud" style="max-width:63%" onchange="mostrarFrente20('+i+',+this.value)">'+opciones+'</select><button aria-label="Frente siguiente" onclick="'+avanzar(1)+'">→</button></div>'+
+ '<p>Edificio '+edificio+' · '+w.toLocaleString('es')+' m de frente en la maqueta. Vista desde '+textEsc(eje?.name||'un eje sin nombre')+'.</p>'+
+ '<div class="row"><button class="solid" onclick="alzado20('+i+','+j+')">Ver alzado completo</button><button id="realce9" onclick="alternar9()"></button><button onclick="elegir10(\'persona\')">Caminar</button></div>'+
+ '<a class="enlace11" href="callejero.html?id='+i+'">Consultar el callejero</a>'+
+ '<div id="dato17" data-clave="'+f[6]+'">Consultando la geometría…</div>'+
+ '<p class="note">Número interno del modelo. La vía es orientativa. El alzado adapta sus proporciones a la longitud, las plantas y el terreno. Colores, balcones y huecos son interpretativos. Puede haber vistas parciales.</p>'+
+ href('Dirección General del Catastro · Edificación',src.bu)+href('Eje · OpenStreetMap','https://www.openstreetmap.org/way/'+f[9])+
+ '<a class="link" href="'+url+'">Enlace al frente</a>','data');
+ revisarBoton9();registro17();state();mobile()
+}
+
+// Proyección ortogonal de las mismas cajas que se instancian en el visor.
+// Conservar su orientación, profundidad y sección incluso en las vías estrechas.
+async function alzado20(i,j){
+ const lista=(await catalogo20)[i], [k,edificio,,,longitud]=lista[j],f=bz9.frentes[k];
+ const [a,b,c,d,top,plantas,clave]=f,l=Math.hypot(c-a,d-b)/10;
+ const co=(c-a)/10/l,si=(d-b)/10/l,partes=[];
+ frente9(f,(x,y,z,w,h,e,_,__,color)=>{
+  const u=(x-a/10)*co+(z-b/10)*si;
+  const profundidad=(z-b/10)*co-(x-a/10)*si+e/2;
+  partes.push({x:u-w/2,y:-y-h/2,w,h,color,profundidad})
+ },true);
+ if(!partes.length){msg('El modelo de este frente no está disponible.');return}
+ partes.sort((a,b)=>a.profundidad-b.profundidad);
+ const cota=top/10,rasante=H((a+c)/20,(b+d)/20);
+ const bajo=Math.min(H(a/10,b/10),H(c/10,d/10),rasante);
+ const caja=$('alzado20'),ctx=$('dibujo20').getContext('2d');
+ const h=cota-bajo,g=ctx.canvas;
+ g.width=1450;g.height=920;
+ const escala=Math.min(1280/(l+.3),785/(h+.65));
+ const ox=(g.width-l*escala)/2,oy=815+bajo*escala;
+ ctx.fillStyle='#f9f6ec';ctx.fillRect(0,0,g.width,g.height);
+ ctx.save();ctx.translate(ox,oy);ctx.scale(escala,escala);
+ const paso=h>22||l>38?5:1;
+ ctx.beginPath();
+ for(let x=-paso;x<=l+paso;x+=paso){ctx.moveTo(x,-bajo+.52);ctx.lineTo(x,-cota-.8)}
+ for(let y=0;y<=h+.6;y+=paso){ctx.moveTo(-paso,-bajo-y);ctx.lineTo(l+paso,-bajo-y)}
+ ctx.lineWidth=.85/escala;ctx.strokeStyle='#d9d5c6';ctx.stroke();
+ for(const {x,y,w,h,color,profundidad:t} of partes){
+  if(t>.12){
+   ctx.fillStyle='#372f2426';const s=Math.min(.14,t*.163);
+   ctx.fillRect(x+s*.5,y+s,w,h)
+  }
+  ctx.fillStyle=color;ctx.fillRect(x,y,w,h);
+  if(w>.09&&h>.065){ctx.strokeStyle='#38210e30';ctx.strokeRect(x,y,w,h)}
+ }
+ ctx.beginPath();
+ for(let n=0;n<=40;n++){
+  const t=n/40;
+  ctx.lineTo(t*l,-H((a+(c-a)*t)/10,(b+(d-b)*t)/10))
+ }
+ ctx.lineTo(l,-bajo+2);ctx.lineTo(0,-bajo+2);ctx.closePath();
+ ctx.fillStyle='#d4cbb8';ctx.fill();
+ ctx.restore();
+ ctx.font='25px D, sans-serif';ctx.textAlign='center';ctx.fillStyle=ctx.strokeStyle='#153e37';
+ const borde=ox+l*escala;
+ ctx.beginPath();ctx.moveTo(ox,873);ctx.lineTo(borde,873);
+ for(const x of [ox,borde]){ctx.moveTo(x,864);ctx.lineTo(x,882)}
+ ctx.lineWidth=2;ctx.stroke();
+ const texto=longitud.toLocaleString('es')+' m';
+ ctx.fillStyle='#f9f6ec';ctx.fillRect(659,854,132,40);
+ ctx.fillStyle='#153e37';ctx.fillText(texto,725,882);
+ $('nombre20').textContent=ST[i][0]+' · '+(j+1)+' de '+lista.length;
+ $('resumen20').textContent='Edificio '+edificio+' · Cuerpo '+clave+' · '+plantas+(plantas===1?' planta':' plantas')+' · Cuadrícula de '+paso+' m';
+ g.setAttribute('aria-label','Recreación frontal del edificio '+edificio+' en '+ST[i][0]+', '+texto+' de ancho');
+ for(const [id,n] of [['atras20',-1],['adelante20',1]]){
+  $(id).disabled=lista.length<=1;
+  $(id).onclick=()=>alzado20(i,(j+n+lista.length)%lista.length)
+ }
+ $('situar20').onclick=()=>{caja.close();mostrarFrente20(i,j)};
+ if(!caja.open)caja.showModal()
 }
